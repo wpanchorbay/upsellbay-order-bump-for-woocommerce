@@ -211,6 +211,32 @@ if ( ! function_exists( 'wp_verify_nonce' ) ) {
 	}
 }
 
+if ( ! class_exists( 'WC_Subscriptions_Product' ) ) {
+	/**
+	 * Stub matching the real WooCommerce Subscriptions class the discount
+	 * applier and validators check for, so their subscription bailout
+	 * branches are testable without the actual extension installed.
+	 */
+	class WC_Subscriptions_Product {
+		/**
+		 * Controls what is_subscription() returns for the next check.
+		 *
+		 * @var bool
+		 */
+		public static bool $is_subscription_result = false;
+
+		/**
+		 * Mirrors the real static API.
+		 *
+		 * @param mixed $product Product.
+		 */
+		public static function is_subscription( $product ): bool {
+			unset( $product );
+			return self::$is_subscription_result;
+		}
+	}
+}
+
 if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', dirname( __DIR__, 2 ) . '/' );
 }
