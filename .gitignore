@@ -99,4 +99,4 @@ GEMINI.md
 AGENTS.md
 .meta/
 .antigravitycli
-.generic-ui/
+.generic-ui/.phpunit.result.cache
