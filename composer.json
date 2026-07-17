@@ -1,0 +1,55 @@
+{
+	"name": "wpanchorbay/upsellbay-order-bump-for-woocommerce",
+	"description": "Add a native WooCommerce order bump to your classic and Block checkout. One relevant, attributable offer on checkout.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=7.4"
+	},
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.1",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"phpstan/phpstan": "^2.0",
+		"phpunit/phpunit": "^9.6",
+		"yoast/phpunit-polyfills": "^2.0",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"WPAnchorBay\\UpsellBay\\": "app/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"WPAnchorBay\\UpsellBay\\Tests\\": "tests/phpunit/"
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"sort-packages": true
+	},
+	"scripts": {
+		"phpcs": "phpcs --colors",
+		"phpcs:fix": "phpcbf",
+		"phpstan": "phpstan analyze --memory-limit=512M",
+		"phpstan:baseline": "phpstan analyze --generate-baseline --memory-limit=512M",
+		"phpunit": "phpunit",
+		"phpunit:coverage": "phpunit --coverage-html coverage/",
+		"test": [
+			"@phpcs",
+			"@phpstan",
+			"@phpunit"
+		],
+		"test:quick": [
+			"@phpcs",
+			"@phpstan"
+		],
+		"lint": "@phpcs",
+		"fix": "@phpcs:fix",
+		"analyze": "@phpstan",
+		"check": "@test"
+	}
+}

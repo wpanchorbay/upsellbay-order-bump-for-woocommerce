@@ -1,0 +1,14 @@
+parameters:
+	level: 5
+	paths:
+		- app/
+		- upsellbay-order-bump-for-woocommerce.php
+		- uninstall.php
+	scanFiles:
+		- phpstan-bootstrap.php
+		- vendor/autoload.php
+	checkMissingIterableType: false
+	reportUnmatchedIgnoredErrors: false
+	ignoreErrors:
+		- '#Function wp_.+ not found#'
+		- '#Function is_plugin_active not found#'

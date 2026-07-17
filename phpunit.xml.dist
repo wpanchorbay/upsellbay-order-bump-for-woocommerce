@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<phpunit
+	bootstrap="tests/phpunit/bootstrap.php"
+	backupGlobals="false"
+	colors="true"
+	convertErrorsToExceptions="true"
+	convertNoticesToExceptions="true"
+	convertWarningsToExceptions="true"
+>
+	<testsuites>
+		<testsuite name="Unit">
+			<directory suffix="Test.php">tests/phpunit/Unit</directory>
+		</testsuite>
+		<testsuite name="Integration">
+			<directory suffix="Test.php">tests/phpunit/Integration</directory>
+		</testsuite>
+	</testsuites>
+
+	<coverage processUncoveredFiles="true">
+		<include>
+			<directory suffix=".php">app</directory>
+		</include>
+		<exclude>
+			<directory>vendor</directory>
+			<directory>tests</directory>
+		</exclude>
+	</coverage>
+
+	<php>
+		<const name="UPSELLBAY_OB_TESTS" value="1"/>
+		<const name="UPSELLBAY_OB_VERSION" value="1.0.0"/>
+		<const name="UPSELLBAY_OB_FILE" value="upsellbay-order-bump-for-woocommerce.php"/>
+		<const name="UPSELLBAY_OB_DIR" value="./"/>
+		<const name="UPSELLBAY_OB_URL" value="http://example.test/wp-content/plugins/upsellbay-order-bump-for-woocommerce/"/>
+		<const name="UPSELLBAY_OB_BASENAME" value="upsellbay-order-bump-for-woocommerce/upsellbay-order-bump-for-woocommerce.php"/>
+	</php>
+</phpunit>

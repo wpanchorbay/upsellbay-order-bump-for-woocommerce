@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<ruleset name="UpsellBay Order Bump">
+	<description>Coding standards for UpsellBay Order Bump for WooCommerce.</description>
+
+	<!-- What to scan -->
+	<file>.</file>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/assets/*</exclude-pattern>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+	<exclude-pattern>*/dist/*</exclude-pattern>
+	<exclude-pattern>*/coverage/*</exclude-pattern>
+	<exclude-pattern>\.git/*</exclude-pattern>
+	<exclude-pattern>phpstan-bootstrap\.php</exclude-pattern>
+
+	<!-- How to scan -->
+	<arg value="sp"/>
+	<arg name="colors"/>
+	<arg name="basepath" value="."/>
+	<arg name="parallel" value="8"/>
+	<arg name="extensions" value="php"/>
+
+	<!-- Rules: WordPress Coding Standards -->
+	<rule ref="WordPress">
+		<!-- Allow short array syntax -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax.Found"/>
+		<!-- Allow dynamic hook names (we use Constants::hook_name()) -->
+		<exclude name="WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound"/>
+		<!-- Allow PSR-4 file naming (PascalCase class files) -->
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+		<exclude name="WordPress.Files.FileName.NotHyphenatedLowercase"/>
+	</rule>
+
+	<!-- Rules: WordPress VIP (optional, stricter) -->
+	<!-- <rule ref="WordPress-VIP-Go"/> -->
+
+	<!-- Rules: PHP Compatibility -->
+	<config name="testVersion" value="7.4-"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Rules: Text domain -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="upsellbay-order-bump-for-woocommerce"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Rules: Prefix all globals -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="upsellbay"/>
+				<element value="UPSELLBAY"/>
+				<element value="WPAnchorBay\UpsellBay"/>
+				<element value="WPAnchorBay_UpsellBay"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Rules: Allow specific file names -->
+	<rule ref="WordPress.Files.FileName">
+		<properties>
+			<property name="is_theme" value="false"/>
+		</properties>
+	</rule>
+
+	<!-- Rules: Array syntax -->
+	<rule ref="Generic.Arrays.DisallowLongArraySyntax"/>
+
+	<!-- Rules: Line length (relaxed for readability) -->
+	<rule ref="Generic.Files.LineLength">
+		<properties>
+			<property name="lineLimit" value="120"/>
+			<property name="absoluteLineLimit" value="150"/>
+		</properties>
+	</rule>
+
+	<!-- Rules: Allow specific exceptions -->
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<properties>
+			<property name="exclude" type="array">
+				<element value="file_get_contents"/>
+				<element value="file_system_read"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

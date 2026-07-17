@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<ruleset name="UpsellBay Order Bump">
+	<description>Coding standards for UpsellBay Order Bump for WooCommerce.</description>
+	<file>.</file>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/assets/*</exclude-pattern>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+
+	<rule ref="WordPress">
+		<exclude name="WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound"/>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array" value="upsellbay-order-bump-for-woocommerce"/>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array" value="upsellbay_ob,UPSELLBAY_OB,WPAnchorBay\UpsellBay"/>
+		</properties>
+	</rule>
+	<config name="testVersion" value="7.4-"/>
+</ruleset>

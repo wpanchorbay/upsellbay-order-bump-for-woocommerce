@@ -1,0 +1,33 @@
+{
+	"name": "upsellbay-order-bump-for-woocommerce",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Add a native WooCommerce order bump to your classic and Block checkout.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --webpack-src-dir=src --output-path=assets",
+		"start": "wp-scripts start --webpack-src-dir=src --output-path=assets",
+		"lint:js": "wp-scripts lint-js src/",
+		"lint:css": "wp-scripts lint-style 'assets/**/*.css'",
+		"lint:pkg-json": "wp-scripts lint-pkg-json",
+		"lint": [
+			"@lint:js",
+			"@lint:css"
+		],
+		"format:js": "wp-scripts format src/",
+		"i18n:make-pot": "wp i18n make-pot . languages/upsellbay-order-bump-for-woocommerce.pot --slug=upsellbay-order-bump-for-woocommerce --domain=upsellbay-order-bump-for-woocommerce --exclude=node_modules,vendor,tests",
+		"i18n:make-json": "wp i18n make-json languages/upsellbay-order-bump-for-woocommerce.pot --pretty-print",
+		"i18n": [
+			"@i18n:make-pot",
+			"@i18n:make-json"
+		],
+		"packages-update": "wp-scripts packages-update",
+		"release": "bash scripts/build-package.sh"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0",
+		"@wordpress/i18n": "^5.0.0",
+		"@wordpress/eslint-plugin": "^21.0.0",
+		"@wordpress/stylelint-config": "^23.0.0"
+	}
+}
