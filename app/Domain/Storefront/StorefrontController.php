@@ -287,7 +287,7 @@ final class StorefrontController {
 		}
 
 		$handle     = Constants::asset_handle( 'checkout-bump' );
-		$asset_file = dirname( Constants::plugin_file() ) . '/assets/frontend/checkout-bump.asset.php';
+		$asset_file = dirname( Constants::plugin_file() ) . '/assets/frontend/classic-checkout.asset.php';
 		$asset      = file_exists( $asset_file ) ? require $asset_file : [
 			'dependencies' => [],
 			'version'      => Constants::VERSION,
@@ -295,7 +295,7 @@ final class StorefrontController {
 
 		wp_enqueue_script(
 			$handle,
-			plugins_url( 'assets/frontend/checkout-bump.js', Constants::plugin_file() ),
+			plugins_url( 'assets/frontend/classic-checkout.js', Constants::plugin_file() ),
 			$asset['dependencies'] ?? [],
 			$asset['version'] ?? Constants::VERSION,
 			true
