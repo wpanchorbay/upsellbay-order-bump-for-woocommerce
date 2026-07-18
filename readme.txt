@@ -35,7 +35,7 @@ The free plugin focuses on the single highest-impact AOV action: an offer presen
 
 = Pro upgrade =
 
-Upgrade to **UpsellBay Pro** to add product page offers, cart cross-sell offers, thank-you follow-on offers, multi-bump display, advanced rules (user role, order count, lifetime spend), revenue dashboard, A/B testing, import/export, and more. The Pro add-on attaches to this free plugin through documented hooks; deactivating Pro keeps your bumps running normally.
+Upgrade to **UpsellBay Pro** to add product page offers, cart cross-sell offers, thank-you follow-on offers, multi-bump display, advanced rules (user role, order count, lifetime spend), a revenue dashboard, and offer import/export. The Pro add-on attaches to this free plugin through documented hooks; deactivating Pro keeps your bumps running normally.
 
 == Installation ==
 
