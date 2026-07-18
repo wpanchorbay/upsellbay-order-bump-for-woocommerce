@@ -705,7 +705,7 @@ final class OfferEditPage {
 			echo '<p class="description">' . esc_html__( 'Uncheck this if you want customers to be able to add multiple quantities of the offered product.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
 		} elseif ( '_ub_conflict_override' === $field ) {
 			echo '<label><input id="upsellbay-' . esc_attr( $field ) . '" name="' . esc_attr( $field ) . '" type="checkbox" value="1" ' . checked( $value, true, false ) . '> ' . esc_html__( 'Override conflict prevention (advanced)', 'upsellbay-order-bump-for-woocommerce' ) . '</label>';
-			echo '<p class="description">' . esc_html__( 'If checked, this offer may show even if it conflicts with another offer or the current cart state. Use with caution.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Dismisses the placement-crowding and funnel-overlap warnings shown when saving this offer. This does not change which offer is shown when several are eligible at once — that is always decided by priority. Use with caution.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
 
 			$reason_value = $this->current_meta['_ub_conflict_override_reason'] ?? '';
 			$is_checked   = (bool) $value;
