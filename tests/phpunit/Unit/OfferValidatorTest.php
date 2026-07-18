@@ -87,4 +87,51 @@ class OfferValidatorTest extends TestCase {
 			$this->assertArrayNotHasKey( '_ub_offer_product_id_type', $result->errors(), "expected {$placement} to accept a simple product" );
 		}
 	}
+
+	/**
+	 * Test that a negative discount value is rejected, not silently clamped.
+	 *
+	 * validate() calls normalize() first, which clamps a negative discount
+	 * value to 0 before the negativity check ever runs — so checking the
+	 * already-normalized value can never actually catch a negative input.
+	 * The check must run against the raw, pre-normalize value.
+	 */
+	public function test_rejects_negative_discount_value(): void {
+		$product_context = static fn ( int $product_id ): array => array(
+			'purchasable' => true,
+			'in_stock'    => true,
+			'visible'     => true,
+			'type'        => 'simple',
+		);
+		$validator        = new OfferValidator( new OfferSchema(), static fn (): bool => true, $product_context );
+
+		$meta                       = $this->base_meta( 'checkout_bump' );
+		$meta['_ub_discount_type']  = 'fixed_amount';
+		$meta['_ub_discount_value'] = '-10';
+		$result                     = $validator->validate( $meta );
+
+		$this->assertFalse( $result->is_valid() );
+		$this->assertArrayHasKey( '_ub_discount_value', $result->errors() );
+	}
+
+	/**
+	 * Test that a percentage discount over 100 is rejected.
+	 */
+	public function test_rejects_percent_discount_over_max(): void {
+		$product_context = static fn ( int $product_id ): array => array(
+			'purchasable' => true,
+			'in_stock'    => true,
+			'visible'     => true,
+			'type'        => 'simple',
+		);
+		$validator        = new OfferValidator( new OfferSchema(), static fn (): bool => true, $product_context );
+
+		$meta                       = $this->base_meta( 'checkout_bump' );
+		$meta['_ub_discount_type']  = 'percent';
+		$meta['_ub_discount_value'] = '150';
+		$result                     = $validator->validate( $meta );
+
+		$this->assertFalse( $result->is_valid() );
+		$this->assertArrayHasKey( '_ub_discount_value_percent', $result->errors() );
+	}
 }
