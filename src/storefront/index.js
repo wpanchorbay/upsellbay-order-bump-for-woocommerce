@@ -142,11 +142,27 @@ document.addEventListener('click', async (event) => {
 		window.jQuery(document.body).trigger('wc_fragment_refresh');
 	}
 
-	// 2. Notify WooCommerce Blocks (invalidates cached cart data so the block refreshes)
+	// 2. Notify WooCommerce Blocks. invalidateResolutionForStoreSelector()
+	// queues an unawaited background refetch of the whole cart; if a Block
+	// Checkout/Cart widget is present on this page, that refetch can land
+	// while the shopper is filling in checkout fields and wipe their
+	// in-progress contact/address input (confirmed by direct observation
+	// in the Pro plugin's equivalent React flow). Fetch the fresh cart
+	// ourselves and push it via receiveCartContents(), which explicitly
+	// excludes customer address data from what it overwrites.
 	if (window.wp && window.wp.data && window.wp.data.dispatch) {
-		const cartDispatcher = window.wp.data.dispatch('wc/store/cart');
-		if (cartDispatcher && typeof cartDispatcher.invalidateResolutionForStoreSelector === 'function') {
-			cartDispatcher.invalidateResolutionForStoreSelector('getCartData');
+		const restRoot = (cardValue(card, 'upsellbayRestUrl', config.restUrl) || '').replace(/upsellbay\/v1\/?$/, '');
+		if (restRoot) {
+			try {
+				const cartResponse = await window.fetch(`${restRoot}wc/store/v1/cart`, { credentials: 'same-origin' });
+				const cartData = await cartResponse.json();
+				const cartDispatcher = window.wp.data.dispatch('wc/store/cart');
+				if (cartDispatcher && typeof cartDispatcher.receiveCartContents === 'function') {
+					cartDispatcher.receiveCartContents(cartData);
+				}
+			} catch (error) {
+				// A failed background refresh shouldn't block the add-to-cart flow.
+			}
 		}
 	}
 });
