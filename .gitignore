@@ -100,3 +100,6 @@ AGENTS.md
 .meta/
 .antigravitycli
 .generic-ui/.phpunit.result.cache
+
+# PHPUnit result cache
+.phpunit.result.cache
