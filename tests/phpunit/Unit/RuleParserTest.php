@@ -35,7 +35,8 @@ class RuleParserTest extends TestCase {
 		$this->assertIsArray( $result );
 		$this->assertCount( 1, $result );
 		$this->assertSame( 'cart_product', $result[0]['type'] );
-		$this->assertSame( 'in', $result[0]['operator'] );
+		// The 'in' alias normalizes to the canonical runtime operator 'contains'.
+		$this->assertSame( 'contains', $result[0]['operator'] );
 		$this->assertSame( array( 123, 456 ), $result[0]['value'] );
 	}
 
@@ -60,14 +61,18 @@ class RuleParserTest extends TestCase {
 	}
 
 	/**
-	 * Test parse with unsupported rule type returns null.
+	 * Test parse with an unsupported rule type returns null.
+	 *
+	 * `user_role`/`customer_order_count`/etc. are supported rule types in the
+	 * shared rule engine, so this uses a genuinely unknown type to exercise
+	 * the rejection path.
 	 */
 	public function test_parse_unsupported_rule_type(): void {
 		$parser = new RuleParser();
 		$rules  = array(
 			array(
-				'type'     => 'user_role',
-				'operator' => 'in',
+				'type'     => 'totally_unsupported_type',
+				'operator' => 'contains',
 				'value'    => array( 'customer' ),
 			),
 		);
@@ -78,9 +83,13 @@ class RuleParserTest extends TestCase {
 	}
 
 	/**
-	 * Test parse with invalid operator defaults to 'in'.
+	 * Test parse rejects an operator the rule type does not support.
+	 *
+	 * The parser is strict: an operator that (after alias normalization) is
+	 * not in the rule type's allowed set makes the whole parse fail (null),
+	 * rather than silently defaulting.
 	 */
-	public function test_parse_invalid_operator_defaults_to_in(): void {
+	public function test_parse_rejects_invalid_operator(): void {
 		$parser = new RuleParser();
 		$rules  = array(
 			array(
@@ -92,8 +101,7 @@ class RuleParserTest extends TestCase {
 
 		$result = $parser->parse( $rules );
 
-		$this->assertIsArray( $result );
-		$this->assertSame( 'in', $result[0]['operator'] );
+		$this->assertNull( $result );
 	}
 
 	/**
@@ -148,8 +156,10 @@ class RuleParserTest extends TestCase {
 				'value'    => array( 123 ),
 			),
 			array(
+				// cart_category only supports 'contains'; use a valid operator
+				// so this exercises multi-rule parsing, not operator rejection.
 				'type'     => 'cart_category',
-				'operator' => 'not_in',
+				'operator' => 'contains',
 				'value'    => array( 10 ),
 			),
 		);

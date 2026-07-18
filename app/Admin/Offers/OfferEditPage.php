@@ -1121,12 +1121,25 @@ final class OfferEditPage {
 	 * @return array<string, string>
 	 */
 	private function offer_type_options(): array {
-		return [
+		// Presentation labels for every known type. Which of these are
+		// actually selectable is decided solely by OfferSchema::offer_types()
+		// (the single source of truth, filtered so Pro can add its types), so
+		// a free-only site offers just the checkout bump and never a type it
+		// cannot render.
+		$labels = [
 			OfferSchema::TYPE_PRODUCT_UPSELL => __( 'Product page offer', 'upsellbay-order-bump-for-woocommerce' ),
 			OfferSchema::TYPE_CART_CROSSSELL => __( 'Cart offer', 'upsellbay-order-bump-for-woocommerce' ),
 			OfferSchema::TYPE_CHECKOUT_BUMP  => __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ),
 			OfferSchema::TYPE_THANKYOU_OFFER => __( 'Thank-you follow-on offer', 'upsellbay-order-bump-for-woocommerce' ),
 		];
+
+		$available = ( new OfferSchema() )->offer_types();
+
+		return array_filter(
+			$labels,
+			static fn ( string $type ): bool => in_array( $type, $available, true ),
+			ARRAY_FILTER_USE_KEY
+		);
 	}
 
 	/**

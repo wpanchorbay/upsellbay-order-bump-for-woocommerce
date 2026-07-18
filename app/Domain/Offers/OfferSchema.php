@@ -80,7 +80,20 @@ final class OfferSchema {
 	 * @return array<int, string>
 	 */
 	public function offer_types(): array {
-		return [ self::TYPE_CHECKOUT_BUMP, self::TYPE_PRODUCT_UPSELL, self::TYPE_CART_CROSSSELL, self::TYPE_THANKYOU_OFFER ];
+		/**
+		 * Filter the offer types this install can create and validate.
+		 *
+		 * The free plugin ships and renders only the checkout bump; it is the
+		 * single source of truth for which types are selectable and saveable.
+		 * The Pro add-on hooks this filter to add `product_upsell`,
+		 * `cart_crosssell`, and `thankyou_offer` (which only Pro renders), so a
+		 * free-only site never exposes an offer type it cannot actually show.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param array<int, string> $types Available offer type keys.
+		 */
+		return Hooks::filter( 'offer_types', [ self::TYPE_CHECKOUT_BUMP ] );
 	}
 
 	/**

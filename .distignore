@@ -9,6 +9,8 @@ scripts/
 .github/
 .git/
 .gitignore
+.meta/
+.githooks/
 .editorconfig
 *.dist
 *.distignore
