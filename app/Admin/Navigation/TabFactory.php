@@ -145,7 +145,7 @@ final class TabFactory {
 					$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
 					if ( 'POST' === $method && 'edit' === $this->request_key( $request['action'] ?? '' ) ) {
 						// phpcs:ignore WordPress.Security.NonceVerification.Missing
-						$result = $this->offer_editor->save( $_POST );
+						$result = $this->offer_editor->save( wp_unslash( $_POST ) );
 						// phpcs:ignore WordPress.Security.NonceVerification.Missing
 						$posted_offer_id = isset( $_POST['offer_id'] ) ? (int) $_POST['offer_id'] : 0;
 

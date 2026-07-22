@@ -1049,7 +1049,8 @@ final class OfferEditPage {
 				return $val;
 			}
 			if ( is_string( $val ) && '' !== trim( $val ) ) {
-				$decoded = json_decode( wp_unslash( $val ), true );
+				// $request is already unslashed at the save() boundary (TabFactory), so do not unslash again here.
+				$decoded = json_decode( (string) $val, true );
 				if ( is_array( $decoded ) ) {
 					return $decoded;
 				}
