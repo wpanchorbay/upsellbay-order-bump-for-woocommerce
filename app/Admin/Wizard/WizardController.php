@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Throwable;
 use WPAnchorBay\UpsellBay\Core\Settings;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferDefaults;
+use WPAnchorBay\UpsellBay\Domain\Offers\OfferSchema;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferService;
 
 /**
@@ -103,9 +104,13 @@ final class WizardController {
 			];
 		}
 
-		$placement = $this->sanitize_key( (string) ( $request['placement'] ?? 'checkout_bump' ) );
-		$meta      = $this->defaults->for_type( $placement );
-		$meta      = array_replace(
+		$placement = $this->sanitize_key( (string) ( $request['placement'] ?? OfferSchema::TYPE_CHECKOUT_BUMP ) );
+		if ( ! in_array( $placement, ( new OfferSchema() )->offer_types(), true ) ) {
+			// Free renders only the checkout bump; never persist an offer type this install cannot display.
+			$placement = OfferSchema::TYPE_CHECKOUT_BUMP;
+		}
+		$meta = $this->defaults->for_type( $placement );
+		$meta = array_replace(
 			$meta,
 			[
 				'_ub_offer_product_id' => max( 0, (int) ( $request['offer_product_id'] ?? 0 ) ),
@@ -165,6 +170,10 @@ final class WizardController {
 	 */
 	public function render_content(): void {
 		$result = null;
+
+		// Only offer placements this install can actually render (free: checkout bump; Pro extends via the offer_types filter).
+		$upsellbay_schema     = new OfferSchema();
+		$upsellbay_placements = array_intersect_key( $upsellbay_schema->placements(), array_flip( $upsellbay_schema->offer_types() ) );
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['nonce'] ) ) {

@@ -14,6 +14,11 @@ $upsellbay_help_tip = static function ( string $text ): string {
 
 	return '<span class="description">' . esc_html( $text ) . '</span>';
 };
+
+// Placements this install can render, provided by WizardController. Fall back to the checkout bump defensively.
+$upsellbay_placements = ( isset( $upsellbay_placements ) && is_array( $upsellbay_placements ) && [] !== $upsellbay_placements )
+	? $upsellbay_placements
+	: [ 'checkout_bump' => __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ) ];
 ?>
 <div class="upsellbay-wizard">
 	<?php if ( isset( $result ) && is_array( $result ) ) : ?>
@@ -41,10 +46,9 @@ $upsellbay_help_tip = static function ( string $text ): string {
 					<th scope="row"><label for="upsellbay-wizard-placement"><?php esc_html_e( 'Placement', 'upsellbay-order-bump-for-woocommerce' ); ?></label> <?php echo $upsellbay_help_tip( __( 'Start with the offer location you want to test first. You can change placement settings later in the offer editor.', 'upsellbay-order-bump-for-woocommerce' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $upsellbay_help_tip returns escaped WooCommerce help tip markup. ?></th>
 					<td>
 						<select id="upsellbay-wizard-placement" name="placement">
-							<option value="checkout_bump"><?php esc_html_e( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ); ?></option>
-							<option value="product_upsell"><?php esc_html_e( 'Product page offer', 'upsellbay-order-bump-for-woocommerce' ); ?></option>
-							<option value="cart_crosssell"><?php esc_html_e( 'Cart offer', 'upsellbay-order-bump-for-woocommerce' ); ?></option>
-							<option value="thankyou_offer"><?php esc_html_e( 'Thank-you follow-on offer', 'upsellbay-order-bump-for-woocommerce' ); ?></option>
+							<?php foreach ( $upsellbay_placements as $upsellbay_placement_key => $upsellbay_placement_label ) : ?>
+								<option value="<?php echo esc_attr( (string) $upsellbay_placement_key ); ?>"><?php echo esc_html( (string) $upsellbay_placement_label ); ?></option>
+							<?php endforeach; ?>
 						</select>
 					</td>
 				</tr>
