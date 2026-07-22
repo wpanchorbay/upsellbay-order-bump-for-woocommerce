@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-21T14:15:07+00:00\n"
+"POT-Creation-Date: 2026-07-22T10:08:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: upsellbay-order-bump-for-woocommerce\n"
@@ -128,7 +128,7 @@ msgid "Lifetime performance"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:78
-#: app/Admin/Offers/OfferEditPage.php:1276
+#: app/Admin/Offers/OfferEditPage.php:1277
 #: app/Admin/Offers/OffersPage.php:154
 msgid "Views"
 msgstr ""
@@ -138,7 +138,7 @@ msgid "Total offer render events across all offers."
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:79
-#: app/Admin/Offers/OfferEditPage.php:1277
+#: app/Admin/Offers/OfferEditPage.php:1278
 #: app/Admin/Offers/OffersPage.php:155
 msgid "Accepts"
 msgstr ""
@@ -148,7 +148,7 @@ msgid "Total accepted offers across all offers."
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:80
-#: app/Admin/Offers/OfferEditPage.php:1278
+#: app/Admin/Offers/OfferEditPage.php:1279
 msgid "Dismissals"
 msgstr ""
 
@@ -301,7 +301,7 @@ msgid "Targeting rules"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:300
-#: templates/admin/wizard.php:70
+#: templates/admin/wizard.php:74
 msgid "Discount"
 msgstr ""
 
@@ -429,12 +429,12 @@ msgid "Offer type"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:606
-#: templates/admin/wizard.php:52
+#: templates/admin/wizard.php:56
 msgid "Offer product"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:607
-#: templates/admin/wizard.php:66
+#: templates/admin/wizard.php:70
 msgid "Headline"
 msgstr ""
 
@@ -459,7 +459,7 @@ msgid "Discount type"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:613
-#: templates/admin/wizard.php:78
+#: templates/admin/wizard.php:82
 msgid "Discount value"
 msgstr ""
 
@@ -577,7 +577,7 @@ msgid "Defines the primary intent of this offer. Used for conflict resolution an
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:689
-#: templates/admin/wizard.php:73
+#: templates/admin/wizard.php:77
 msgid "No discount"
 msgstr ""
 
@@ -634,12 +634,12 @@ msgid "Write a reason (required)"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:734
-#: templates/admin/wizard.php:56
+#: templates/admin/wizard.php:60
 msgid "Search for a product..."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:735
-#: templates/admin/wizard.php:57
+#: templates/admin/wizard.php:61
 msgid "Clear search"
 msgstr ""
 
@@ -715,56 +715,53 @@ msgstr ""
 msgid "Advanced users can add extra placement config keys here. The position selector preserves unknown keys when possible."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1130
+#: app/Admin/Offers/OfferEditPage.php:1131
 #: app/Admin/Offers/OffersPage.php:537
 #: app/Admin/Offers/OffersPage.php:555
 #: app/Domain/Offers/OfferSchema.php:109
-#: templates/admin/wizard.php:45
 msgid "Product page offer"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1131
+#: app/Admin/Offers/OfferEditPage.php:1132
 #: app/Admin/Offers/OffersPage.php:538
 #: app/Admin/Offers/OffersPage.php:556
-#: templates/admin/wizard.php:46
 msgid "Cart offer"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1132
+#: app/Admin/Offers/OfferEditPage.php:1133
 #: app/Admin/Offers/OffersPage.php:536
 #: app/Admin/Offers/OffersPage.php:554
 #: app/Admin/Settings/SettingsPage.php:502
 #: app/Domain/Offers/OfferSchema.php:108
-#: templates/admin/wizard.php:44
+#: templates/admin/wizard.php:21
 msgid "Checkout bump"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1133
-#: templates/admin/wizard.php:47
+#: app/Admin/Offers/OfferEditPage.php:1134
 msgid "Thank-you follow-on offer"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1154
+#: app/Admin/Offers/OfferEditPage.php:1155
 msgid "A checkout bump is a last-step add-on shown on checkout before Place order. Shoppers can add it without leaving checkout. It appears when the offer is active, its rules match the current cart or checkout context, and the offered product is available."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1155
+#: app/Admin/Offers/OfferEditPage.php:1156
 msgid "A product page offer is a related add-on shown near the add-to-cart area on matching product pages. It helps shoppers add a complementary item while considering a product. It appears when the offer is active, the viewed product matches your rules, and the offered product is available."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1156
+#: app/Admin/Offers/OfferEditPage.php:1157
 msgid "A cart offer is a cross-sell shown while shoppers review their cart. It recommends an extra item before they continue to checkout. It appears when the offer is active, the current cart matches your rules, and the offered product is available."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1157
+#: app/Admin/Offers/OfferEditPage.php:1158
 msgid "A thank-you follow-on offer is a post-purchase offer shown on the order received page after the main order is complete. It sends shoppers to a separate checkout for the extra item. It appears when the offer is active, the completed order matches your rules, and the offered product is available."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1262
+#: app/Admin/Offers/OfferEditPage.php:1263
 msgid "Performance stats will appear here after the offer is saved and starts receiving traffic."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1279
+#: app/Admin/Offers/OfferEditPage.php:1280
 msgid "Accept rate"
 msgstr ""
 
@@ -797,7 +794,7 @@ msgid "Offer"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:151
-#: templates/admin/wizard.php:41
+#: templates/admin/wizard.php:46
 msgid "Placement"
 msgstr ""
 
@@ -1155,25 +1152,25 @@ msgstr ""
 msgid "Backing up, migrating, and bulk-importing UpsellBay offers is available in UpsellBay Pro."
 msgstr ""
 
-#: app/Admin/Wizard/WizardController.php:95
+#: app/Admin/Wizard/WizardController.php:96
 msgid "You do not have permission to run the UpsellBay wizard."
 msgstr ""
 
-#: app/Admin/Wizard/WizardController.php:102
+#: app/Admin/Wizard/WizardController.php:103
 msgid "Wizard save could not be verified. Please try again."
 msgstr ""
 
-#: app/Admin/Wizard/WizardController.php:122
+#: app/Admin/Wizard/WizardController.php:127
 msgid "Checkout bump offer"
 msgstr ""
 
 #. translators: %s: exception message.
-#: app/Admin/Wizard/WizardController.php:130
+#: app/Admin/Wizard/WizardController.php:135
 #, php-format
 msgid "Failed to save offer via wizard: %s"
 msgstr ""
 
-#: app/Admin/Wizard/WizardController.php:145
+#: app/Admin/Wizard/WizardController.php:150
 msgid "The offer draft created."
 msgstr ""
 
@@ -1429,62 +1426,62 @@ msgstr ""
 msgid "One-Time Offer"
 msgstr ""
 
-#: templates/admin/wizard.php:25
+#: templates/admin/wizard.php:30
 msgid "View / Edit Offer"
 msgstr ""
 
-#: templates/admin/wizard.php:31
+#: templates/admin/wizard.php:36
 msgid "An error occurred."
 msgstr ""
 
-#: templates/admin/wizard.php:41
+#: templates/admin/wizard.php:46
 msgid "Start with the offer location you want to test first. You can change placement settings later in the offer editor."
 msgstr ""
 
-#: templates/admin/wizard.php:52
+#: templates/admin/wizard.php:56
 msgid "Choose the product shoppers can add from the first offer. The draft is not shown to shoppers until published."
 msgstr ""
 
-#: templates/admin/wizard.php:66
+#: templates/admin/wizard.php:70
 msgid "Keep this short and specific. It appears next to the offer product in the selected placement."
 msgstr ""
 
-#: templates/admin/wizard.php:70
+#: templates/admin/wizard.php:74
 msgid "Optionally offer a discount to encourage shoppers to accept."
 msgstr ""
 
-#: templates/admin/wizard.php:74
+#: templates/admin/wizard.php:78
 msgid "Percentage (%)"
 msgstr ""
 
-#: templates/admin/wizard.php:75
+#: templates/admin/wizard.php:79
 msgid "Fixed amount"
 msgstr ""
 
-#: templates/admin/wizard.php:76
+#: templates/admin/wizard.php:80
 msgid "Fixed price"
 msgstr ""
 
-#: templates/admin/wizard.php:82
+#: templates/admin/wizard.php:86
 msgid "Targeting rule"
 msgstr ""
 
-#: templates/admin/wizard.php:82
+#: templates/admin/wizard.php:86
 msgid "Optionally restrict when this offer appears. You can add more rules later."
 msgstr ""
 
-#: templates/admin/wizard.php:89
+#: templates/admin/wizard.php:93
 msgid "Preview first"
 msgstr ""
 
-#: templates/admin/wizard.php:89
+#: templates/admin/wizard.php:93
 msgid "Test mode is admin-only and helps verify the offer before live shoppers can see it."
 msgstr ""
 
-#: templates/admin/wizard.php:93
+#: templates/admin/wizard.php:97
 msgid "Enable test mode so only admins can preview the offer before publishing."
 msgstr ""
 
-#: templates/admin/wizard.php:99
+#: templates/admin/wizard.php:103
 msgid "Create draft offer"
 msgstr ""

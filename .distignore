@@ -27,9 +27,9 @@ package.json
 package-lock.json
 bun.lock
 webpack.config.js
-src/
 graphify-out/
 *.md
 *.zip
 *.log
+*.map
 .test-url.php
