@@ -71,3 +71,14 @@ Your bumps stop rendering, but your offer data is preserved. You can reactivate 
 * Order-item attribution (HPOS-safe).
 * Aggregate accept counter (views, accepts, dismissals).
 * First-run setup wizard and test mode.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+Initial release.
+
+== Screenshots ==
+
+1. The order bump displayed above the Place Order button on the checkout.
+2. Creating an order bump in WooCommerce → Order Bumps.
+3. The first-run setup wizard for your first offer.
