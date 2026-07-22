@@ -14,10 +14,11 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 $upsellbay_settings = get_option( 'upsellbay_settings', [] );
 
-// Conservative default: preserve data. Delete only if the merchant opted in.
-$upsellbay_delete_on_uninstall = is_array( $upsellbay_settings ) && ! empty( $upsellbay_settings['delete_on_uninstall'] );
+// Conservative default: preserve data. Delete only if the merchant opted in
+// (the Data settings section stores this choice under 'cleanup_on_delete').
+$upsellbay_cleanup_on_delete = is_array( $upsellbay_settings ) && ! empty( $upsellbay_settings['cleanup_on_delete'] );
 
-if ( ! $upsellbay_delete_on_uninstall ) {
+if ( ! $upsellbay_cleanup_on_delete ) {
 	return;
 }
 

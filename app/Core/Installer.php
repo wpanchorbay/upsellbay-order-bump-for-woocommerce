@@ -151,7 +151,7 @@ final class Installer {
 		if ( isset( $GLOBALS['wpdb'] ) ) {
 			$wpdb = $GLOBALS['wpdb'];
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- One-time uninstall cleanup, not a cached runtime read.
-			$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '_ub_%'" );
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE %s", $wpdb->esc_like( '_ub_' ) . '%' ) );
 			$wpdb->query( "DELETE FROM {$wpdb->posts} WHERE post_type = '" . esc_sql( Constants::OFFER_POST_TYPE ) . "'" );
 			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		}
