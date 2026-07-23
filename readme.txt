@@ -3,7 +3,7 @@ Contributors: wpanchorbay
 Tags: woocommerce, order bump, checkout, aov, upsell
 Requires at least: 6.6
 Tested up to: 7.0
-Requires PHP: 7.4
+Requires PHP: 8.0
 WC requires at least: 9.0
 WC tested up to: 10.9
 Requires Plugins: woocommerce

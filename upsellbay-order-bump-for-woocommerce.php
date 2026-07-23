@@ -5,7 +5,7 @@
  * Description:       WooCommerce-native order bump offers on classic and Block checkout. Increase average order value without replacing checkout.
  * Version:           1.0.0
  * Requires at least:  6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.0
  * Author:            WPAnchorBay
  * Author URI:        https://wpanchorbay.com/
  * License:           GPL-2.0-or-later

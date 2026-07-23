@@ -45,7 +45,7 @@ final class Constants {
 	public const DOCS_URL                    = 'https://docs.wpanchorbay.com/upsellbay/';
 	public const SUPPORT_URL                 = 'https://wpanchorbay.com/support/';
 	public const SETTINGS_URL                = 'admin.php?page=upsellbay&tab=settings';
-	public const MIN_PHP_VERSION             = '7.4';
+	public const MIN_PHP_VERSION             = '8.0';
 	public const MIN_WP_VERSION              = '6.6';
 	public const MIN_WC_VERSION              = '9.0';
 	public const ATTRIBUTION_OFFER_ID        = '_ub_offer_id';
