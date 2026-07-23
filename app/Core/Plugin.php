@@ -31,7 +31,9 @@ use WPAnchorBay\UpsellBay\Admin\OverviewSummary;
 use WPAnchorBay\UpsellBay\Admin\PreviewLinks;
 use WPAnchorBay\UpsellBay\Admin\Settings\SettingsPage;
 use WPAnchorBay\UpsellBay\Admin\Wizard\WizardController;
+use WPAnchorBay\UpsellBay\Api\ProductsController;
 use WPAnchorBay\UpsellBay\Api\Routes\OfferPreviewRoute;
+use WPAnchorBay\UpsellBay\Api\Routes\ProductsRoute;
 use WPAnchorBay\UpsellBay\Api\Routes\PublicOfferRoutes;
 use WPAnchorBay\UpsellBay\Data\CartSession;
 use WPAnchorBay\UpsellBay\Data\OfferRepository;
@@ -191,6 +193,8 @@ final class Plugin {
 			)
 		);
 		$this->container->set( OfferPreviewRoute::class, static fn ( Container $c ): OfferPreviewRoute => new OfferPreviewRoute( $c->get( OfferService::class ) ) );
+		$this->container->set( ProductsController::class, static fn (): ProductsController => new ProductsController() );
+		$this->container->set( ProductsRoute::class, static fn ( Container $c ): ProductsRoute => new ProductsRoute( $c->get( ProductsController::class ) ) );
 		$this->container->set( TokenHelper::class, static fn (): TokenHelper => new TokenHelper() );
 		$this->container->set( RateLimiter::class, static fn (): RateLimiter => new RateLimiter() );
 		$this->container->set( OfferListTable::class, static fn ( Container $c ): OfferListTable => new OfferListTable( $c->get( OfferRepository::class ), $c->get( OfferService::class ) ) );
@@ -256,6 +260,7 @@ final class Plugin {
 
 		add_action( 'rest_api_init', [ $this->container->get( PublicOfferRoutes::class ), 'register_routes' ] );
 		add_action( 'rest_api_init', [ $this->container->get( OfferPreviewRoute::class ), 'register_routes' ] );
+		add_action( 'rest_api_init', [ $this->container->get( ProductsRoute::class ), 'register' ] );
 
 		/**
 		 * Fires during rest_api_init, after the host's own routes register.

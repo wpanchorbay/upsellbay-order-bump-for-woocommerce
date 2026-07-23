@@ -72,7 +72,9 @@ if ( file_exists( $upsellbay_autoload ) ) {
 	require_once __DIR__ . '/app/Utils/TokenHelper.php';
 	require_once __DIR__ . '/app/Utils/RateLimiter.php';
 	require_once __DIR__ . '/app/Utils/ColorHelper.php';
+	require_once __DIR__ . '/app/Api/ProductsController.php';
 	require_once __DIR__ . '/app/Api/Routes/OfferPreviewRoute.php';
+	require_once __DIR__ . '/app/Api/Routes/ProductsRoute.php';
 	require_once __DIR__ . '/app/Api/Routes/PublicOfferRoutes.php';
 	require_once __DIR__ . '/app/Admin/AdminAssets.php';
 	require_once __DIR__ . '/app/Admin/AdminPage.php';
