@@ -258,6 +258,22 @@ final class Plugin {
 		$this->container->get( StoreApiExtender::class )->register_hooks();
 		$this->container->get( BlockCheckoutIntegration::class )->register_hooks();
 
+		// Count accepts and dismissals from the public offer-interaction hooks so the
+		// offers list, editor stats, and dashboard reflect real shopper interactions.
+		$offer_repository = $this->container->get( OfferRepository::class );
+		add_action(
+			Constants::hook_name( 'offer_accepted' ),
+			static function ( $offer_id ) use ( $offer_repository ): void {
+				$offer_repository->increment_counter( (int) $offer_id, 'accepts' );
+			}
+		);
+		add_action(
+			Constants::hook_name( 'offer_dismissed' ),
+			static function ( $offer_id ) use ( $offer_repository ): void {
+				$offer_repository->increment_counter( (int) $offer_id, 'dismissals' );
+			}
+		);
+
 		add_action( 'rest_api_init', [ $this->container->get( PublicOfferRoutes::class ), 'register_routes' ] );
 		add_action( 'rest_api_init', [ $this->container->get( OfferPreviewRoute::class ), 'register_routes' ] );
 		add_action( 'rest_api_init', [ $this->container->get( ProductsRoute::class ), 'register' ] );
