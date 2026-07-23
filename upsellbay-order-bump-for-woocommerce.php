@@ -97,7 +97,6 @@ if ( file_exists( $upsellbay_autoload ) ) {
 	require_once __DIR__ . '/app/Admin/Settings/SettingsPage.php';
 	require_once __DIR__ . '/app/Admin/Settings/SettingsSectionNavigation.php';
 	require_once __DIR__ . '/app/Admin/Settings/StyleSection.php';
-	require_once __DIR__ . '/app/Admin/Tools/ToolsPage.php';
 	require_once __DIR__ . '/app/Admin/Wizard/WizardController.php';
 }
 
