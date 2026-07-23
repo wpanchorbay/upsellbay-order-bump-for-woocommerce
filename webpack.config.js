@@ -9,7 +9,6 @@ module.exports = {
 		'admin/js/upsellbay-analytics': path.resolve(__dirname, 'src/admin/analytics/index.js'),
 		'frontend/classic-checkout': path.resolve(__dirname, 'src/classic-checkout/index.js'),
 		'frontend/block-checkout': path.resolve(__dirname, 'src/block-checkout/index.js'),
-		'frontend/storefront': path.resolve(__dirname, 'src/storefront/index.js'),
 	},
 	output: {
 		...defaultConfig.output,

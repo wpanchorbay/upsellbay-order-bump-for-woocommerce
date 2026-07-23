@@ -596,21 +596,6 @@ window.jQuery(function ($) {
       _ub_headline: __('Complete your order with this add-on', 'upsellbay'),
       _ub_button_text: __('Add to order', 'upsellbay'),
     },
-    product_upsell: {
-      _ub_section_heading: __('Recommended for you', 'upsellbay'),
-      _ub_headline: __('Frequently bought with this product', 'upsellbay'),
-      _ub_button_text: __('Add item', 'upsellbay'),
-    },
-    cart_crosssell: {
-      _ub_section_heading: __('Recommended for you', 'upsellbay'),
-      _ub_headline: __('Recommended for your cart', 'upsellbay'),
-      _ub_button_text: __('Add to cart', 'upsellbay'),
-    },
-    thankyou_offer: {
-      _ub_section_heading: __('Recommended for you', 'upsellbay'),
-      _ub_headline: __('Add another useful item', 'upsellbay'),
-      _ub_button_text: __('View offer', 'upsellbay'),
-    },
   };
 
   let lastType = $select.val() || 'checkout_bump';
@@ -667,10 +652,7 @@ window.jQuery(function ($) {
     }
 
     const offerTypeToPositions = {
-      'checkout_bump': ['before_submit'],
-      'product_upsell': ['after_add_to_cart'],
-      'cart_crosssell': ['after_cart_table'],
-      'thankyou_offer': ['order_received_actions']
+      'checkout_bump': ['before_submit']
     };
 
     function parseConfig() {
