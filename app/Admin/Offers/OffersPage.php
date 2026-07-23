@@ -77,7 +77,7 @@ final class OffersPage {
 	public function empty_state(): array {
 		return [
 			'title'   => __( 'No UpsellBay offers yet', 'upsellbay-order-bump-for-woocommerce' ),
-			'message' => __( 'Create a checkout bump, product offer, cart offer, or thank-you follow-on offer when you are ready to test it.', 'upsellbay-order-bump-for-woocommerce' ),
+			'message' => __( 'Create your first checkout bump offer when you are ready to test it.', 'upsellbay-order-bump-for-woocommerce' ),
 			'actions' => [
 				[
 					'label' => __( 'Create offer', 'upsellbay-order-bump-for-woocommerce' ),

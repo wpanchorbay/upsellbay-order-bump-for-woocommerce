@@ -19,6 +19,7 @@ use WPAnchorBay\UpsellBay\Core\Constants;
 use WPAnchorBay\UpsellBay\Core\Hooks;
 use WPAnchorBay\UpsellBay\Data\CartSession;
 use WPAnchorBay\UpsellBay\Domain\Cart\CartMutator;
+use WPAnchorBay\UpsellBay\Domain\Offers\OfferSchema;
 use WPAnchorBay\UpsellBay\Utils\TokenHelper;
 
 /**
@@ -113,7 +114,7 @@ final class PublicOfferRoutes {
 						'sanitize_callback' => 'sanitize_key',
 						'validate_callback' => static fn( $value ) => in_array(
 							sanitize_key( $value ),
-							[ 'checkout_bump', 'cart_crosssell', 'product_upsell', 'thankyou_offer' ],
+							( new OfferSchema() )->offer_types(),
 							true
 						),
 					],
@@ -158,7 +159,7 @@ final class PublicOfferRoutes {
 						'sanitize_callback' => 'sanitize_key',
 						'validate_callback' => static fn( $value ) => in_array(
 							sanitize_key( $value ),
-							[ 'checkout_bump', 'cart_crosssell', 'product_upsell', 'thankyou_offer' ],
+							( new OfferSchema() )->offer_types(),
 							true
 						),
 					],

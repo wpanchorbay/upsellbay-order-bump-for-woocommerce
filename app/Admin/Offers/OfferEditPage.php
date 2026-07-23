@@ -697,7 +697,7 @@ final class OfferEditPage {
 			echo '<p class="description">' . esc_html__( 'Optional short description shown below the headline. Max 240 characters. Supports limited HTML: links, line breaks, bold, italic.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
 		} elseif ( '_ub_section_heading' === $field ) {
 			echo '<input id="upsellbay-' . esc_attr( $field ) . '" name="' . esc_attr( $field ) . '" type="text" class="regular-text" value="' . esc_attr( (string) $value ) . '" maxlength="80">';
-			echo '<p class="description">' . esc_html__( 'Controls the heading shown above the cart offer list in block and classic checkout. Leave blank to use the default Recommended for you.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Controls the heading shown above the offer at checkout, in both block and classic checkout. Leave blank to use the default Recommended for you.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
 		} elseif ( '_ub_show_image' === $field ) {
 			echo '<label><input id="upsellbay-' . esc_attr( $field ) . '" name="' . esc_attr( $field ) . '" type="checkbox" value="1" ' . checked( $value, true, false ) . '> ' . esc_html__( 'Show the WooCommerce product image when available.', 'upsellbay-order-bump-for-woocommerce' ) . '</label>';
 		} elseif ( '_ub_hide_if_in_cart' === $field ) {
