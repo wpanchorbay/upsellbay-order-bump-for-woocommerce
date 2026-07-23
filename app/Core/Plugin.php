@@ -183,8 +183,7 @@ final class Plugin {
 				static fn ( int $offer_id ): ?array => $c->get( OfferService::class )->get( $offer_id ),
 				$c->get( CartMutator::class ),
 				$c->get( CartSession::class ),
-				static fn ( string $endpoint, string $client_key ): bool => $c->get( RateLimiter::class )->hit( $endpoint, $client_key ),
-				$c->get( TokenHelper::class )
+				static fn ( string $endpoint, string $client_key ): bool => $c->get( RateLimiter::class )->hit( $endpoint, $client_key )
 			)
 		);
 		$this->container->set( OfferPreviewRoute::class, static fn ( Container $c ): OfferPreviewRoute => new OfferPreviewRoute( $c->get( OfferService::class ) ) );

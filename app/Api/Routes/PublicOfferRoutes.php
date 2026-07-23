@@ -20,7 +20,6 @@ use WPAnchorBay\UpsellBay\Core\Hooks;
 use WPAnchorBay\UpsellBay\Data\CartSession;
 use WPAnchorBay\UpsellBay\Domain\Cart\CartMutator;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferSchema;
-use WPAnchorBay\UpsellBay\Utils\TokenHelper;
 
 /**
  * Shopper-safe public REST route handlers.
@@ -57,29 +56,20 @@ final class PublicOfferRoutes {
 	private $rate_limit;
 
 	/**
-	 * Token helper.
-	 *
-	 * @var TokenHelper
-	 */
-	private TokenHelper $tokens;
-
-	/**
 	 * Constructor.
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param callable         $offer_loader Offer loader.
-	 * @param CartMutator      $cart         Cart mutator.
-	 * @param CartSession      $session      Cart session.
-	 * @param callable         $rate_limit   Rate limiter.
-	 * @param TokenHelper|null $tokens       Token helper.
+	 * @param callable    $offer_loader Offer loader.
+	 * @param CartMutator $cart         Cart mutator.
+	 * @param CartSession $session      Cart session.
+	 * @param callable    $rate_limit   Rate limiter.
 	 */
-	public function __construct( callable $offer_loader, CartMutator $cart, CartSession $session, callable $rate_limit, ?TokenHelper $tokens = null ) {
+	public function __construct( callable $offer_loader, CartMutator $cart, CartSession $session, callable $rate_limit ) {
 		$this->offer_loader = $offer_loader;
 		$this->cart         = $cart;
 		$this->session      = $session;
 		$this->rate_limit   = $rate_limit;
-		$this->tokens       = $tokens ?? new TokenHelper();
 	}
 
 	/**
@@ -139,58 +129,6 @@ final class PublicOfferRoutes {
 		);
 		register_rest_route(
 			Constants::REST_NAMESPACE,
-			'/cart-offer-add',
-			[
-				'methods'             => 'POST',
-				'callback'            => [ $this, 'cart_offer_add' ],
-				'permission_callback' => '__return_true',
-				'args'                => [
-					'offer_id'          => [
-						'required'          => true,
-						'type'              => 'integer',
-						'minimum'           => 1,
-						'sanitize_callback' => 'absint',
-						'validate_callback' => static fn( $value ) => absint( $value ) > 0,
-					],
-					'placement'         => [
-						'required'          => false,
-						'type'              => 'string',
-						'default'           => 'cart_crosssell',
-						'sanitize_callback' => 'sanitize_key',
-						'validate_callback' => static fn( $value ) => in_array(
-							sanitize_key( $value ),
-							( new OfferSchema() )->offer_types(),
-							true
-						),
-					],
-					'source_order_id'   => [
-						'required'          => false,
-						'type'              => 'integer',
-						'default'           => 0,
-						'sanitize_callback' => 'absint',
-					],
-					'source_order_key'  => [
-						'required'          => false,
-						'type'              => 'string',
-						'default'           => '',
-						'sanitize_callback' => 'sanitize_text_field',
-					],
-					'token'             => [
-						'required'          => true,
-						'type'              => 'string',
-						'sanitize_callback' => 'sanitize_text_field',
-					],
-					'viewed_product_id' => [
-						'required'          => false,
-						'type'              => 'integer',
-						'default'           => 0,
-						'sanitize_callback' => 'absint',
-					],
-				],
-			]
-		);
-		register_rest_route(
-			Constants::REST_NAMESPACE,
 			'/dismiss',
 			[
 				'methods'             => 'POST',
@@ -209,18 +147,6 @@ final class PublicOfferRoutes {
 						'type'              => 'string',
 						'default'           => '',
 						'sanitize_callback' => 'sanitize_key',
-					],
-					'source_order_id'   => [
-						'required'          => false,
-						'type'              => 'integer',
-						'default'           => 0,
-						'sanitize_callback' => 'absint',
-					],
-					'source_order_key'  => [
-						'required'          => false,
-						'type'              => 'string',
-						'default'           => '',
-						'sanitize_callback' => 'sanitize_text_field',
 					],
 					'token'             => [
 						'required'          => true,
@@ -283,66 +209,6 @@ final class PublicOfferRoutes {
 	}
 
 	/**
-	 * Add a product-page or cart offer.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param mixed $request Request or array.
-	 * @return array<string, mixed>|\WP_REST_Response
-	 */
-	public function cart_offer_add( $request ) {
-		$params = $this->params( $request );
-		$guard  = $this->guard( 'cart_offer_add', $params );
-		if ( null !== $guard ) {
-			return $guard;
-		}
-
-		$offer = ( $this->offer_loader )( (int) $params['offer_id'] );
-		if ( null === $offer ) {
-			return $this->response(
-				404,
-				[
-					'success' => false,
-					'message' => __( 'Offer not found.', 'upsellbay-order-bump-for-woocommerce' ),
-				]
-			);
-		}
-
-		$placement = (string) ( $params['placement'] ?? 'cart_crosssell' );
-
-		if ( 'thankyou_offer' === $placement ) {
-			$context = $this->source_order_context( $params );
-			if ( null === $context ) {
-				return $this->response(
-					400,
-					[
-						'success' => false,
-						'message' => __( 'This order could not be verified for the follow-on offer.', 'upsellbay-order-bump-for-woocommerce' ),
-						'notices' => [],
-					]
-				);
-			}
-		} else {
-			$context = $this->build_request_context( $params, $placement );
-		}
-
-		$result = $this->cart->accept(
-			$offer,
-			$placement,
-			$context
-		);
-
-		if ( true === ( $result['success'] ?? false ) ) {
-			Hooks::action( 'offer_accepted', (int) $params['offer_id'], $placement, $result );
-			$result['message'] = __( 'Offer added to your cart.', 'upsellbay-order-bump-for-woocommerce' );
-		} elseif ( isset( $result['errors'] ) ) {
-			$result['message'] = $this->error_message( (array) $result['errors'] );
-		}
-
-		return $this->response( true === ( $result['success'] ?? false ) ? 200 : 400, $result + [ 'notices' => [] ] );
-	}
-
-	/**
 	 * Map internal validator errors to safe shopper-facing messages.
 	 *
 	 * @param array<int, string> $errors Validator error keys.
@@ -359,51 +225,6 @@ final class PublicOfferRoutes {
 			'subscription_discount_blocked' => __( 'Discounts cannot be applied to subscription products.', 'upsellbay-order-bump-for-woocommerce' ),
 			default                => __( 'Unable to add this offer. Please try again.', 'upsellbay-order-bump-for-woocommerce' ),
 		};
-	}
-
-	/**
-	 * Build a cart-like rule context from a verified source order.
-	 *
-	 * @param array<string, mixed> $params Request params.
-	 * @return array<string, mixed>|null Null when the order cannot be verified.
-	 */
-	private function source_order_context( array $params ): ?array {
-		$order_id = (int) ( $params['source_order_id'] ?? 0 );
-		if ( $order_id <= 0 || ! function_exists( 'wc_get_order' ) ) {
-			return null;
-		}
-
-		$order = wc_get_order( $order_id );
-		if ( ! is_object( $order ) || ! $this->can_use_source_order( $order, (string) ( $params['source_order_key'] ?? '' ) ) ) {
-			return null;
-		}
-
-		$product_ids  = [];
-		$category_ids = [];
-		$tag_ids      = [];
-
-		if ( method_exists( $order, 'get_items' ) ) {
-			foreach ( $order->get_items() as $item ) {
-				$product_id = $this->order_item_product_id( $item );
-				if ( $product_id <= 0 ) {
-					continue;
-				}
-
-				$product_ids[] = $product_id;
-				$category_ids  = array_merge( $category_ids, $this->product_term_ids( $product_id, 'product_cat' ) );
-				$tag_ids       = array_merge( $tag_ids, $this->product_term_ids( $product_id, 'product_tag' ) );
-			}
-		}
-
-		return [
-			'cart_product_ids'    => array_values( array_unique( $product_ids ) ),
-			'cart_category_ids'   => array_values( array_unique( $category_ids ) ),
-			'cart_tag_ids'        => array_values( array_unique( $tag_ids ) ),
-			'cart_subtotal'       => method_exists( $order, 'get_subtotal' ) ? (string) $order->get_subtotal() : '0',
-			'source_context'      => 'thankyou',
-			'source_order_id'     => $order_id,
-			'source_order_status' => method_exists( $order, 'get_status' ) ? (string) $order->get_status() : '',
-		];
 	}
 
 	/**
@@ -457,45 +278,6 @@ final class PublicOfferRoutes {
 		}
 
 		return $context;
-	}
-
-	/**
-	 * Confirm the shopper can use a source order for follow-on eligibility.
-	 *
-	 * @param object $order Source order.
-	 * @param string $source_order_key Submitted source order key.
-	 */
-	private function can_use_source_order( object $order, string $source_order_key ): bool {
-		$status = method_exists( $order, 'get_status' ) ? (string) $order->get_status() : '';
-		if ( in_array( $status, [ 'failed', 'cancelled', 'refunded' ], true ) ) {
-			return false;
-		}
-
-		if ( '' !== $source_order_key && method_exists( $order, 'get_order_key' ) && hash_equals( (string) $order->get_order_key(), $source_order_key ) ) {
-			return true;
-		}
-
-		$order_user_id = method_exists( $order, 'get_user_id' ) ? (int) $order->get_user_id() : 0;
-		$current_user  = function_exists( 'get_current_user_id' ) ? get_current_user_id() : 0;
-
-		return $order_user_id > 0 && $order_user_id === $current_user;
-	}
-
-	/**
-	 * Return the product ID represented by an order item.
-	 *
-	 * @param mixed $item Order item.
-	 */
-	private function order_item_product_id( $item ): int {
-		if ( is_object( $item ) && method_exists( $item, 'get_product_id' ) ) {
-			return (int) $item->get_product_id();
-		}
-
-		if ( is_array( $item ) ) {
-			return (int) ( $item['product_id'] ?? 0 );
-		}
-
-		return 0;
 	}
 
 	/**
@@ -565,7 +347,32 @@ final class PublicOfferRoutes {
 		}
 
 		$token = (string) ( $params['token'] ?? '' );
-		if ( '' === $token || ( ! $this->session->validate_token( $token ) && ! $this->validate_thankyou_action_token( $endpoint, $params, $token ) ) ) {
+
+		/**
+		 * Authorize a public offer action that carries a non-session token.
+		 *
+		 * The per-session shopper token is checked first and short-circuits this
+		 * filter, so a valid checkout-bump request never invokes add-on code. An
+		 * add-on returns true only when its own proof of ownership validates for
+		 * endpoints where the WooCommerce session is unavailable (for example a
+		 * post-purchase, order-bound signed token). Contract: the default MUST
+		 * stay false; callbacks are consulted only after the session token has
+		 * failed, run before the offer's own eligibility checks, and must be
+		 * cheap (O(1); no uncached remote or database calls).
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param bool                 $valid    Whether the token authorizes the action. Default false.
+		 * @param string               $endpoint Endpoint key.
+		 * @param array<string, mixed> $params   Request params.
+		 * @param string               $token    Submitted token.
+		 */
+		$authorized = '' !== $token && (
+			$this->session->validate_token( $token )
+			|| (bool) Hooks::filter( 'offer_action_token_valid', false, $endpoint, $params, $token )
+		);
+
+		if ( ! $authorized ) {
 			Hooks::action( 'api_request_failed', $endpoint, 'invalid_token', $params );
 			return $this->response(
 				403,
@@ -588,42 +395,6 @@ final class PublicOfferRoutes {
 		}
 
 		return null;
-	}
-
-	/**
-	 * Validate a stateless thank-you action token.
-	 *
-	 * WooCommerce can rotate the cart session after checkout. Thank-you offers
-	 * therefore use an order-bound signed token and still verify the source
-	 * order before accepting the offer.
-	 *
-	 * @param string               $endpoint Endpoint key.
-	 * @param array<string, mixed> $params   Request params.
-	 * @param string               $token    Submitted token.
-	 */
-	private function validate_thankyou_action_token( string $endpoint, array $params, string $token ): bool {
-		if ( ! in_array( $endpoint, [ 'cart_offer_add', 'dismiss' ], true ) ) {
-			return false;
-		}
-
-		if ( 'thankyou_offer' !== (string) ( $params['placement'] ?? '' ) ) {
-			return false;
-		}
-
-		$order_id  = (int) ( $params['source_order_id'] ?? 0 );
-		$order_key = (string) ( $params['source_order_key'] ?? '' );
-		if ( $order_id <= 0 || '' === $order_key ) {
-			return false;
-		}
-
-		return $this->tokens->verify_action(
-			$token,
-			'thankyou_offer',
-			[
-				'source_order_id'  => $order_id,
-				'source_order_key' => $order_key,
-			]
-		);
 	}
 
 	/**
