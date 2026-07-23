@@ -346,6 +346,20 @@ final class PublicOfferRoutes {
 			wc_load_cart();
 		}
 
+		// Rate-limit before authorization so rejected requests (invalid tokens
+		// included) cannot run unthrottled work — such as the extension token
+		// validator hooked below.
+		if ( ! ( $this->rate_limit )( $endpoint, $client_key ) ) {
+			Hooks::action( 'api_request_failed', $endpoint, 'rate_limited', $params );
+			return $this->response(
+				429,
+				[
+					'success' => false,
+					'message' => __( 'Too many requests.', 'upsellbay-order-bump-for-woocommerce' ),
+				]
+			);
+		}
+
 		$token = (string) ( $params['token'] ?? '' );
 
 		/**
@@ -357,8 +371,8 @@ final class PublicOfferRoutes {
 		 * endpoints where the WooCommerce session is unavailable (for example a
 		 * post-purchase, order-bound signed token). Contract: the default MUST
 		 * stay false; callbacks are consulted only after the session token has
-		 * failed, run before the offer's own eligibility checks, and must be
-		 * cheap (O(1); no uncached remote or database calls).
+		 * failed, run after rate-limiting but before the offer's own eligibility
+		 * checks, and must be cheap (O(1); no uncached remote or database calls).
 		 *
 		 * @since 1.0.0
 		 *
@@ -379,17 +393,6 @@ final class PublicOfferRoutes {
 				[
 					'success' => false,
 					'message' => __( 'Invalid session token.', 'upsellbay-order-bump-for-woocommerce' ),
-				]
-			);
-		}
-
-		if ( ! ( $this->rate_limit )( $endpoint, $client_key ) ) {
-			Hooks::action( 'api_request_failed', $endpoint, 'rate_limited', $params );
-			return $this->response(
-				429,
-				[
-					'success' => false,
-					'message' => __( 'Too many requests.', 'upsellbay-order-bump-for-woocommerce' ),
 				]
 			);
 		}
