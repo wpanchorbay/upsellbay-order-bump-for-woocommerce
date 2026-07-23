@@ -527,22 +527,10 @@ final class OfferValidator {
 			return '';
 		}
 
-		$expected = [
-			OfferSchema::TYPE_CHECKOUT_BUMP  => 'before_submit',
-			OfferSchema::TYPE_PRODUCT_UPSELL => 'after_add_to_cart',
-			OfferSchema::TYPE_CART_CROSSSELL => 'after_cart_table',
-			OfferSchema::TYPE_THANKYOU_OFFER => 'order_received_actions',
-		];
+		$expected = ( new OfferSchema() )->offer_type_positions();
 
 		if ( isset( $expected[ $offer_type ] ) && (string) $config['position'] !== $expected[ $offer_type ] ) {
-			$messages = [
-				OfferSchema::TYPE_CHECKOUT_BUMP  => 'Checkout bump display position must use the checkout bump area.',
-				OfferSchema::TYPE_PRODUCT_UPSELL => 'Product page offer display position must use the product page area.',
-				OfferSchema::TYPE_CART_CROSSSELL => 'Cart offer display position must use the cart offer area.',
-				OfferSchema::TYPE_THANKYOU_OFFER => 'Thank-you offer display position must use the thank-you follow-on area.',
-			];
-
-			return $messages[ $offer_type ];
+			return 'The selected display position is not valid for this offer type.';
 		}
 
 		return '';

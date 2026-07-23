@@ -23,10 +23,7 @@ use WPAnchorBay\UpsellBay\Core\Hooks;
  * @since 1.0.0
  */
 final class OfferSchema {
-	public const TYPE_CHECKOUT_BUMP  = 'checkout_bump';
-	public const TYPE_PRODUCT_UPSELL = 'product_upsell';
-	public const TYPE_CART_CROSSSELL = 'cart_crosssell';
-	public const TYPE_THANKYOU_OFFER = 'thankyou_offer';
+	public const TYPE_CHECKOUT_BUMP = 'checkout_bump';
 
 	/**
 	 * Return schema defaults.
@@ -83,17 +80,35 @@ final class OfferSchema {
 		/**
 		 * Filter the offer types this install can create and validate.
 		 *
-		 * The free plugin ships and renders only the checkout bump; it is the
-		 * single source of truth for which types are selectable and saveable.
-		 * The Pro add-on hooks this filter to add `product_upsell`,
-		 * `cart_crosssell`, and `thankyou_offer` (which only Pro renders), so a
-		 * free-only site never exposes an offer type it cannot actually show.
+		 * This plugin ships and renders only the checkout bump; it is the single
+		 * source of truth for which types are selectable and saveable. Extensions
+		 * register additional offer types here, and must supply matching labels
+		 * (via `upsellbay_available_placements`), draft copy (via
+		 * `upsellbay_offer_type_copy`), display positions (via
+		 * `upsellbay_offer_type_positions`), and descriptions (via
+		 * `upsellbay_offer_type_descriptions`) so a type is never exposed without
+		 * the vocabulary needed to render it.
 		 *
 		 * @since 1.0.0
 		 *
 		 * @param array<int, string> $types Available offer type keys.
 		 */
 		return Hooks::filter( 'offer_types', [ self::TYPE_CHECKOUT_BUMP ] );
+	}
+
+	/**
+	 * Map of offer type to its required display position.
+	 *
+	 * The shared editor, defaults, and validator all read this map so they agree
+	 * on where each offer type renders. Extensions add their `type => position`
+	 * pairs here for the types they register.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return array<string, string>
+	 */
+	public function offer_type_positions(): array {
+		return Hooks::filter( 'offer_type_positions', [ self::TYPE_CHECKOUT_BUMP => 'before_submit' ] );
 	}
 
 	/**
@@ -105,10 +120,7 @@ final class OfferSchema {
 	 */
 	public function placements(): array {
 		$placements = [
-			self::TYPE_CHECKOUT_BUMP  => function_exists( '__' ) ? __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ) : 'Checkout bump',
-			self::TYPE_PRODUCT_UPSELL => function_exists( '__' ) ? __( 'Product page offer', 'upsellbay-order-bump-for-woocommerce' ) : 'Product page offer',
-			self::TYPE_CART_CROSSSELL => function_exists( '__' ) ? __( 'Cart cross-sell', 'upsellbay-order-bump-for-woocommerce' ) : 'Cart cross-sell',
-			self::TYPE_THANKYOU_OFFER => function_exists( '__' ) ? __( 'Thank-you offer', 'upsellbay-order-bump-for-woocommerce' ) : 'Thank-you offer',
+			self::TYPE_CHECKOUT_BUMP => function_exists( '__' ) ? __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ) : 'Checkout bump',
 		];
 
 		/**
@@ -130,10 +142,7 @@ final class OfferSchema {
 	 */
 	public function placement_config_positions(): array {
 		$positions = [
-			'before_submit'          => function_exists( '__' ) ? __( 'Checkout bump, before Place order', 'upsellbay-order-bump-for-woocommerce' ) : 'Checkout bump, before Place order',
-			'after_add_to_cart'      => function_exists( '__' ) ? __( 'Product page, after add-to-cart form', 'upsellbay-order-bump-for-woocommerce' ) : 'Product page, after add-to-cart form',
-			'after_cart_table'       => function_exists( '__' ) ? __( 'Cart offer area', 'upsellbay-order-bump-for-woocommerce' ) : 'Cart offer area',
-			'order_received_actions' => function_exists( '__' ) ? __( 'Thank-you follow-on area', 'upsellbay-order-bump-for-woocommerce' ) : 'Thank-you follow-on area',
+			'before_submit' => function_exists( '__' ) ? __( 'Checkout bump, before Place order', 'upsellbay-order-bump-for-woocommerce' ) : 'Checkout bump, before Place order',
 		];
 
 		/**

@@ -175,7 +175,7 @@ final class OfferEditPage {
 		/**
 		 * Filter offer meta before validation and persistence.
 		 *
-		 * The Pro add-on uses this to inject its own advanced rule/placement fields.
+		 * Allows an add-on to inject its own advanced rule/placement fields.
 		 *
 		 * @since 1.0.0
 		 *
@@ -222,7 +222,7 @@ final class OfferEditPage {
 		/**
 		 * Fires after an offer has been persisted.
 		 *
-		 * The Pro add-on uses this to persist its own extra meta and run
+		 * Allows an add-on to persist its own extra meta and run
 		 * post-save diagnostics (conflict detection, visibility checks).
 		 *
 		 * @since 1.0.0
@@ -494,7 +494,7 @@ final class OfferEditPage {
 		/**
 		 * Fires after the native offer editor sections render.
 		 *
-		 * The Pro add-on uses this to render its own advanced rule and
+		 * Allows an add-on to render its own advanced rule and
 		 * extra placement-config sections.
 		 *
 		 * @since 1.0.0
@@ -1122,25 +1122,12 @@ final class OfferEditPage {
 	 * @return array<string, string>
 	 */
 	private function offer_type_options(): array {
-		// Presentation labels for every known type. Which of these are
-		// actually selectable is decided solely by OfferSchema::offer_types()
-		// (the single source of truth, filtered so Pro can add its types), so
-		// a free-only site offers just the checkout bump and never a type it
-		// cannot render.
-		$labels = [
-			OfferSchema::TYPE_PRODUCT_UPSELL => __( 'Product page offer', 'upsellbay-order-bump-for-woocommerce' ),
-			OfferSchema::TYPE_CART_CROSSSELL => __( 'Cart offer', 'upsellbay-order-bump-for-woocommerce' ),
-			OfferSchema::TYPE_CHECKOUT_BUMP  => __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ),
-			OfferSchema::TYPE_THANKYOU_OFFER => __( 'Thank-you follow-on offer', 'upsellbay-order-bump-for-woocommerce' ),
-		];
+		$schema = new OfferSchema();
 
-		$available = ( new OfferSchema() )->offer_types();
-
-		return array_filter(
-			$labels,
-			static fn ( string $type ): bool => in_array( $type, $available, true ),
-			ARRAY_FILTER_USE_KEY
-		);
+		// Labels come from the filterable placement map, so an extension that
+		// registers a type also provides its label; the shared editor lists only
+		// the types this install can actually create (OfferSchema::offer_types()).
+		return array_intersect_key( $schema->placements(), array_flip( $schema->offer_types() ) );
 	}
 
 	/**
@@ -1151,12 +1138,21 @@ final class OfferEditPage {
 	 * @return array<string, string>
 	 */
 	private function offer_type_descriptions(): array {
-		return [
-			OfferSchema::TYPE_CHECKOUT_BUMP  => __( 'A checkout bump is a last-step add-on shown on checkout before Place order. Shoppers can add it without leaving checkout. It appears when the offer is active, its rules match the current cart or checkout context, and the offered product is available.', 'upsellbay-order-bump-for-woocommerce' ),
-			OfferSchema::TYPE_PRODUCT_UPSELL => __( 'A product page offer is a related add-on shown near the add-to-cart area on matching product pages. It helps shoppers add a complementary item while considering a product. It appears when the offer is active, the viewed product matches your rules, and the offered product is available.', 'upsellbay-order-bump-for-woocommerce' ),
-			OfferSchema::TYPE_CART_CROSSSELL => __( 'A cart offer is a cross-sell shown while shoppers review their cart. It recommends an extra item before they continue to checkout. It appears when the offer is active, the current cart matches your rules, and the offered product is available.', 'upsellbay-order-bump-for-woocommerce' ),
-			OfferSchema::TYPE_THANKYOU_OFFER => __( 'A thank-you follow-on offer is a post-purchase offer shown on the order received page after the main order is complete. It sends shoppers to a separate checkout for the extra item. It appears when the offer is active, the completed order matches your rules, and the offered product is available.', 'upsellbay-order-bump-for-woocommerce' ),
+		$descriptions = [
+			OfferSchema::TYPE_CHECKOUT_BUMP => __( 'A checkout bump is a last-step add-on shown on checkout before Place order. Shoppers can add it without leaving checkout. It appears when the offer is active, its rules match the current cart or checkout context, and the offered product is available.', 'upsellbay-order-bump-for-woocommerce' ),
 		];
+
+		/**
+		 * Filter the contextual descriptions shown per offer type in the editor.
+		 *
+		 * Extensions that register additional offer types add their descriptions
+		 * here so the shared editor can explain each type it lists.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param array<string, string> $descriptions Offer-type description map.
+		 */
+		return Hooks::filter( 'offer_type_descriptions', $descriptions );
 	}
 
 	/**
@@ -1292,7 +1288,7 @@ final class OfferEditPage {
 		/**
 		 * Fires after the native per-offer stats table.
 		 *
-		 * The Pro add-on uses this to add revenue/discount/order attribution rows.
+		 * Allows an add-on to add revenue/discount/order attribution rows.
 		 *
 		 * @since 1.0.0
 		 *

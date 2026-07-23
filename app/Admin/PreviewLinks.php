@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 
+use WPAnchorBay\UpsellBay\Core\Hooks;
+
 /**
  * Builds admin-only preview links for supported offer placements.
  *
@@ -75,52 +77,26 @@ final class PreviewLinks {
 			return $this->available( (string) $context['checkout_url'], $offer_id, $placement );
 		}
 
-		if ( 'cart_crosssell' === $placement ) {
-			return $this->available( (string) ( $context['cart_url'] ?? '/cart/' ), $offer_id, $placement );
-		}
-
-		if ( 'product_upsell' === $placement ) {
-			$target_id   = 0;
-			$trigger_ids = is_array( $meta['_ub_trigger_product_ids'] ?? null ) ? $meta['_ub_trigger_product_ids'] : [];
-
-			if ( [] !== $trigger_ids ) {
-				$target_id = (int) current( $trigger_ids );
-			} else {
-				$rules = is_string( $meta['_ub_rules'] ?? null ) ? json_decode( $meta['_ub_rules'], true ) : ( $meta['_ub_rules'] ?? [] );
-				if ( is_array( $rules ) ) {
-					foreach ( $rules as $rule ) {
-						if ( is_array( $rule ) && 'viewed_product' === ( $rule['type'] ?? '' ) ) {
-							$values = is_array( $rule['value'] ?? null ) ? $rule['value'] : [ $rule['value'] ?? 0 ];
-							if ( [] !== $values ) {
-								$target_id = (int) current( $values );
-								break;
-							}
-						}
-					}
-				}
-			}
-
-			if ( $target_id > 0 ) {
-				$template = (string) ( $context['product_url'] ?? '/?p=%d' );
-				return $this->available( sprintf( $template, $target_id ), $offer_id, $placement );
-			}
-
-			return [
-				'available' => false,
-				'url'       => '',
-				'message'   => __( 'To preview this offer automatically, you must target at least one specific product in your rules.', 'upsellbay-order-bump-for-woocommerce' ),
-			];
-		}
-
-		if ( 'thankyou_offer' === $placement && isset( $context['order_received_url'] ) && '' !== (string) $context['order_received_url'] ) {
-			return $this->available( (string) $context['order_received_url'], $offer_id, $placement );
-		}
-
-		return [
+		$fallback = [
 			'available' => false,
 			'url'       => '',
 			'message'   => __( 'Preview is unavailable until the placement has enough context, such as a product URL or saved test order.', 'upsellbay-order-bump-for-woocommerce' ),
 		];
+
+		/**
+		 * Filter the admin preview link for offer types this plugin does not render natively.
+		 *
+		 * Extensions that register additional offer types supply their own preview
+		 * result here. The default is an "unavailable" result.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param array{available: bool, url: string, message: string} $fallback  Default preview result.
+		 * @param string                                                $placement Offer type.
+		 * @param array<string, mixed>                                  $offer     Offer.
+		 * @param array<string, mixed>                                  $context   Context URLs.
+		 */
+		return Hooks::filter( 'offer_preview_link', $fallback, $placement, $offer, $context );
 	}
 
 	/**

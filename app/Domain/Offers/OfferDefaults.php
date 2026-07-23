@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 
+use WPAnchorBay\UpsellBay\Core\Hooks;
+
 /**
  * Builds safe draft defaults for new offer forms and onboarding.
  *
@@ -64,7 +66,7 @@ final class OfferDefaults {
 	 */
 	private function copy_for_type( string $offer_type ): array {
 		$copy = [
-			OfferSchema::TYPE_CHECKOUT_BUMP  => [
+			OfferSchema::TYPE_CHECKOUT_BUMP => [
 				'offer_goal'      => 'add_on',
 				'reason_label'    => __( 'Special Offer', 'upsellbay-order-bump-for-woocommerce' ),
 				'section_heading' => __( 'Recommended for you', 'upsellbay-order-bump-for-woocommerce' ),
@@ -72,33 +74,21 @@ final class OfferDefaults {
 				'body'            => __( 'Add a relevant product before placing the order.', 'upsellbay-order-bump-for-woocommerce' ),
 				'button_text'     => __( 'Add to order', 'upsellbay-order-bump-for-woocommerce' ),
 			],
-			OfferSchema::TYPE_PRODUCT_UPSELL => [
-				'offer_goal'      => 'add_on',
-				'reason_label'    => __( 'Recommended', 'upsellbay-order-bump-for-woocommerce' ),
-				'section_heading' => __( 'Recommended for you', 'upsellbay-order-bump-for-woocommerce' ),
-				'headline'        => __( 'Frequently bought with this product', 'upsellbay-order-bump-for-woocommerce' ),
-				'body'            => __( 'Show a relevant add-on on the product page.', 'upsellbay-order-bump-for-woocommerce' ),
-				'button_text'     => __( 'Add item', 'upsellbay-order-bump-for-woocommerce' ),
-			],
-			OfferSchema::TYPE_CART_CROSSSELL => [
-				'offer_goal'      => 'upgrade',
-				'reason_label'    => __( 'Most Popular', 'upsellbay-order-bump-for-woocommerce' ),
-				'section_heading' => __( 'Recommended for you', 'upsellbay-order-bump-for-woocommerce' ),
-				'headline'        => __( 'Recommended for your cart', 'upsellbay-order-bump-for-woocommerce' ),
-				'body'            => __( 'Offer a useful add-on while the shopper reviews the cart.', 'upsellbay-order-bump-for-woocommerce' ),
-				'button_text'     => __( 'Add to cart', 'upsellbay-order-bump-for-woocommerce' ),
-			],
-			OfferSchema::TYPE_THANKYOU_OFFER => [
-				'offer_goal'      => 'follow_on',
-				'reason_label'    => __( 'Exclusive', 'upsellbay-order-bump-for-woocommerce' ),
-				'section_heading' => __( 'Recommended for you', 'upsellbay-order-bump-for-woocommerce' ),
-				'headline'        => __( 'Add another useful item', 'upsellbay-order-bump-for-woocommerce' ),
-				'body'            => __( 'Send shoppers to a separate checkout for this follow-on offer.', 'upsellbay-order-bump-for-woocommerce' ),
-				'button_text'     => __( 'View offer', 'upsellbay-order-bump-for-woocommerce' ),
-			],
 		];
 
-		return $copy[ $offer_type ];
+		/**
+		 * Filter the draft copy used to seed new offers, keyed by offer type.
+		 *
+		 * Extensions that register additional offer types supply their draft copy
+		 * here so the shared editor can seed sensible defaults for them.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param array<string, array<string, string>> $copy Offer-type copy map.
+		 */
+		$copy = Hooks::filter( 'offer_type_copy', $copy );
+
+		return $copy[ $offer_type ] ?? $copy[ OfferSchema::TYPE_CHECKOUT_BUMP ];
 	}
 
 	/**
@@ -108,18 +98,8 @@ final class OfferDefaults {
 	 * @return array<string, string>
 	 */
 	private function placement_config( string $offer_type ): array {
-		if ( OfferSchema::TYPE_CHECKOUT_BUMP === $offer_type ) {
-			return [ 'position' => 'before_submit' ];
-		}
+		$positions = ( new OfferSchema() )->offer_type_positions();
 
-		if ( OfferSchema::TYPE_PRODUCT_UPSELL === $offer_type ) {
-			return [ 'position' => 'after_add_to_cart' ];
-		}
-
-		if ( OfferSchema::TYPE_CART_CROSSSELL === $offer_type ) {
-			return [ 'position' => 'after_cart_table' ];
-		}
-
-		return [ 'position' => 'order_received_actions' ];
+		return [ 'position' => $positions[ $offer_type ] ?? 'before_submit' ];
 	}
 }

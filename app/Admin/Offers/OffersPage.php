@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WPAnchorBay\UpsellBay\Core\Hooks;
+use WPAnchorBay\UpsellBay\Domain\Offers\OfferSchema;
 
 /**
  * Renders the WooCommerce-native offers management page.
@@ -137,7 +138,7 @@ final class OffersPage {
 		/**
 		 * Filter the offers list-table columns.
 		 *
-		 * The Pro add-on uses this to add extra columns (e.g. health, revenue).
+		 * Allows an add-on to add extra columns (e.g. health, revenue).
 		 * Non-native column content is rendered via upsellbay_bump_list_column_content.
 		 *
 		 * @since 1.0.0
@@ -532,12 +533,7 @@ final class OffersPage {
 	 * @param string $placement Placement key.
 	 */
 	private function placement_label( string $placement ): string {
-		$labels = [
-			'checkout_bump'  => __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ),
-			'product_upsell' => __( 'Product page offer', 'upsellbay-order-bump-for-woocommerce' ),
-			'cart_crosssell' => __( 'Cart offer', 'upsellbay-order-bump-for-woocommerce' ),
-			'thankyou_offer' => __( 'Thank-you offer', 'upsellbay-order-bump-for-woocommerce' ),
-		];
+		$labels = ( new OfferSchema() )->placements();
 
 		return $labels[ $placement ] ?? $placement;
 	}
@@ -550,12 +546,7 @@ final class OffersPage {
 	 * @return array<string, string>
 	 */
 	private function placement_options(): array {
-		return [
-			'checkout_bump'  => __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ),
-			'product_upsell' => __( 'Product page offer', 'upsellbay-order-bump-for-woocommerce' ),
-			'cart_crosssell' => __( 'Cart offer', 'upsellbay-order-bump-for-woocommerce' ),
-			'thankyou_offer' => __( 'Thank-you offer', 'upsellbay-order-bump-for-woocommerce' ),
-		];
+		return ( new OfferSchema() )->placements();
 	}
 
 	/**
