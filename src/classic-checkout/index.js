@@ -4,7 +4,7 @@
 
 import { __ } from '@wordpress/i18n';
 
-const config = window.upsellbayStorefront || {};
+const config = window.upsellbayOBStorefront || {};
 
 async function postOffer(endpoint, payload) {
 	if (!config.restUrl || !config.token) {
@@ -88,7 +88,7 @@ document.addEventListener('change', async (event) => {
 
 	if (!result?.ok) {
 		checkbox.checked = !checkbox.checked;
-		showNotice(result?.body?.message || __('Unable to update this offer. Please try again.', 'upsellbay'));
+		showNotice(result?.body?.message || __('Unable to update this offer. Please try again.', 'upsellbay-order-bump-for-woocommerce'));
 		return;
 	}
 

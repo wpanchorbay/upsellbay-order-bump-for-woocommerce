@@ -45,7 +45,7 @@ const CheckoutBumpOffer = ( { offer } ) => {
 					offer_id: offer.id,
 					placement: 'checkout_bump',
 					accepted: isChecked,
-					token: window.upsellbayStorefront?.token || '',
+					token: window.upsellbayOBStorefront?.token || '',
 				},
 			} );
 
@@ -88,7 +88,7 @@ const CheckoutBumpOffer = ( { offer } ) => {
 							/>
 							<strong className="upsellbay-offer__headline">
 								{ offer.headline }
-								<span className="upsellbay-offer__badge">{ __( 'One-Time Offer', 'upsellbay' ) }</span>
+								<span className="upsellbay-offer__badge">{ __( 'One-Time Offer', 'upsellbay-order-bump-for-woocommerce' ) }</span>
 							</strong>
 						</label>
 					{ offer.price_html && (

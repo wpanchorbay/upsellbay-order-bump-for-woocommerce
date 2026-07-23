@@ -64,11 +64,11 @@ function initProductSelector($selector, options) {
     if (!append) {
       $results.empty();
       $results.append(
-        '<div class="upsellbay-product-selector__message">' + __('Loading...', 'upsellbay') + '</div>',
+        '<div class="upsellbay-product-selector__message">' + __('Loading...', 'upsellbay-order-bump-for-woocommerce') + '</div>',
       );
     } else {
       $results.append(
-        '<div class="upsellbay-product-selector__loading-more">' + __('Loading more...', 'upsellbay') + '</div>',
+        '<div class="upsellbay-product-selector__loading-more">' + __('Loading more...', 'upsellbay-order-bump-for-woocommerce') + '</div>',
       );
     }
 
@@ -119,13 +119,13 @@ function initProductSelector($selector, options) {
             });
           } else if (!append) {
             $results.append(
-              '<div class="upsellbay-product-selector__message">' + __('No products found.', 'upsellbay') + '</div>',
+              '<div class="upsellbay-product-selector__message">' + __('No products found.', 'upsellbay-order-bump-for-woocommerce') + '</div>',
             );
           }
         } else {
           if (!append) {
             $results.append(
-              '<div class="upsellbay-product-selector__message upsellbay-product-selector__message--error">' + __('Error loading products.', 'upsellbay') + '</div>',
+              '<div class="upsellbay-product-selector__message upsellbay-product-selector__message--error">' + __('Error loading products.', 'upsellbay-order-bump-for-woocommerce') + '</div>',
             );
           }
         }
@@ -139,7 +139,7 @@ function initProductSelector($selector, options) {
           .remove();
         if (!append) {
           $results.append(
-            '<div class="upsellbay-product-selector__message upsellbay-product-selector__message--error">' + __('Error loading products.', 'upsellbay') + '</div>',
+            '<div class="upsellbay-product-selector__message upsellbay-product-selector__message--error">' + __('Error loading products.', 'upsellbay-order-bump-for-woocommerce') + '</div>',
           );
         }
       },
@@ -392,8 +392,8 @@ window.jQuery(function ($) {
          $form.find('.upsellbay-product-selector__input-wrapper').hide();
          $form.find('[data-upsellbay-selection]').html(`
             <div class="upsellbay-product-selector__result-info">
-              <span class="upsellbay-product-selector__result-name">${__('Product ID:', 'upsellbay')} ${productId}</span>
-              <span class="upsellbay-product-selector__result-meta">(${__('Restored from draft', 'upsellbay')})</span>
+              <span class="upsellbay-product-selector__result-name">${__('Product ID:', 'upsellbay-order-bump-for-woocommerce')} ${productId}</span>
+              <span class="upsellbay-product-selector__result-meta">(${__('Restored from draft', 'upsellbay-order-bump-for-woocommerce')})</span>
             </div>
             <span class="upsellbay-product-selector__selection-remove">&times;</span>
          `).addClass("is-active");
@@ -433,7 +433,7 @@ window.jQuery(function ($) {
   // Handle Clear Button
   $('#upsellbay-clear-offer-form').on('click', function(e) {
     e.preventDefault();
-    if (confirm(wp.i18n ? wp.i18n.__('Are you sure you want to clear all fields?', 'upsellbay') : 'Are you sure you want to clear all fields?')) {
+    if (confirm(wp.i18n ? wp.i18n.__('Are you sure you want to clear all fields?', 'upsellbay-order-bump-for-woocommerce') : 'Are you sure you want to clear all fields?')) {
       $form[0].reset();
 
       $form.find('[data-upsellbay-selection]').empty().removeClass('is-active');
@@ -456,7 +456,7 @@ window.jQuery(function ($) {
       const $field = $form.find(`[name="${fieldName}"]`);
       if ($field.length && !$field.val().trim()) {
         isValid = false;
-        errorMessages.push(`${__('Please fill out the required field:', 'upsellbay')} ${fieldName.replace('_ub_', '').replace(/_/g, ' ')}`);
+        errorMessages.push(`${__('Please fill out the required field:', 'upsellbay-order-bump-for-woocommerce')} ${fieldName.replace('_ub_', '').replace(/_/g, ' ')}`);
         $field.css('border-color', 'red');
       } else if ($field.length) {
         $field.css('border-color', '');
@@ -467,7 +467,7 @@ window.jQuery(function ($) {
       const $reason = $('#upsellbay-_ub_conflict_override_reason');
       if ($reason.length && !$reason.val().trim()) {
         isValid = false;
-        errorMessages.push(__(`Please provide a reason for the conflict override.`, 'upsellbay'));
+        errorMessages.push(__(`Please provide a reason for the conflict override.`, 'upsellbay-order-bump-for-woocommerce'));
         $reason.css('border-color', 'red');
       } else if ($reason.length) {
         $reason.css('border-color', '');
@@ -483,7 +483,7 @@ window.jQuery(function ($) {
           $field.css('border-color', '');
         } catch (err) {
           isValid = false;
-          errorMessages.push(`${__('Invalid JSON format in field:', 'upsellbay')} ${fieldName.replace('_ub_', '').replace(/_/g, ' ')}`);
+          errorMessages.push(`${__('Invalid JSON format in field:', 'upsellbay-order-bump-for-woocommerce')} ${fieldName.replace('_ub_', '').replace(/_/g, ' ')}`);
           $field.css('border-color', 'red');
         }
       }
@@ -501,20 +501,20 @@ window.jQuery(function ($) {
 
             if (!definition) {
               isValid = false;
-              errorMessages.push(`${__('Rule', 'upsellbay')} ${index + 1} ${__('is not supported.', 'upsellbay')}`);
+              errorMessages.push(`${__('Rule', 'upsellbay-order-bump-for-woocommerce')} ${index + 1} ${__('is not supported.', 'upsellbay-order-bump-for-woocommerce')}`);
               return;
             }
 
             const hasValue = Array.isArray(value) ? value.length > 0 : String(value || '').trim() !== '';
             if (!hasValue) {
               isValid = false;
-              errorMessages.push(`${__('Rule', 'upsellbay')} ${index + 1} ${__('needs a value.', 'upsellbay')}`);
+              errorMessages.push(`${__('Rule', 'upsellbay-order-bump-for-woocommerce')} ${index + 1} ${__('needs a value.', 'upsellbay-order-bump-for-woocommerce')}`);
               return;
             }
 
             if (definition.valueType === 'number' && !Number.isFinite(Number.parseFloat(value))) {
               isValid = false;
-              errorMessages.push(`${__('Rule', 'upsellbay')} ${index + 1} ${__('needs a numeric value.', 'upsellbay')}`);
+              errorMessages.push(`${__('Rule', 'upsellbay-order-bump-for-woocommerce')} ${index + 1} ${__('needs a numeric value.', 'upsellbay-order-bump-for-woocommerce')}`);
             }
           });
         }
@@ -592,9 +592,9 @@ window.jQuery(function ($) {
 
   const copyByType = {
     checkout_bump: {
-      _ub_section_heading: __('Recommended for you', 'upsellbay'),
-      _ub_headline: __('Complete your order with this add-on', 'upsellbay'),
-      _ub_button_text: __('Add to order', 'upsellbay'),
+      _ub_section_heading: __('Recommended for you', 'upsellbay-order-bump-for-woocommerce'),
+      _ub_headline: __('Complete your order with this add-on', 'upsellbay-order-bump-for-woocommerce'),
+      _ub_button_text: __('Add to order', 'upsellbay-order-bump-for-woocommerce'),
     },
   };
 
@@ -680,7 +680,7 @@ window.jQuery(function ($) {
       $position.prepend(
         $('<option></option>')
           .val(position)
-          .text(__('Custom saved position', 'upsellbay')),
+          .text(__('Custom saved position', 'upsellbay-order-bump-for-woocommerce')),
       );
     }
 
@@ -831,7 +831,7 @@ window.jQuery(function ($) {
 
     function renderOperatorControl(item, definition, index) {
       if (!definition.operatorVisible) {
-        return `<input type="hidden" class="upsellbay-vb-op" data-index="${index}" value="${escapeHtml(definition.defaultOperator || '')}"><span class="description">${__('Not required', 'upsellbay')}</span>`;
+        return `<input type="hidden" class="upsellbay-vb-op" data-index="${index}" value="${escapeHtml(definition.defaultOperator || '')}"><span class="description">${__('Not required', 'upsellbay-order-bump-for-woocommerce')}</span>`;
       }
 
       const operators = definition.operators || [];
@@ -874,7 +874,7 @@ window.jQuery(function ($) {
       if (definition.valueType === 'stock_status') {
         return `
           <select class="upsellbay-vb-val" data-index="${index}" aria-label="Rule value">
-            <option value="">${__('Select stock status', 'upsellbay')}</option>
+            <option value="">${__('Select stock status', 'upsellbay-order-bump-for-woocommerce')}</option>
             ${stockStatuses.map((status) => `<option value="${escapeHtml(status.value)}" ${status.value === value ? 'selected' : ''}>${escapeHtml(status.label)}</option>`).join('')}
           </select>
         `;
@@ -957,16 +957,16 @@ window.jQuery(function ($) {
 
       if (items.length > 0) {
         if (isRules) {
-          $table.append('<thead><tr><th style="padding: 15px 10px;">' + __('Rule type', 'upsellbay') + ' <span class="woocommerce-help-tip" data-tip="' + __('The condition to check before the offer appears.', 'upsellbay') + '"></span></th><th style="padding: 15px 10px;">' + __('Operator', 'upsellbay') + ' <span class="woocommerce-help-tip" data-tip="' + __('Shown only when the selected rule needs a comparison.', 'upsellbay') + '"></span></th><th style="padding: 15px 10px;">' + __('Value', 'upsellbay') + ' <span class="woocommerce-help-tip" data-tip="' + __('Use the selector or input required by the chosen rule type.', 'upsellbay') + '"></span></th><th style="padding: 15px 10px;"></th></tr></thead>');
+          $table.append('<thead><tr><th style="padding: 15px 10px;">' + __('Rule type', 'upsellbay-order-bump-for-woocommerce') + ' <span class="woocommerce-help-tip" data-tip="' + __('The condition to check before the offer appears.', 'upsellbay-order-bump-for-woocommerce') + '"></span></th><th style="padding: 15px 10px;">' + __('Operator', 'upsellbay-order-bump-for-woocommerce') + ' <span class="woocommerce-help-tip" data-tip="' + __('Shown only when the selected rule needs a comparison.', 'upsellbay-order-bump-for-woocommerce') + '"></span></th><th style="padding: 15px 10px;">' + __('Value', 'upsellbay-order-bump-for-woocommerce') + ' <span class="woocommerce-help-tip" data-tip="' + __('Use the selector or input required by the chosen rule type.', 'upsellbay-order-bump-for-woocommerce') + '"></span></th><th style="padding: 15px 10px;"></th></tr></thead>');
         } else {
-          $table.append('<thead><tr><th style="padding: 15px 10px;">' + __('Setting Key', 'upsellbay') + '</th><th colspan="2" style="padding: 15px 10px;">' + __('Value', 'upsellbay') + '</th><th style="padding: 15px 10px;"></th></tr></thead>');
+          $table.append('<thead><tr><th style="padding: 15px 10px;">' + __('Setting Key', 'upsellbay-order-bump-for-woocommerce') + '</th><th colspan="2" style="padding: 15px 10px;">' + __('Value', 'upsellbay-order-bump-for-woocommerce') + '</th><th style="padding: 15px 10px;"></th></tr></thead>');
         }
       }
 
       const $tbody = $('<tbody></tbody>');
 
       if (items.length === 0) {
-        $tbody.append('<tr><td colspan="4" style="text-align:center;">' + __('No items configured. Leave empty for default behavior.', 'upsellbay') + '</td></tr>');
+        $tbody.append('<tr><td colspan="4" style="text-align:center;">' + __('No items configured. Leave empty for default behavior.', 'upsellbay-order-bump-for-woocommerce') + '</td></tr>');
       } else {
         items.forEach((item, index) => {
           const $tr = $('<tr></tr>');
@@ -1002,14 +1002,14 @@ window.jQuery(function ($) {
             `);
           }
 
-          $tr.append(`<td><button type="button" class="button button-link-delete upsellbay-vb-remove" data-index="${index}">${__('Remove', 'upsellbay')}</button></td>`);
+          $tr.append(`<td><button type="button" class="button button-link-delete upsellbay-vb-remove" data-index="${index}">${__('Remove', 'upsellbay-order-bump-for-woocommerce')}</button></td>`);
           $tbody.append($tr);
         });
       }
 
       $table.append($tbody);
       $builder.append($table);
-      $builder.append(`<button type="button" class="button upsellbay-vb-add">${__('Add', 'upsellbay')} ${isRules ? __('Rule', 'upsellbay') : __('Setting', 'upsellbay')}</button>`);
+      $builder.append(`<button type="button" class="button upsellbay-vb-add">${__('Add', 'upsellbay-order-bump-for-woocommerce')} ${isRules ? __('Rule', 'upsellbay-order-bump-for-woocommerce') : __('Setting', 'upsellbay-order-bump-for-woocommerce')}</button>`);
 
       $builder.find('.woocommerce-help-tip').each(function () {
         if ($.fn.tipTip) {
@@ -1173,8 +1173,8 @@ window.jQuery(function ($) {
     if (!Number.isFinite(productPrice)) {
       return {
         state: 'empty',
-        valueHtml: __('Select a product to preview the updated price.', 'upsellbay'),
-        note: __('The discount preview uses the selected product base price.', 'upsellbay'),
+        valueHtml: __('Select a product to preview the updated price.', 'upsellbay-order-bump-for-woocommerce'),
+        note: __('The discount preview uses the selected product base price.', 'upsellbay-order-bump-for-woocommerce'),
       };
     }
 
@@ -1206,7 +1206,7 @@ window.jQuery(function ($) {
       return {
         state: 'regular',
         valueHtml: `<strong>${formatPrice(priceContext.min)} - ${formatPrice(priceContext.max)}</strong>`,
-        note: __('Variable products show the lowest and highest variation prices until a variation is selected on the storefront.', 'upsellbay'),
+        note: __('Variable products show the lowest and highest variation prices until a variation is selected on the storefront.', 'upsellbay-order-bump-for-woocommerce'),
       };
     }
 
@@ -1214,7 +1214,7 @@ window.jQuery(function ($) {
       return {
         state: 'regular',
         valueHtml: `<strong>${formatPrice(productPrice)}</strong>`,
-        note: __('No discount is applied, so the current product price is shown here.', 'upsellbay'),
+        note: __('No discount is applied, so the current product price is shown here.', 'upsellbay-order-bump-for-woocommerce'),
       };
     }
 
@@ -1224,15 +1224,15 @@ window.jQuery(function ($) {
         ? `<del>${formatPrice(priceContext.min)} - ${formatPrice(priceContext.max)}</del> <strong>${formatPrice(offerMin)} - ${formatPrice(offerMax)}</strong>`
         : `<del>${formatPrice(productPrice)}</del> <strong>${formatPrice(offerMin)}</strong>`,
       note: priceContext.isRange
-        ? __('Variable products show the lowest and highest variation prices until a variation is selected on the storefront.', 'upsellbay')
-        : __('This is the price shoppers will see after the selected discount is applied.', 'upsellbay'),
+        ? __('Variable products show the lowest and highest variation prices until a variation is selected on the storefront.', 'upsellbay-order-bump-for-woocommerce')
+        : __('This is the price shoppers will see after the selected discount is applied.', 'upsellbay-order-bump-for-woocommerce'),
     };
   }
 
   function renderDiscountPreview() {
     const preview = getDiscountPreview();
     const html = [
-      '<span class="upsellbay-discount-preview__label">' + __('Updated price', 'upsellbay') + '</span>',
+      '<span class="upsellbay-discount-preview__label">' + __('Updated price', 'upsellbay-order-bump-for-woocommerce') + '</span>',
       `<span class="upsellbay-discount-preview__value" data-upsellbay-discount-preview-value>${preview.valueHtml}</span>`,
       `<span class="description upsellbay-discount-preview__note" data-upsellbay-discount-preview-note>${preview.note}</span>`,
     ].join('');
@@ -1253,33 +1253,33 @@ window.jQuery(function ($) {
     const discountType = $('#upsellbay-_ub_discount_type').val();
     const discountVal = parseFloat($('#upsellbay-_ub_discount_value').val()) || 0;
 
-    let discountText = __('None', 'upsellbay');
+    let discountText = __('None', 'upsellbay-order-bump-for-woocommerce');
     let isHighRisk = false;
 
     if (discountType === 'percent') {
-      discountText = discountVal + '% ' + __('OFF', 'upsellbay');
+      discountText = discountVal + '% ' + __('OFF', 'upsellbay-order-bump-for-woocommerce');
       if (discountVal > 50) isHighRisk = true;
     } else if (discountType === 'fixed_amount') {
       discountText = window.upsellbay_data && window.upsellbay_data.currency_symbol
-        ? window.upsellbay_data.currency_symbol + discountVal + ' ' + __('OFF', 'upsellbay')
-        : discountVal + ' ' + __('OFF (Fixed)', 'upsellbay');
+        ? window.upsellbay_data.currency_symbol + discountVal + ' ' + __('OFF', 'upsellbay-order-bump-for-woocommerce')
+        : discountVal + ' ' + __('OFF (Fixed)', 'upsellbay-order-bump-for-woocommerce');
     } else if (discountType === 'fixed_price') {
       discountText = window.upsellbay_data && window.upsellbay_data.currency_symbol
-        ? __('Fixed Price:', 'upsellbay') + ' ' + window.upsellbay_data.currency_symbol + discountVal
-        : __('Fixed Price:', 'upsellbay') + ' ' + discountVal;
+        ? __('Fixed Price:', 'upsellbay-order-bump-for-woocommerce') + ' ' + window.upsellbay_data.currency_symbol + discountVal
+        : __('Fixed Price:', 'upsellbay-order-bump-for-woocommerce') + ' ' + discountVal;
     }
 
     let html = '<p style="margin: 0.5em 0;">';
-    html += `<strong>${__('Status:', 'upsellbay')}</strong> ${status.charAt(0).toUpperCase() + status.slice(1)} | `;
-    html += `<strong>${__('Placement:', 'upsellbay')}</strong> ${placement} | `;
+    html += `<strong>${__('Status:', 'upsellbay-order-bump-for-woocommerce')}</strong> ${status.charAt(0).toUpperCase() + status.slice(1)} | `;
+    html += `<strong>${__('Placement:', 'upsellbay-order-bump-for-woocommerce')}</strong> ${placement} | `;
 
     if (isHighRisk) {
-      html += `<strong>${__('Discount:', 'upsellbay')}</strong> <span style="color: #d63638; font-weight: bold;">⚠️ ${discountText} (${__('High', 'upsellbay')})</span> | `;
+      html += `<strong>${__('Discount:', 'upsellbay-order-bump-for-woocommerce')}</strong> <span style="color: #d63638; font-weight: bold;">⚠️ ${discountText} (${__('High', 'upsellbay-order-bump-for-woocommerce')})</span> | `;
     } else {
-      html += `<strong>${__('Discount:', 'upsellbay')}</strong> ${discountText} | `;
+      html += `<strong>${__('Discount:', 'upsellbay-order-bump-for-woocommerce')}</strong> ${discountText} | `;
     }
 
-    html += `<strong>${__('Updated price:', 'upsellbay')}</strong> ${preview.valueHtml}`;
+    html += `<strong>${__('Updated price:', 'upsellbay-order-bump-for-woocommerce')}</strong> ${preview.valueHtml}`;
     html += '</p>';
 
     $summaryContainer.html(html).show();
