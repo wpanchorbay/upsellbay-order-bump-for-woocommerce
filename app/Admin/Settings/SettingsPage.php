@@ -20,8 +20,8 @@ use WPAnchorBay\UpsellBay\Core\Settings;
 /**
  * Handles the settings page for the free plugin.
  *
- * The free plugin only includes basic settings. The Pro add-on adds
- * the License and Logs sections through hooks.
+ * This plugin includes the core settings. Additional settings sections
+ * can be added by extensions through hooks.
  *
  * @since 1.0.0
  */
@@ -165,7 +165,7 @@ final class SettingsPage {
 			/**
 			 * Fires when a non-native Settings section form is submitted.
 			 *
-			 * The Pro add-on uses this to handle saving its own sections
+			 * Allows an add-on to handle saving its own sections
 			 * (e.g. license activation) instead of the native settings option.
 			 *
 			 * @since 1.0.0
@@ -238,30 +238,6 @@ final class SettingsPage {
 
 		echo '<p class="submit"><button type="submit" class="button button-primary">' . esc_html__( 'Save changes', 'upsellbay-order-bump-for-woocommerce' ) . '</button></p>';
 		echo '</form>';
-
-		if ( ! $this->is_pro_active() ) {
-			echo '<div class="upsellbay-pro-notice">';
-			echo '<p>' . esc_html__( 'Looking for license management, analytics, import/export, and advanced rules?', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
-			echo '<p><a href="https://wpanchorbay.com/plugins/upsellbay/pricing" class="button button-primary" target="_blank" rel="noopener">' . esc_html__( 'Upgrade to UpsellBay Pro', 'upsellbay-order-bump-for-woocommerce' ) . '</a></p>';
-			echo '</div>';
-		}
-	}
-
-	/**
-	 * Check whether the UpsellBay Pro add-on is active.
-	 *
-	 * @since 1.0.0
-	 */
-	private function is_pro_active(): bool {
-		if ( ! function_exists( 'is_plugin_active' ) ) {
-			if ( ! defined( 'ABSPATH' ) ) {
-				return false;
-			}
-
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-
-		return is_plugin_active( 'upsellbay/upsellbay.php' );
 	}
 
 	/**
@@ -355,34 +331,9 @@ final class SettingsPage {
 	 * @param array<string, mixed> $settings Normalized settings.
 	 */
 	private function render_data_section( array $settings ): void {
-		$retention = is_array( $settings['data_retention'] ?? null ) ? $settings['data_retention'] : [];
-
 		echo '<h2>' . esc_html__( 'Data', 'upsellbay-order-bump-for-woocommerce' ) . '</h2>';
 		echo '<table class="form-table upsellbay-settings-table" role="presentation"><tbody>';
-		foreach (
-			[
-				'stats_days'   => __( 'Stats retention days', 'upsellbay-order-bump-for-woocommerce' ),
-				'session_days' => __( 'Session retention days', 'upsellbay-order-bump-for-woocommerce' ),
-				'log_days'     => __( 'Log retention days', 'upsellbay-order-bump-for-woocommerce' ),
-			] as $key => $label
-		) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- help_tip() returns escaped WooCommerce help tip markup.
-			echo '<tr><th scope="row"><label for="upsellbay-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label> ' . $this->help_tip( $this->retention_help_text( $key ) ) . '</th><td><input id="upsellbay-' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" type="number" min="1" class="small-text" value="' . esc_attr( (string) ( $settings['data_retention'][ $key ] ?? 30 ) ) . '"></td></tr>';
-		}
-		$this->checkbox_row( 'cleanup_on_delete', __( 'Delete data on uninstall', 'upsellbay-order-bump-for-woocommerce' ), (bool) $settings['cleanup_on_delete'], __( 'Keep this off unless the merchant explicitly wants plugin data removed during uninstall.', 'upsellbay-order-bump-for-woocommerce' ), __( 'When enabled, uninstall cleanup can remove UpsellBay settings, offers, and aggregate stats instead of preserving them.', 'upsellbay-order-bump-for-woocommerce' ) );
-		echo '</tbody></table>';
-
-		echo '<h2>' . esc_html__( 'Clear All Data', 'upsellbay-order-bump-for-woocommerce' ) . '</h2>';
-		echo '<table class="form-table upsellbay-settings-table" role="presentation"><tbody>';
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<tr><th scope="row">' . esc_html__( 'Reset Application', 'upsellbay-order-bump-for-woocommerce' ) . ' ' . $this->help_tip( __( 'This will permanently delete all UpsellBay data and reset the plugin to a fresh installation state.', 'upsellbay-order-bump-for-woocommerce' ) ) . '</th>';
-		echo '<td>';
-		$clear_nonce = wp_create_nonce( 'upsellbay_clear_all_data' );
-		$clear_url   = admin_url( 'admin-post.php?action=upsellbay_clear_all_data&_wpnonce=' . $clear_nonce );
-
-		echo '<a href="' . esc_url( $clear_url ) . '" class="button button-secondary upsellbay-button-danger upsellbay-modal-trigger" data-modal-title="' . esc_attr__( 'Clear All Data', 'upsellbay-order-bump-for-woocommerce' ) . '" data-modal-message="' . esc_attr__( 'Are you sure you want to permanently delete all records, configurations, settings, generated data, analytics, offers and any other data stored by UpsellBay? This action is irreversible.', 'upsellbay-order-bump-for-woocommerce' ) . '" data-modal-confirm="' . esc_attr__( 'Yes, Clear All Data', 'upsellbay-order-bump-for-woocommerce' ) . '" data-modal-cancel="' . esc_attr__( 'Cancel', 'upsellbay-order-bump-for-woocommerce' ) . '">' . esc_html__( 'Clear All Data', 'upsellbay-order-bump-for-woocommerce' ) . '</a>';
-		echo '<p class="description">' . esc_html__( 'Warning: This action will permanently delete all offers, configurations, analytics, and session data. It cannot be undone.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
-		echo '</td></tr>';
+		$this->checkbox_row( 'cleanup_on_delete', __( 'Delete data on uninstall', 'upsellbay-order-bump-for-woocommerce' ), (bool) $settings['cleanup_on_delete'], __( 'Keep this off unless the merchant explicitly wants plugin data removed during uninstall.', 'upsellbay-order-bump-for-woocommerce' ), __( 'When enabled, uninstall cleanup can remove UpsellBay settings and offers instead of preserving them.', 'upsellbay-order-bump-for-woocommerce' ) );
 		echo '</tbody></table>';
 	}
 
@@ -498,25 +449,10 @@ final class SettingsPage {
 	 */
 	private function placement_data(): array {
 		return [
-			'checkout_bump'  => [
+			'checkout_bump' => [
 				'label'       => __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ),
 				'description' => __( 'Render order bumps on the checkout page before the place order button.', 'upsellbay-order-bump-for-woocommerce' ),
 				'icon'        => 'dashicons-money-alt',
-			],
-			'product_upsell' => [
-				'label'       => __( 'Product page offer (Pro)', 'upsellbay-order-bump-for-woocommerce' ),
-				'description' => __( 'Show offers on product pages as add-ons or frequently bought together suggestions. Requires UpsellBay Pro.', 'upsellbay-order-bump-for-woocommerce' ),
-				'icon'        => 'dashicons-store',
-			],
-			'cart_crosssell' => [
-				'label'       => __( 'Cart offer (Pro)', 'upsellbay-order-bump-for-woocommerce' ),
-				'description' => __( 'Display cross-sell and threshold offers in the cart and mini-cart. Requires UpsellBay Pro.', 'upsellbay-order-bump-for-woocommerce' ),
-				'icon'        => 'dashicons-cart',
-			],
-			'thankyou_offer' => [
-				'label'       => __( 'Thank-you offer (Pro)', 'upsellbay-order-bump-for-woocommerce' ),
-				'description' => __( 'Present follow-on offers on the order received page after purchase. Requires UpsellBay Pro.', 'upsellbay-order-bump-for-woocommerce' ),
-				'icon'        => 'dashicons-awards',
 			],
 		];
 	}
@@ -559,21 +495,5 @@ final class SettingsPage {
 		}
 
 		return '<span class="description">' . esc_html( $text ) . '</span>';
-	}
-
-	/**
-	 * Return help copy for retention fields.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param string $key Retention key.
-	 * @return string Help text.
-	 */
-	private function retention_help_text( string $key ): string {
-		return match ( $key ) {
-			'stats_days'   => __( 'How long aggregate, non-PII offer analytics are retained for dashboard reporting.', 'upsellbay-order-bump-for-woocommerce' ),
-			'session_days' => __( 'How long temporary offer session state is retained for shopper interactions such as dismissals.', 'upsellbay-order-bump-for-woocommerce' ),
-			default        => __( 'How long UpsellBay operational logs are retained for troubleshooting.', 'upsellbay-order-bump-for-woocommerce' ),
-		};
 	}
 }

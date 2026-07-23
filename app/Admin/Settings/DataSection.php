@@ -49,14 +49,6 @@ final class DataSection extends AbstractSettingsSection {
 	 * @return array<string, mixed>
 	 */
 	public function apply( array $request, array $settings ): array {
-		$retention = is_array( $settings['data_retention'] ?? null ) ? $settings['data_retention'] : [];
-
-		$retention['stats_days']              = $this->days_value( $request['stats_days'] ?? $retention['stats_days'] ?? 365, 365 );
-		$retention['session_days']            = $this->days_value( $request['session_days'] ?? $retention['session_days'] ?? 30, 30 );
-		$retention['log_days']                = $this->days_value( $request['log_days'] ?? $retention['log_days'] ?? 30, 30 );
-		$retention['prune_order_attribution'] = false;
-
-		$settings['data_retention']    = $retention;
 		$settings['cleanup_on_delete'] = $this->bool_value( $request['cleanup_on_delete'] ?? false );
 
 		return $settings;

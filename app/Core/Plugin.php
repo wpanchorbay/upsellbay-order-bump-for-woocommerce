@@ -30,7 +30,6 @@ use WPAnchorBay\UpsellBay\Admin\Offers\OffersPage;
 use WPAnchorBay\UpsellBay\Admin\OverviewSummary;
 use WPAnchorBay\UpsellBay\Admin\PreviewLinks;
 use WPAnchorBay\UpsellBay\Admin\Settings\SettingsPage;
-use WPAnchorBay\UpsellBay\Admin\Tools\ToolsPage;
 use WPAnchorBay\UpsellBay\Admin\Wizard\WizardController;
 use WPAnchorBay\UpsellBay\Api\Routes\OfferPreviewRoute;
 use WPAnchorBay\UpsellBay\Api\Routes\PublicOfferRoutes;
@@ -197,7 +196,6 @@ final class Plugin {
 		$this->container->set( WizardController::class, static fn ( Container $c ): WizardController => new WizardController( $c->get( OfferService::class ), $c->get( Settings::class ), $c->get( OfferDefaults::class ) ) );
 		$this->container->set( PreviewLinks::class, static fn (): PreviewLinks => new PreviewLinks() );
 		$this->container->set( SettingsPage::class, static fn ( Container $c ): SettingsPage => new SettingsPage( $c->get( Settings::class ) ) );
-		$this->container->set( ToolsPage::class, static fn (): ToolsPage => new ToolsPage() );
 		$this->container->set( HelpPage::class, static fn (): HelpPage => new HelpPage() );
 		$this->container->set( OverviewSummary::class, static fn ( Container $c ): OverviewSummary => new OverviewSummary( $c->get( OfferRepository::class ), $c->get( Settings::class ) ) );
 		$this->container->set( DashboardPage::class, static fn ( Container $c ): DashboardPage => new DashboardPage( $c->get( OverviewSummary::class ) ) );
@@ -208,7 +206,6 @@ final class Plugin {
 				$c->get( OffersPage::class ),
 				$c->get( OfferEditPage::class ),
 				$c->get( SettingsPage::class ),
-				$c->get( ToolsPage::class ),
 				$c->get( WizardController::class ),
 				$c->get( HelpPage::class )
 			)
