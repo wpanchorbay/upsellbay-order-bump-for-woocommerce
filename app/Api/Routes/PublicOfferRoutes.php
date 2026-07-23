@@ -237,7 +237,6 @@ final class PublicOfferRoutes {
 	private function build_request_context( array $params, string $placement ): array {
 		$context = [
 			'source_context'      => $placement,
-			'source_order_id'     => (int) ( $params['source_order_id'] ?? 0 ),
 			'viewed_product_id'   => (int) ( $params['viewed_product_id'] ?? 0 ),
 			'cart_product_ids'    => [],
 			'cart_category_ids'   => [],

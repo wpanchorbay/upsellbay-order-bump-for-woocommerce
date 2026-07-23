@@ -41,7 +41,6 @@ final class Constants {
 	public const ASSET_HANDLE_PREFIX         = 'upsellbay-';
 	public const PLUGIN_URL                  = 'https://wpanchorbay.com/plugins/upsellbay/';
 	public const AUTHOR_URL                  = 'https://wpanchorbay.com/';
-	public const GET_PRO_URL                 = 'https://wpanchorbay.com/plugins/upsellbay/';
 	public const DOCS_URL                    = 'https://docs.wpanchorbay.com/upsellbay/';
 	public const SUPPORT_URL                 = 'https://wpanchorbay.com/support/';
 	public const SETTINGS_URL                = 'admin.php?page=upsellbay&tab=settings';

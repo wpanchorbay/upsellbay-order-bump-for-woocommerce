@@ -57,29 +57,4 @@ final class AttributionWriter {
 
 		Hooks::action( 'attribution_written', $item, $attribution_meta, $offer, $placement );
 	}
-
-	/**
-	 * Write follow-on order linkage.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param object $order           WC order-like object.
-	 * @param int    $source_order_id Source order ID.
-	 * @param int    $source_offer_id Source offer ID.
-	 */
-	public function write_follow_on_order( object $order, int $source_order_id, int $source_offer_id ): void {
-		if ( ! method_exists( $order, 'update_meta_data' ) ) {
-			return;
-		}
-
-		$order->update_meta_data( Constants::ATTRIBUTION_SOURCE_ORDER_ID, $source_order_id );
-		$order->update_meta_data( Constants::ATTRIBUTION_SOURCE_OFFER_ID, $source_offer_id );
-		$order->update_meta_data( Constants::ATTRIBUTION_FOLLOW_ON_ORDER, true );
-
-		if ( method_exists( $order, 'save' ) ) {
-			$order->save();
-		}
-
-		Hooks::action( 'follow_on_order_created', $order, $source_order_id, $source_offer_id );
-	}
 }

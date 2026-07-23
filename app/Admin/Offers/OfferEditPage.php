@@ -673,17 +673,13 @@ final class OfferEditPage {
 			echo '<select id="upsellbay-' . esc_attr( $field ) . '" name="' . esc_attr( $field ) . '">';
 			foreach (
 				[
-					'add_on'           => __( 'Add-on (Complementary item)', 'upsellbay-order-bump-for-woocommerce' ),
-					'upgrade'          => __( 'Upgrade (Better version)', 'upsellbay-order-bump-for-woocommerce' ),
-					'protection'       => __( 'Protection (Warranty/Insurance)', 'upsellbay-order-bump-for-woocommerce' ),
-					'threshold_helper' => __( 'Threshold Helper (Free shipping/discount)', 'upsellbay-order-bump-for-woocommerce' ),
-					'follow_on'        => __( 'Follow-on (Post-purchase)', 'upsellbay-order-bump-for-woocommerce' ),
+					'add_on' => __( 'Add-on (Complementary item)', 'upsellbay-order-bump-for-woocommerce' ),
 				] as $option_val => $option_label
 			) {
 				echo '<option value="' . esc_attr( $option_val ) . '" ' . selected( $value, $option_val, false ) . '>' . esc_html( $option_label ) . '</option>';
 			}
 			echo '</select>';
-			echo '<p class="description">' . esc_html__( 'Defines the primary intent of this offer. Used for conflict resolution and performance tracking.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'A short label describing this offer\'s purpose.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
 		} elseif ( '_ub_discount_type' === $field ) {
 			echo '<select id="upsellbay-' . esc_attr( $field ) . '" name="' . esc_attr( $field ) . '">';
 			echo '<option value="none" ' . selected( $value, 'none', false ) . '>' . esc_html__( 'No discount', 'upsellbay-order-bump-for-woocommerce' ) . '</option>';
