@@ -154,9 +154,7 @@ final class AdminAssets {
 					$rule_definitions = new RuleDefinitions();
 					$script_data      = [
 						'rest_url'           => get_rest_url( null, '/' ),
-						'ajax_url'           => admin_url( 'admin-ajax.php' ),
 						'nonce'              => wp_create_nonce( 'wp_rest' ),
-						'ajax_nonce'         => wp_create_nonce( 'upsellbay_admin_ajax' ),
 						'currency_symbol'    => function_exists( 'get_woocommerce_currency_symbol' ) ? get_woocommerce_currency_symbol() : '$',
 						'currency_position'  => function_exists( 'get_option' ) ? (string) get_option( 'woocommerce_currency_pos', 'left' ) : 'left',
 						'decimal_separator'  => function_exists( 'get_option' ) ? (string) get_option( 'woocommerce_price_decimal_sep', '.' ) : '.',

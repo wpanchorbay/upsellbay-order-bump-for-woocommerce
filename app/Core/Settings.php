@@ -136,10 +136,7 @@ final class Settings {
 				'button_style' => 'theme',
 			],
 			'cleanup_on_delete'     => false,
-			'notice_dismissals'     => [],
 			'wizard_completed'      => false,
-			'wizard_completed_at'   => 0,
-			'first_offer_id'        => 0,
 		];
 	}
 
@@ -155,12 +152,10 @@ final class Settings {
 		$defaults = $this->defaults();
 		$settings = array_replace_recursive( $defaults, $value );
 
-		$settings['enabled']             = $this->to_bool( $settings['enabled'] );
-		$settings['test_mode']           = $this->to_bool( $settings['test_mode'] );
-		$settings['cleanup_on_delete']   = $this->to_bool( $settings['cleanup_on_delete'] );
-		$settings['wizard_completed']    = $this->to_bool( $settings['wizard_completed'] );
-		$settings['wizard_completed_at'] = max( 0, (int) $settings['wizard_completed_at'] );
-		$settings['first_offer_id']      = max( 0, (int) $settings['first_offer_id'] );
+		$settings['enabled']           = $this->to_bool( $settings['enabled'] );
+		$settings['test_mode']         = $this->to_bool( $settings['test_mode'] );
+		$settings['cleanup_on_delete'] = $this->to_bool( $settings['cleanup_on_delete'] );
+		$settings['wizard_completed']  = $this->to_bool( $settings['wizard_completed'] );
 
 		$placements = [];
 		foreach ( $defaults['placements'] as $key => $default ) {
@@ -178,10 +173,6 @@ final class Settings {
 			$max_display[ $key ] = max( 1, $val );
 		}
 		$settings['placement_max_display'] = $max_display;
-
-		if ( ! is_array( $settings['notice_dismissals'] ) ) {
-			$settings['notice_dismissals'] = [];
-		}
 
 		return $settings;
 	}

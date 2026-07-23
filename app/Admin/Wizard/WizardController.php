@@ -136,10 +136,8 @@ final class WizardController {
 			];
 		}
 
-		$settings                        = $this->settings->all();
-		$settings['wizard_completed']    = true;
-		$settings['wizard_completed_at'] = function_exists( 'time' ) ? time() : 0;
-		$settings['first_offer_id']      = $offer_id;
+		$settings                     = $this->settings->all();
+		$settings['wizard_completed'] = true;
 		if ( isset( $request['enable_test_mode'] ) && '' !== (string) $request['enable_test_mode'] ) {
 			$settings['test_mode'] = true;
 		}
