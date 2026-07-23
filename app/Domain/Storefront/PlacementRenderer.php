@@ -21,8 +21,8 @@ use WPAnchorBay\UpsellBay\Domain\Offers\OfferPrioritizer;
 /**
  * Coordinates placement eligibility and delegates markup to renderers.
  *
- * The free plugin ships only the checkout_bump renderer. The Pro add-on
- * registers additional renderers through the upsellbay_register_placements hook.
+ * This plugin ships the checkout_bump renderer by default. Additional
+ * renderers can be registered through the upsellbay_register_placements hook.
  *
  * @since 1.0.0
  */
@@ -73,7 +73,7 @@ final class PlacementRenderer {
 		$this->date_provider = $date_provider ?? [ $this, 'store_date' ];
 
 		/**
-		 * Filter the placement renderers so the Pro add-on can register additional placements.
+		 * Filter the placement renderers so an add-on can register additional placements.
 		 *
 		 * @since 1.0.0
 		 *

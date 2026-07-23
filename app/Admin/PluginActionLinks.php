@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WPAnchorBay\UpsellBay\Core\Constants;
 
 /**
- * Adds a Docs quick link to the Pro plugin's row on the plugins list.
+ * Adds a Docs quick link to this plugin's row on the plugins list.
  *
  * The Manage link lives in the free host plugin (upsellbay-order-bump-for-woocommerce).
  *

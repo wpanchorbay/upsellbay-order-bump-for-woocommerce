@@ -109,7 +109,7 @@ final class AdminAssets {
 		/**
 		 * Fires after the host's own admin assets are selected for enqueue.
 		 *
-		 * The Pro add-on uses this to enqueue its own scoped admin assets.
+		 * Allows an add-on to enqueue its own scoped admin assets.
 		 *
 		 * @since 1.0.0
 		 *
@@ -166,7 +166,7 @@ final class AdminAssets {
 					/**
 					 * Filter the localized admin script data.
 					 *
-					 * The Pro add-on uses this to add its own feature flags and data.
+					 * Allows an add-on to add its own feature flags and data.
 					 *
 					 * @since 1.0.0
 					 *

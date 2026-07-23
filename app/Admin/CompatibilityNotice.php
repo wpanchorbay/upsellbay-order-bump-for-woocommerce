@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Builds dismissible compatibility and coexistence notices.
  *
- * The Pro add-on provides a deep conflict scanner via the upsellbay_register_compatibility_checkers hook.
+ * Extensions can provide a deeper conflict scanner via the upsellbay_register_compatibility_checkers hook.
  *
  * @since 1.0.0
  */
@@ -43,7 +43,7 @@ final class CompatibilityNotice {
 	public function notices(): array {
 		$notices = [];
 
-		// Extension seam: Pro add-on can register additional compatibility checkers.
+		// Extension seam: add-ons can register additional compatibility checkers.
 		$pro_findings = apply_filters( 'upsellbay_compatibility_findings', [] );
 		foreach ( $pro_findings as $finding ) {
 			$notices[] = [

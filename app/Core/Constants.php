@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Defines product identifiers and shared runtime values.
  *
- * The free plugin owns these shared identifiers. The Pro add-on hooks into
- * the same hooks, options, CPT, and REST namespace — it never redefines them.
+ * This plugin owns these shared identifiers. Extensions hook into
+ * the same hooks, options, CPT, and REST namespace — they never redefine them.
  *
  * @since 1.0.0
  */

@@ -57,8 +57,8 @@ use WPAnchorBay\UpsellBay\Utils\TokenHelper;
 /**
  * Owns service registration, hook topology, and startup order.
  *
- * The free plugin registers the shared core infrastructure. The Pro add-on
- * attaches through the hooks fired here and in the domain services.
+ * This plugin registers the shared core infrastructure. Extensions
+ * attach through the hooks fired here and in the domain services.
  *
  * @since 1.0.0
  */
@@ -255,7 +255,7 @@ final class Plugin {
 		/**
 		 * Fires during rest_api_init, after the host's own routes register.
 		 *
-		 * The Pro add-on uses this to register its own REST route classes.
+		 * Allows an add-on to register its own REST route classes.
 		 *
 		 * @since 1.0.0
 		 */
@@ -264,7 +264,7 @@ final class Plugin {
 		add_action( 'woocommerce_before_calculate_totals', [ $this, 'apply_offer_discounts' ] );
 		add_action( 'woocommerce_checkout_create_order_line_item', [ $this, 'write_offer_line_item_attribution' ], 10, 4 );
 
-		// Extension seam: Pro hooks into this to register additional services.
+		// Extension seam: add-ons can hook into this to register additional services.
 		Hooks::action( 'register_services', $this->container );
 	}
 

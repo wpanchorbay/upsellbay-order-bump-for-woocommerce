@@ -83,7 +83,7 @@ final class DashboardPage {
 		/**
 		 * Fires after the native dashboard metrics.
 		 *
-		 * The Pro add-on uses this to add date-range revenue/AOV analytics.
+		 * Allows an add-on to add date-range revenue/AOV analytics.
 		 *
 		 * @since 1.0.0
 		 *

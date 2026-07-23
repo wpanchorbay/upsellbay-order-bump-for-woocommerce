@@ -16,8 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Handles activation, deactivation, upgrades, and opt-in cleanup.
  *
- * The free plugin only creates the offer CPT. The Pro add-on manages
- * the aggregate stats table and logs table through its own installer.
+ * This plugin creates the offer CPT. Additional schema (such as an
+ * aggregate stats table or logs table) can be managed by an extension's own installer.
  *
  * @since 1.0.0
  */
@@ -122,14 +122,14 @@ final class Installer {
 	}
 
 	/**
-	 * No-op schema migration for the free plugin.
-	 * The Pro add-on manages the aggregate stats and logs tables.
+	 * No-op schema migration for the base plugin.
+	 * Extensions can manage their own aggregate stats and logs tables.
 	 *
 	 * @since 1.0.0
 	 */
 	public function migrate_schema(): void {
-		// Free plugin does not create aggregate stats or logs tables.
-		// The Pro add-on manages its own tables via its own installer.
+		// This plugin does not create aggregate stats or logs tables.
+		// Extensions can manage their own tables via their own installer.
 	}
 
 	/**

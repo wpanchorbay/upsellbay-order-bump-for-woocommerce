@@ -22,8 +22,8 @@ use WPAnchorBay\UpsellBay\Data\OfferRepository;
 /**
  * Connects WooCommerce storefront hooks to the placement renderer.
  *
- * The free plugin only registers the checkout bump hook. The Pro add-on
- * registers additional placements through the upsellbay_register_placements filter.
+ * This plugin registers the checkout bump hook by default. Additional
+ * placements can be registered through the upsellbay_register_placements filter.
  *
  * @since 1.0.0
  */
@@ -92,8 +92,8 @@ final class StorefrontController {
 		add_action( 'wp_footer', [ $this, 'output_token_fragment' ] );
 		add_filter( 'woocommerce_add_to_cart_fragments', [ $this, 'add_token_fragment' ] );
 
-		// Extension seam: Pro add-on registers additional placement hooks via upsellbay_register_placements filter.
-		// The free plugin only renders checkout_bump. Pro hooks into 'upsellbay_loaded' to register its placements.
+		// Extension seam: add-ons can register additional placement hooks via the upsellbay_register_placements filter.
+		// This plugin renders checkout_bump by default; extensions can hook into 'upsellbay_loaded' to register their own placements.
 	}
 
 	/**

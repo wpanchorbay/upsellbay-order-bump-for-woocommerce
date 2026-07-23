@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Renders WooCommerce-style section links inside the Settings tab.
  *
- * The free plugin only includes General and Data sections.
- * The Pro add-on adds License and Logs sections via the upsellbay_settings_sections filter.
+ * This plugin includes General and Data sections by default.
+ * Additional sections can be added via the upsellbay_settings_sections filter.
  *
  * @since 1.0.0
  */
@@ -73,7 +73,7 @@ final class SettingsSectionNavigation {
 		/**
 		 * Filter Settings tab sections.
 		 *
-		 * The Pro add-on uses this filter to add License and Logs sections.
+		 * Allows an add-on to add additional sections.
 		 *
 		 * @since 1.0.0
 		 *

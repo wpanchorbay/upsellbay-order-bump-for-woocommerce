@@ -189,7 +189,7 @@ final class TabFactory {
 		/**
 		 * Filter the UpsellBay admin tab registry.
 		 *
-		 * The Pro add-on uses this filter to add whole additional tabs
+		 * Allows an add-on to add whole additional tabs
 		 * (e.g. a deeper Analytics tab) alongside the host's native tabs.
 		 *
 		 * @since 1.0.0

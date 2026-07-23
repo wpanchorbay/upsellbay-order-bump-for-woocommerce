@@ -147,7 +147,7 @@ document.addEventListener('click', async (event) => {
 	// Checkout/Cart widget is present on this page, that refetch can land
 	// while the shopper is filling in checkout fields and wipe their
 	// in-progress contact/address input (confirmed by direct observation
-	// in the Pro plugin's equivalent React flow). Fetch the fresh cart
+	// in an equivalent React flow). Fetch the fresh cart
 	// ourselves and push it via receiveCartContents(), which explicitly
 	// excludes customer address data from what it overwrites.
 	if (window.wp && window.wp.data && window.wp.data.dispatch) {
