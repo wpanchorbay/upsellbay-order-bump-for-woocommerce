@@ -5,6 +5,8 @@
  * @package WPAnchorBay\UpsellBay
  */
 
+namespace {
+
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'UPSELLBAY_VERSION', '1.0.0' );
 define( 'UPSELLBAY_FILE', __FILE__ );
@@ -78,3 +80,13 @@ function wc_get_product( $id ) {
 	return null; }
 function wc_get_order( $id ) {
 	return null; }
+
+}
+
+namespace Automattic\WooCommerce\StoreApi\Schemas\V1 {
+	if ( ! class_exists( CartSchema::class ) ) {
+		class CartSchema {
+			public const IDENTIFIER = 'cart';
+		}
+	}
+}

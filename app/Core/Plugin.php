@@ -51,6 +51,8 @@ use WPAnchorBay\UpsellBay\Domain\Rules\RuleParser;
 use WPAnchorBay\UpsellBay\Domain\Storefront\ClassicCheckoutBump;
 use WPAnchorBay\UpsellBay\Domain\Storefront\PlacementRenderer;
 use WPAnchorBay\UpsellBay\Domain\Storefront\StorefrontController;
+use WPAnchorBay\UpsellBay\Integrations\WooCommerce\BlockCheckoutIntegration;
+use WPAnchorBay\UpsellBay\Integrations\WooCommerce\StoreApiExtender;
 use WPAnchorBay\UpsellBay\Utils\RateLimiter;
 use WPAnchorBay\UpsellBay\Utils\TokenHelper;
 
@@ -177,6 +179,8 @@ final class Plugin {
 		$this->container->set( AttributionWriter::class, static fn (): AttributionWriter => new AttributionWriter() );
 		$this->container->set( AttributionReader::class, static fn (): AttributionReader => new AttributionReader() );
 		$this->container->set( StorefrontController::class, static fn ( Container $c ): StorefrontController => new StorefrontController( $c->get( OfferRepository::class ), $c->get( PlacementRenderer::class ), $c->get( CartSession::class ), $c->get( Settings::class ) ) );
+		$this->container->set( StoreApiExtender::class, static fn ( Container $c ): StoreApiExtender => new StoreApiExtender( $c->get( OfferRepository::class ), $c->get( OfferPrioritizer::class ), $c->get( CartSession::class ), $c->get( Settings::class ), $c->get( DiscountCalculator::class ) ) );
+		$this->container->set( BlockCheckoutIntegration::class, static fn ( Container $c ): BlockCheckoutIntegration => new BlockCheckoutIntegration( $c->get( Settings::class ), $c->get( CartSession::class ) ) );
 		$this->container->set(
 			PublicOfferRoutes::class,
 			static fn ( Container $c ): PublicOfferRoutes => new PublicOfferRoutes(
@@ -247,6 +251,8 @@ final class Plugin {
 		$this->container->get( CompatibilityNotice::class )->register_hooks();
 		$this->container->get( PluginActionLinks::class )->register_hooks();
 		$this->container->get( StorefrontController::class )->register_hooks();
+		$this->container->get( StoreApiExtender::class )->register_hooks();
+		$this->container->get( BlockCheckoutIntegration::class )->register_hooks();
 
 		add_action( 'rest_api_init', [ $this->container->get( PublicOfferRoutes::class ), 'register_routes' ] );
 		add_action( 'rest_api_init', [ $this->container->get( OfferPreviewRoute::class ), 'register_routes' ] );

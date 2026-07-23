@@ -65,6 +65,8 @@ if ( file_exists( $upsellbay_autoload ) ) {
 	require_once __DIR__ . '/app/Domain/Storefront/ClassicCheckoutBump.php';
 	require_once __DIR__ . '/app/Domain/Storefront/PlacementRenderer.php';
 	require_once __DIR__ . '/app/Domain/Storefront/StorefrontController.php';
+	require_once __DIR__ . '/app/Integrations/WooCommerce/BlockCheckoutIntegration.php';
+	require_once __DIR__ . '/app/Integrations/WooCommerce/StoreApiExtender.php';
 	require_once __DIR__ . '/app/Domain/Offers/OfferService.php';
 	require_once __DIR__ . '/app/Core/Plugin.php';
 	require_once __DIR__ . '/app/Utils/TokenHelper.php';
