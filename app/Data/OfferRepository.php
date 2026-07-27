@@ -153,6 +153,10 @@ final class OfferRepository {
 	 * @param array<string, mixed> $offer    Offer data.
 	 */
 	public function update( int $offer_id, array $offer ): bool {
+		if ( ! $this->is_offer( $offer_id ) ) {
+			return false;
+		}
+
 		$meta = $this->normalize_meta( $offer['meta'] ?? [] );
 		foreach ( $meta as $key => $value ) {
 			( $this->update_meta )( $offer_id, $key, $value );
@@ -166,6 +170,25 @@ final class OfferRepository {
 				'menu_order' => $meta['_ub_priority'],
 			]
 		);
+	}
+
+	/**
+	 * Return whether an ID refers to an offer this plugin owns.
+	 *
+	 * Every mutator must gate on this. Without it a supplied ID can point at any
+	 * post — a product, a page, an order — and the mutator would rewrite its
+	 * title, stamp offer meta onto it, or trash it outright.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param int $offer_id Candidate offer ID.
+	 */
+	private function is_offer( int $offer_id ): bool {
+		if ( $offer_id <= 0 ) {
+			return false;
+		}
+
+		return null !== ( $this->get_post )( $offer_id );
 	}
 
 	/**
@@ -198,6 +221,10 @@ final class OfferRepository {
 	 * @param int $offer_id Offer ID.
 	 */
 	public function pause( int $offer_id ): bool {
+		if ( ! $this->is_offer( $offer_id ) ) {
+			return false;
+		}
+
 		return ( $this->update_meta )( $offer_id, '_ub_status', 'paused' );
 	}
 
@@ -209,6 +236,10 @@ final class OfferRepository {
 	 * @param int $offer_id Offer ID.
 	 */
 	public function activate( int $offer_id ): bool {
+		if ( ! $this->is_offer( $offer_id ) ) {
+			return false;
+		}
+
 		return ( $this->update_meta )( $offer_id, '_ub_status', 'active' );
 	}
 
@@ -220,6 +251,10 @@ final class OfferRepository {
 	 * @param int $offer_id Offer ID.
 	 */
 	public function trash( int $offer_id ): bool {
+		if ( ! $this->is_offer( $offer_id ) ) {
+			return false;
+		}
+
 		return ( $this->trash_post )( $offer_id );
 	}
 
@@ -309,9 +344,22 @@ final class OfferRepository {
 		$posts      = ( $this->query_posts )( $query_args );
 		$offers     = [];
 
+		$post_ids = [];
 		foreach ( $posts as $post ) {
-			$offer_id = (int) ( $post['id'] ?? $post['ID'] ?? 0 );
-			$offer    = $this->get( $offer_id );
+			$post_id = (int) ( $post['id'] ?? $post['ID'] ?? 0 );
+			if ( $post_id > 0 ) {
+				$post_ids[] = $post_id;
+			}
+		}
+
+		// Prime the meta cache in one query. get() reads roughly two dozen meta
+		// keys per offer, which would otherwise be a separate query each.
+		if ( [] !== $post_ids && function_exists( 'update_postmeta_cache' ) ) {
+			update_postmeta_cache( $post_ids );
+		}
+
+		foreach ( $post_ids as $offer_id ) {
+			$offer = $this->get( $offer_id );
 			if ( null !== $offer ) {
 				$offers[] = $offer;
 			}
