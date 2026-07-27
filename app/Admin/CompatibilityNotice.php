@@ -62,6 +62,12 @@ final class CompatibilityNotice {
 	 * @since 1.0.0
 	 */
 	public function render(): void {
+		// The notice list is contributed by a filter, so gate on capability before
+		// echoing anything an extension supplied.
+		if ( function_exists( 'current_user_can' ) && ! current_user_can( 'manage_woocommerce' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown
+			return;
+		}
+
 		foreach ( $this->notices() as $notice ) {
 			printf(
 				'<div class="notice notice-%1$s is-dismissible upsellbay-notice"><p>%2$s <a href="%3$s">%4$s</a></p></div>',
