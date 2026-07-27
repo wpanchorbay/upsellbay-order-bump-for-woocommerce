@@ -1,5 +1,5 @@
 === UpsellBay – Order Bump for WooCommerce ===
-Contributors: wpanchorbay
+Contributors: wpanchorbay, forhadkhan
 Tags: woocommerce, order bump, checkout, aov, upsell
 Requires at least: 6.6
 Tested up to: 7.0
@@ -101,14 +101,6 @@ Your bumps stop rendering and your offer data is preserved. You can reactivate a
 
 = 1.0.0 =
 * Initial release.
-* Order bumps on Classic and Block checkout.
-* Ten targeting rule types with AND / OR matching.
-* No discount, fixed amount, percentage, and fixed offer price discounts.
-* Configurable number of offers shown per placement.
-* Order-item attribution for accepted bumps (HPOS-safe, WooCommerce CRUD only).
-* Aggregate per-offer view, accept, and dismissal counters.
-* First-run setup wizard and admin-only test mode.
-* Accent color and button style settings.
 
 == Upgrade Notice ==
 
