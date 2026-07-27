@@ -63,7 +63,7 @@ function is_plugin_active( $plugin ) {
 	return false; }
 function get_current_user_id() {
 	return 1; }
-function current_user_can( $cap ) {
+function current_user_can( $cap, ...$args ) {
 	return true; }
 
 class WP_Error {
