@@ -365,6 +365,19 @@ window.jQuery(function ($) {
   let isDirty = false;
   let isSubmitting = false;
 
+  // Initialisation dispatches programmatic change/input events (rule builder
+  // sync, placement config, default copy). Those bubble into the delegated
+  // handler below, which would otherwise mark an untouched form dirty on every
+  // page load — raising a spurious "leave site?" prompt and caching a draft
+  // that then replaces the saved values on the next visit. All jQuery ready
+  // handlers run in one task, so clearing the flag on a zero timeout lets the
+  // synchronous init settle first while still tracking real edits, including
+  // the programmatic change fired when a product is chosen from search.
+  let isInitializing = true;
+  window.setTimeout( function () {
+    isInitializing = false;
+  }, 0 );
+
   const requiredFields = ['title', '_ub_headline', '_ub_button_text', '_ub_offer_product_id'];
   const jsonFields = ['_ub_rules', '_ub_placement_config'];
 
@@ -427,6 +440,9 @@ window.jQuery(function ($) {
   }
 
   $form.on('input change', 'input, select, textarea', function() {
+    if (isInitializing) {
+      return;
+    }
     saveCache();
   });
 
