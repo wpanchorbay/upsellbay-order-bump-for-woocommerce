@@ -16,7 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /**
- * Creates random tokens and stores only deterministic hashes.
+ * Generates CSPRNG tokens and compares them against stored hashes in constant time.
+ *
+ * This helper does no storage of its own; callers decide what to persist.
  *
  * @since 1.0.0
  */
