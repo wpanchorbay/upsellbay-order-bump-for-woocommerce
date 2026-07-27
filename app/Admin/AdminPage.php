@@ -92,7 +92,7 @@ final class AdminPage {
 	 * @param mixed $request Request context or WordPress hook argument.
 	 */
 	public function render( $request = null ): void {
-		$request    = is_array( $request ) ? $request : $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$request    = is_array( $request ) ? $request : wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab routing; values are sanitized by consumers.
 		$active_tab = $this->router->current_tab( $request );
 		$active_tab->prepare( $request );
 
@@ -277,7 +277,7 @@ final class AdminPage {
 			return $admin_title;
 		}
 
-		$request    = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$request    = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only title routing; values are sanitized by consumers.
 		$active_tab = $this->router->current_tab( $request );
 		$new_title  = $this->page_heading( $active_tab, $request );
 
