@@ -144,6 +144,17 @@ final class CartMutator {
 		}
 		$cart_item_key = ( $this->add_to_cart )( $product_id, 1, $item_data );
 
+		// WC_Cart::add_to_cart() returns false when it refuses the item (a stock
+		// race since validation, a min/max quantity extension, or a third-party
+		// woocommerce_add_to_cart_validation filter). Reporting success here would
+		// show the shopper an accepted bump that is not in their cart.
+		if ( '' === $cart_item_key ) {
+			return [
+				'success' => false,
+				'errors'  => [ 'add_to_cart_failed' ],
+			];
+		}
+
 		$this->session->accept_offer( $offer_id, $placement, $cart_item_key, [ 'source_order_id' => (int) ( $context['source_order_id'] ?? 0 ) ] );
 
 		return [

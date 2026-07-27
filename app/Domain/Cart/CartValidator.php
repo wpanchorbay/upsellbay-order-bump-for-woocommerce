@@ -90,10 +90,16 @@ final class CartValidator {
 					$errors[] = 'product_' . $flag;
 				}
 			}
-			if ( ! in_array( (string) ( $product['type'] ?? 'simple' ), [ 'simple', 'variation', 'variable' ], true ) ) {
+			// Must mirror OfferValidator's save-time allowlist exactly. A type
+			// accepted here but rejected at save is dead code; a type accepted at
+			// save but rejected here yields a published offer no shopper can accept.
+			if ( ! in_array( (string) ( $product['type'] ?? 'simple' ), [ 'simple', 'variation' ], true ) ) {
 				$errors[] = 'unsupported_product_type';
 			}
-			if ( true === ( $product['subscription'] ?? false ) ) {
+			// Only a discounted subscription is blocked, matching OfferValidator.
+			// Blocking every subscription would make a saved, active, no-discount
+			// subscription bump permanently unacceptable.
+			if ( true === ( $product['subscription'] ?? false ) && 'none' !== (string) ( $meta['_ub_discount_type'] ?? 'none' ) ) {
 				$errors[] = 'subscription_discount_blocked';
 			}
 		}
