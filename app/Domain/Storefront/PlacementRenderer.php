@@ -129,7 +129,7 @@ final class PlacementRenderer {
 		foreach ( $selected as $offer ) {
 			$offer_id = (int) ( $offer['id'] ?? 0 );
 
-			// Free plugin records views as postmeta counters. Pro replaces this with its own analytics.
+			// Views are recorded as aggregate per-offer postmeta counters.
 			if ( null !== $this->repository ) {
 				$this->repository->increment_counter( $offer_id, 'views' );
 			}

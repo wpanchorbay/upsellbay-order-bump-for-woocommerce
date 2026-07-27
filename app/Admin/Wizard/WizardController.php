@@ -169,7 +169,8 @@ final class WizardController {
 	public function render_content(): void {
 		$result = null;
 
-		// Only offer placements this install can actually render (free: checkout bump; Pro extends via the offer_types filter).
+		// Only offer placements this install can actually render. This plugin
+		// renders the checkout bump; extensions register more via the offer_types filter.
 		$upsellbay_schema     = new OfferSchema();
 		$upsellbay_placements = array_intersect_key( $upsellbay_schema->placements(), array_flip( $upsellbay_schema->offer_types() ) );
 
