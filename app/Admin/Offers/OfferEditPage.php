@@ -385,6 +385,14 @@ final class OfferEditPage {
 			$offer = $this->service->get( $offer_id );
 		}
 
+		// The requested ID did not resolve to one of our offers (a typo, or an ID
+		// belonging to another post type). Fall back to a clean "new offer" form:
+		// keeping the ID would emit it as a hidden field and the save would then
+		// overwrite whatever post that ID actually points at.
+		if ( null === $offer ) {
+			$offer_id = 0;
+		}
+
 		$this->section_navigation->render( null !== $offer ? '' : 'add_offer' );
 		$this->render_notices();
 
@@ -1074,7 +1082,7 @@ final class OfferEditPage {
 				'_ub_conflict_override_reason' => $this->sanitize_text( (string) ( $request['_ub_conflict_override_reason'] ?? $defaults['_ub_conflict_override_reason'] ) ),
 				'_ub_rules'                    => $this->normalize_rules( $parse_json( $request['_ub_rules'] ?? null, [] ) ),
 				'_ub_rules_match'              => $this->sanitize_key( (string) ( $request['_ub_rules_match'] ?? 'all' ) ),
-				'_ub_placement_config'         => array_map( [ $this, 'sanitize_text' ], $parse_json( $request['_ub_placement_config'] ?? null, $defaults['_ub_placement_config'] ) ),
+				'_ub_placement_config'         => $this->sanitize_config_values( $parse_json( $request['_ub_placement_config'] ?? null, $defaults['_ub_placement_config'] ) ),
 				'_ub_show_image'               => $show_image,
 				'_ub_hide_if_in_cart'          => $hide_if_in_cart,
 				'_ub_start_at'                 => $this->sanitize_text( (string) ( $request['_ub_start_at'] ?? '' ) ),
@@ -1082,6 +1090,38 @@ final class OfferEditPage {
 				'_ub_priority'                 => (int) ( $request['_ub_priority'] ?? 0 ),
 			]
 		);
+	}
+
+	/**
+	 * Recursively sanitize a decoded placement-config structure.
+	 *
+	 * The editor invites arbitrary JSON here, so nested arrays are expected.
+	 * Mapping sanitize_text() over the top level would hand an array to a
+	 * string parameter and, under strict_types, raise an uncaught TypeError
+	 * that surfaces as a white screen instead of a validation message.
+	 *
+	 * @param mixed $value Decoded value.
+	 * @return mixed
+	 */
+	private function sanitize_config_values( $value ) {
+		if ( is_array( $value ) ) {
+			$sanitized = [];
+			foreach ( $value as $key => $item ) {
+				$sanitized[ $this->sanitize_key( (string) $key ) ] = $this->sanitize_config_values( $item );
+			}
+
+			return $sanitized;
+		}
+
+		if ( is_bool( $value ) || is_int( $value ) || is_float( $value ) ) {
+			return $value;
+		}
+
+		if ( null === $value ) {
+			return '';
+		}
+
+		return $this->sanitize_text( (string) $value );
 	}
 
 	/**
