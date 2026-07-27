@@ -4,17 +4,17 @@
  * Plugin URI:        https://wpanchorbay.com/plugins/upsellbay/
  * Description:       WooCommerce-native order bump offers on classic and Block checkout. Increase average order value without replacing checkout.
  * Version:           1.0.0
- * Requires at least:  6.6
+ * Requires at least: 6.6
  * Requires PHP:      8.0
  * Author:            WPAnchorBay
  * Author URI:        https://wpanchorbay.com/
  * License:           GPL-2.0-or-later
- * License URI:        https://www.gnu.org/licenses/gpl-2.0.html
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       upsellbay-order-bump-for-woocommerce
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
  * WC requires at least: 9.0
- * WC tested up to:    10.9
+ * WC tested up to:   10.9
  *
  * @package UpsellBay
  */
