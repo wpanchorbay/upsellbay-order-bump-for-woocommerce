@@ -149,7 +149,7 @@ final class StorefrontController {
 	 * @param int                  $limit     Limit.
 	 */
 	private function echo_placement( string $placement, array $context, int $limit ): void {
-		if ( ! $this->should_render_placement( $placement, $context ) ) {
+		if ( ! $this->should_render_placement( $placement ) ) {
 			return;
 		}
 
@@ -178,7 +178,7 @@ final class StorefrontController {
 			'dismissed_offer_ids' => array_keys( $this->session->state()['dismissed'] ?? [] ),
 			'cart_subtotal'       => '0',
 			'source_context'      => '',
-			'is_preview'          => isset( $_GET['upsellbay_preview'] ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			'is_preview'          => $this->is_preview_request(),
 		];
 
 		if ( function_exists( 'get_the_ID' ) ) {
@@ -224,35 +224,27 @@ final class StorefrontController {
 	/**
 	 * Determine whether a storefront placement can render for this request.
 	 *
-	 * @param string               $placement Placement key.
-	 * @param array<string, mixed> $context   Render context.
+	 * Delegates to Settings so the render path and the public REST write path
+	 * share one gate and cannot drift apart.
+	 *
+	 * @param string $placement Placement key.
 	 */
-	private function should_render_placement( string $placement, array $context ): bool {
-		$settings = $this->settings->all();
-
-		if ( true !== ( $settings['enabled'] ?? true ) ) {
-			return false;
-		}
-
-		if ( false === ( $settings['placements'][ $placement ] ?? true ) ) {
-			return false;
-		}
-
-		if ( true === ( $settings['test_mode'] ?? false ) && ! $this->can_view_test_mode( $context ) ) {
-			return false;
-		}
-
-		return true;
+	private function should_render_placement( string $placement ): bool {
+		return $this->settings->placement_available( $placement );
 	}
 
 	/**
-	 * Return whether the current viewer can see test-mode offers.
+	 * Return whether this request is an authorized merchant preview.
 	 *
-	 * @param array<string, mixed> $context Render context.
+	 * The query argument alone is not authorization: it only expresses intent.
+	 * Without the capability check any visitor could surface test-mode offers.
+	 *
+	 * @since 1.0.0
 	 */
-	private function can_view_test_mode( array $context ): bool {
-		if ( true === ( $context['is_preview'] ?? false ) ) {
-			return true;
+	private function is_preview_request(): bool {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display toggle, authorized by capability below.
+		if ( ! isset( $_GET['upsellbay_preview'] ) ) {
+			return false;
 		}
 
 		return function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
@@ -300,17 +292,7 @@ final class StorefrontController {
 			$asset['version'] ?? Constants::VERSION,
 			true
 		);
-
-		if ( function_exists( 'wp_enqueue_style' ) ) {
-			$css_file = dirname( Constants::plugin_file() ) . '/assets/frontend/checkout-bump.css';
-			$version  = file_exists( $css_file ) ? (string) filemtime( $css_file ) : Constants::VERSION;
-			wp_enqueue_style(
-				Constants::asset_handle( 'checkout-bump-css' ),
-				plugins_url( 'assets/frontend/checkout-bump.css', Constants::plugin_file() ),
-				[],
-				$version
-			);
-		}
+		Constants::set_script_translations( $handle );
 
 		if ( function_exists( 'wp_localize_script' ) && function_exists( 'rest_url' ) ) {
 			wp_localize_script(

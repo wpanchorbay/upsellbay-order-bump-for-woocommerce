@@ -111,7 +111,7 @@ final class StoreApiExtender {
 			return;
 		}
 
-		add_action( 'woocommerce_blocks_loaded', array( $this, 'register_endpoint_data' ) );
+		add_action( 'woocommerce_blocks_loaded', [ $this, 'register_endpoint_data' ] );
 	}
 
 	/**
@@ -132,13 +132,13 @@ final class StoreApiExtender {
 		// Register on CartSchema; the JS side gates which placement renders
 		// by context.
 		woocommerce_store_api_register_endpoint_data(
-			array(
+			[
 				'endpoint'        => CartSchema::IDENTIFIER,
 				'namespace'       => 'upsellbay',
-				'data_callback'   => array( $this, 'get_cart_offers_data' ),
-				'schema_callback' => array( $this, 'get_offers_schema' ),
+				'data_callback'   => [ $this, 'get_cart_offers_data' ],
+				'schema_callback' => [ $this, 'get_offers_schema' ],
 				'schema_type'     => ARRAY_A,
-			)
+			]
 		);
 	}
 
@@ -168,7 +168,7 @@ final class StoreApiExtender {
 		 */
 		return Hooks::filter(
 			'store_api_cart_offers',
-			array( 'checkout_bump' => $this->get_offers_for_placement( 'checkout_bump' ) ),
+			[ 'checkout_bump' => $this->get_offers_for_placement( 'checkout_bump' ) ],
 			$this->build_context()
 		);
 	}
@@ -181,60 +181,60 @@ final class StoreApiExtender {
 	 * @return array<string, mixed>
 	 */
 	public function get_offers_schema(): array {
-		$offer_schema = array(
+		$offer_schema = [
 			'type'       => 'object',
-			'context'    => array( 'view' ),
-			'properties' => array(
-				'id'              => array(
+			'context'    => [ 'view' ],
+			'properties' => [
+				'id'              => [
 					'type'    => 'integer',
-					'context' => array( 'view' ),
-				),
-				'title'           => array(
+					'context' => [ 'view' ],
+				],
+				'title'           => [
 					'type'    => 'string',
-					'context' => array( 'view' ),
-				),
-				'headline'        => array(
+					'context' => [ 'view' ],
+				],
+				'headline'        => [
 					'type'    => 'string',
-					'context' => array( 'view' ),
-				),
-				'body'            => array(
+					'context' => [ 'view' ],
+				],
+				'body'            => [
 					'type'    => 'string',
-					'context' => array( 'view' ),
-				),
-				'button_text'     => array(
+					'context' => [ 'view' ],
+				],
+				'button_text'     => [
 					'type'    => 'string',
-					'context' => array( 'view' ),
-				),
-				'section_heading' => array(
+					'context' => [ 'view' ],
+				],
+				'section_heading' => [
 					'type'    => 'string',
-					'context' => array( 'view' ),
-				),
-				'product_id'      => array(
+					'context' => [ 'view' ],
+				],
+				'product_id'      => [
 					'type'    => 'integer',
-					'context' => array( 'view' ),
-				),
-				'product_name'    => array(
+					'context' => [ 'view' ],
+				],
+				'product_name'    => [
 					'type'    => 'string',
-					'context' => array( 'view' ),
-				),
-				'image_url'       => array(
+					'context' => [ 'view' ],
+				],
+				'image_url'       => [
 					'type'    => 'string',
-					'context' => array( 'view' ),
-				),
-				'price_html'      => array(
+					'context' => [ 'view' ],
+				],
+				'price_html'      => [
 					'type'    => 'string',
-					'context' => array( 'view' ),
-				),
-				'reason_label'    => array(
+					'context' => [ 'view' ],
+				],
+				'reason_label'    => [
 					'type'    => 'string',
-					'context' => array( 'view' ),
-				),
-				'in_cart'         => array(
+					'context' => [ 'view' ],
+				],
+				'in_cart'         => [
 					'type'    => 'boolean',
-					'context' => array( 'view' ),
-				),
-			),
-		);
+					'context' => [ 'view' ],
+				],
+			],
+		];
 
 		/**
 		 * Filter the Store API cart offers schema keyed by placement.
@@ -249,14 +249,14 @@ final class StoreApiExtender {
 		 */
 		return Hooks::filter(
 			'store_api_cart_offers_schema',
-			array(
-				'checkout_bump' => array(
+			[
+				'checkout_bump' => [
 					'description' => __( 'Eligible Checkout bumps for UpsellBay', 'upsellbay-order-bump-for-woocommerce' ),
 					'type'        => 'array',
-					'context'     => array( 'view' ),
+					'context'     => [ 'view' ],
 					'items'       => $offer_schema,
-				),
-			)
+				],
+			]
 		);
 	}
 
@@ -269,15 +269,15 @@ final class StoreApiExtender {
 	private function get_offers_for_placement( string $placement ): array {
 		$context = $this->build_context();
 
-		if ( ! $this->should_render_placement( $placement, $context ) ) {
-			return array();
+		if ( ! $this->should_render_placement( $placement ) ) {
+			return [];
 		}
 
 		$limit    = $this->settings->placement_max_display( $placement );
-		$all      = $this->offers->query( array( 'limit' => 50 ) );
+		$all      = $this->offers->query( [ 'limit' => 50 ] );
 		$selected = $this->prioritizer->select( $all, $placement, $context, $limit );
 
-		$formatted_offers = array();
+		$formatted_offers = [];
 
 		foreach ( $selected as $offer ) {
 			// Note: views for this placement are recorded by PlacementRenderer
@@ -298,7 +298,7 @@ final class StoreApiExtender {
 	 * @return array<string, mixed>
 	 */
 	private function format_offer_for_api( array $offer, array $context ): array {
-		$meta         = is_array( $offer['meta'] ?? null ) ? $offer['meta'] : array();
+		$meta         = is_array( $offer['meta'] ?? null ) ? $offer['meta'] : [];
 		$product_id   = (int) ( $meta['_ub_offer_product_id'] ?? 0 );
 		$product      = function_exists( 'wc_get_product' ) ? wc_get_product( $product_id ) : null;
 		$product_name = is_object( $product ) && method_exists( $product, 'get_name' ) ? (string) $product->get_name() : '';
@@ -320,10 +320,10 @@ final class StoreApiExtender {
 		$reason_lbl_text = (string) ( $meta['_ub_reason_label'] ?? '' );
 
 		// Check if already in cart.
-		$cart_product_ids = $context['cart_product_ids'] ?? array();
+		$cart_product_ids = $context['cart_product_ids'] ?? [];
 		$in_cart          = in_array( $product_id, $cart_product_ids, true );
 
-		return array(
+		return [
 			'id'              => (int) ( $offer['id'] ?? 0 ),
 			'title'           => (string) ( $offer['title'] ?? '' ),
 			'headline'        => (string) ( $meta['_ub_headline'] ?? ( $offer['title'] ?? '' ) ),
@@ -336,7 +336,7 @@ final class StoreApiExtender {
 			'price_html'      => $this->get_offer_price_html( $product, $meta ),
 			'reason_label'    => $reason_lbl_text,
 			'in_cart'         => $in_cart,
-		);
+		];
 	}
 
 	/**
@@ -377,17 +377,17 @@ final class StoreApiExtender {
 	 * @return array<string, mixed>
 	 */
 	private function build_context(): array {
-		$context = array(
-			'cart_product_ids'    => array(),
-			'cart_category_ids'   => array(),
-			'cart_tag_ids'        => array(),
-			'viewed_category_ids' => array(),
-			'viewed_tag_ids'      => array(),
-			'dismissed_offer_ids' => array_keys( $this->session->state()['dismissed'] ?? array() ),
+		$context = [
+			'cart_product_ids'    => [],
+			'cart_category_ids'   => [],
+			'cart_tag_ids'        => [],
+			'viewed_category_ids' => [],
+			'viewed_tag_ids'      => [],
+			'dismissed_offer_ids' => array_keys( $this->session->state()['dismissed'] ?? [] ),
 			'cart_subtotal'       => '0',
 			'source_context'      => '',
-			'is_preview'          => isset( $_GET['upsellbay_preview'] ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		);
+			'is_preview'          => $this->is_preview_request(),
+		];
 
 		if ( function_exists( 'get_the_ID' ) && get_the_ID() ) {
 			$viewed_product_id              = get_the_ID();
@@ -423,7 +423,7 @@ final class StoreApiExtender {
 
 		// Merchant previews should remain inspectable even after a local dismiss action.
 		if ( true === $context['is_preview'] || ( function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ) ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown
-			$context['dismissed_offer_ids'] = array();
+			$context['dismissed_offer_ids'] = [];
 		}
 
 		return $context;
@@ -432,35 +432,27 @@ final class StoreApiExtender {
 	/**
 	 * Determine whether a storefront placement can render for this request.
 	 *
-	 * @param string               $placement Placement key.
-	 * @param array<string, mixed> $context   Render context.
+	 * Delegates to Settings so the render path and the public REST write path
+	 * share one gate and cannot drift apart.
+	 *
+	 * @param string $placement Placement key.
 	 */
-	private function should_render_placement( string $placement, array $context ): bool {
-		$settings = $this->settings->all();
-
-		if ( true !== ( $settings['enabled'] ?? true ) ) {
-			return false;
-		}
-
-		if ( false === ( $settings['placements'][ $placement ] ?? true ) ) {
-			return false;
-		}
-
-		if ( true === ( $settings['test_mode'] ?? false ) && ! $this->can_view_test_mode( $context ) ) {
-			return false;
-		}
-
-		return true;
+	private function should_render_placement( string $placement ): bool {
+		return $this->settings->placement_available( $placement );
 	}
 
 	/**
-	 * Return whether the current viewer can see test-mode offers.
+	 * Return whether this request is an authorized merchant preview.
 	 *
-	 * @param array<string, mixed> $context Render context.
+	 * The query argument alone is not authorization: it only expresses intent.
+	 * Without the capability check any visitor could surface test-mode offers.
+	 *
+	 * @since 1.0.0
 	 */
-	private function can_view_test_mode( array $context ): bool {
-		if ( true === ( $context['is_preview'] ?? false ) ) {
-			return true;
+	private function is_preview_request(): bool {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display toggle, authorized by capability below.
+		if ( ! isset( $_GET['upsellbay_preview'] ) ) {
+			return false;
 		}
 
 		return function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
@@ -475,12 +467,12 @@ final class StoreApiExtender {
 	 */
 	private function product_term_ids( int $product_id, string $taxonomy ): array {
 		if ( $product_id <= 0 || ! function_exists( 'wp_get_post_terms' ) ) {
-			return array();
+			return [];
 		}
 
-		$terms = wp_get_post_terms( $product_id, $taxonomy, array( 'fields' => 'ids' ) );
+		$terms = wp_get_post_terms( $product_id, $taxonomy, [ 'fields' => 'ids' ] );
 		if ( ! is_array( $terms ) ) {
-			return array();
+			return [];
 		}
 
 		return array_values( array_filter( array_map( 'intval', $terms ) ) );
