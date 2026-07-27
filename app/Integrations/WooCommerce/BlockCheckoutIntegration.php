@@ -63,7 +63,7 @@ final class BlockCheckoutIntegration {
 	 */
 	public function register_hooks(): void {
 		if ( function_exists( 'add_action' ) ) {
-			add_action( 'woocommerce_blocks_checkout_block_registration', array( $this, 'enqueue_asset' ) );
+			add_action( 'woocommerce_blocks_checkout_block_registration', [ $this, 'enqueue_asset' ] );
 		}
 	}
 
@@ -78,11 +78,11 @@ final class BlockCheckoutIntegration {
 		}
 
 		$asset_file   = dirname( Constants::plugin_file() ) . '/assets/frontend/block-checkout.asset.php';
-		$asset        = file_exists( $asset_file ) ? require $asset_file : array(
-			'dependencies' => array(),
+		$asset        = file_exists( $asset_file ) ? require $asset_file : [
+			'dependencies' => [],
 			'version'      => Constants::VERSION,
-		);
-		$dependencies = is_array( $asset['dependencies'] ?? null ) ? $asset['dependencies'] : array();
+		];
+		$dependencies = is_array( $asset['dependencies'] ?? null ) ? $asset['dependencies'] : [];
 
 		if ( ! in_array( 'wc-blocks-checkout', $dependencies, true ) ) {
 			$dependencies[] = 'wc-blocks-checkout';
@@ -97,6 +97,7 @@ final class BlockCheckoutIntegration {
 			$asset['version'] ?? Constants::VERSION,
 			true
 		);
+		Constants::set_script_translations( $handle );
 
 		$this->localize_storefront_config( $handle );
 		$this->enqueue_styles();
@@ -121,12 +122,12 @@ final class BlockCheckoutIntegration {
 		wp_localize_script(
 			$handle,
 			'upsellbayOBStorefront',
-			array(
+			[
 				'restUrl'     => rest_url( Constants::REST_NAMESPACE ),
 				'token'       => $this->session->ensure_token(),
 				'cartUrl'     => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '',
 				'checkoutUrl' => function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '',
-			)
+			]
 		);
 	}
 
@@ -147,7 +148,7 @@ final class BlockCheckoutIntegration {
 		wp_enqueue_style(
 			$handle,
 			plugins_url( 'assets/frontend/storefront.css', Constants::plugin_file() ),
-			array(),
+			[],
 			$version
 		);
 
@@ -155,7 +156,7 @@ final class BlockCheckoutIntegration {
 			return;
 		}
 
-		$tokens       = $this->settings->all()['style_tokens'] ?? array();
+		$tokens       = $this->settings->all()['style_tokens'] ?? [];
 		$accent_color = (string) ( $tokens['accent_color'] ?? Settings::DEFAULT_ACCENT_COLOR );
 		$text_color   = \WPAnchorBay\UpsellBay\Utils\ColorHelper::get_contrasting_text_color( $accent_color );
 		$button_style = (string) ( $tokens['button_style'] ?? 'theme' );
