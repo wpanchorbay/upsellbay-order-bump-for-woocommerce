@@ -100,7 +100,7 @@ final class AdminAssets {
 	 * @param string $hook_suffix Current admin hook suffix.
 	 */
 	public function enqueue( string $hook_suffix ): void {
-		$request = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$request = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen detection; values are sanitized by consumers.
 		$assets  = $this->assets_for_screen( $hook_suffix, $request );
 		if ( [] === $assets || ! function_exists( 'plugins_url' ) ) {
 			return;
@@ -146,9 +146,22 @@ final class AdminAssets {
 				if ( file_exists( $asset_file ) ) {
 					$asset_data = require $asset_file;
 					$version    = $asset_data['version'] ?? $version;
+					// Merge the build's detected dependencies. Discarding them
+					// silently drops handles the bundle actually needs, such as
+					// wp-i18n, which leaves __() calls untranslated.
+					if ( isset( $asset_data['dependencies'] ) && is_array( $asset_data['dependencies'] ) ) {
+						$dependencies = array_values( array_unique( array_merge( $dependencies, $asset_data['dependencies'] ) ) );
+					}
+				}
+
+				// Guarantee wp-i18n so the translation JSON this handle needs is
+				// registered even when the build could not detect the import.
+				if ( ! in_array( 'wp-i18n', $dependencies, true ) ) {
+					$dependencies[] = 'wp-i18n';
 				}
 
 				wp_enqueue_script( $handle, plugins_url( $asset['js'], Constants::plugin_file() ), $dependencies, $version, true );
+				Constants::set_script_translations( $handle );
 
 				if ( 'upsellbay-admin' === $handle_suffix ) {
 					$rule_definitions = new RuleDefinitions();
