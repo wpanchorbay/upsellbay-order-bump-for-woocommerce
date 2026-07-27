@@ -55,49 +55,49 @@ final class ProductsRoute {
 		register_rest_route(
 			Constants::REST_NAMESPACE,
 			'/products',
-			array(
-				array(
+			[
+				[
 					'methods'             => 'GET',
-					'callback'            => array( $this->controller, 'index' ),
-					'permission_callback' => array( $this, 'can_manage' ),
-				),
-			)
+					'callback'            => [ $this->controller, 'index' ],
+					'permission_callback' => [ $this, 'can_manage' ],
+				],
+			]
 		);
 
 		register_rest_route(
 			Constants::REST_NAMESPACE,
 			'/categories',
-			array(
-				array(
+			[
+				[
 					'methods'             => 'GET',
-					'callback'            => array( $this->controller, 'categories' ),
-					'permission_callback' => array( $this, 'can_manage' ),
-				),
-			)
+					'callback'            => [ $this->controller, 'categories' ],
+					'permission_callback' => [ $this, 'can_manage' ],
+				],
+			]
 		);
 
 		register_rest_route(
 			Constants::REST_NAMESPACE,
 			'/tags',
-			array(
-				array(
+			[
+				[
 					'methods'             => 'GET',
-					'callback'            => array( $this->controller, 'tags' ),
-					'permission_callback' => array( $this, 'can_manage' ),
-				),
-			)
+					'callback'            => [ $this->controller, 'tags' ],
+					'permission_callback' => [ $this, 'can_manage' ],
+				],
+			]
 		);
 
 		register_rest_route(
 			Constants::REST_NAMESPACE,
 			'/roles',
-			array(
-				array(
+			[
+				[
 					'methods'             => 'GET',
-					'callback'            => array( $this->controller, 'roles' ),
-					'permission_callback' => array( $this, 'can_manage' ),
-				),
-			)
+					'callback'            => [ $this->controller, 'roles' ],
+					'permission_callback' => [ $this, 'can_manage' ],
+				],
+			]
 		);
 	}
 
