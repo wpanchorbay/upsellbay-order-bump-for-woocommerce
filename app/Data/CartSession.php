@@ -163,27 +163,39 @@ final class CartSession {
 	}
 
 	/**
-	 * Validate a REST token without storing raw token values.
+	 * Validate a REST token against the hash issued for this session.
+	 *
+	 * Fails closed. A token is only ever accepted when this session already
+	 * issued one via ensure_token(); a client-supplied value is never adopted as
+	 * the session token, because that would let a caller choose its own
+	 * credential and would defeat the token's purpose as proof that the request
+	 * originated from a page this session was actually served.
 	 *
 	 * @since 1.0.0
 	 *
 	 * @param string $token Raw token.
 	 */
 	public function validate_token( string $token ): bool {
-		$state = $this->state();
-
-		// If the session has no token yet (e.g. empty cart on a cached product page),
-		// accept the provided token as the initial token for this session.
-		if ( '' === $state['token_hash'] && '' !== $token ) {
-			$state['token_raw']       = $token;
-			$state['token_hash']      = $this->tokens->hash( $token );
-			$state['token_issued_at'] = time();
-			$this->save( $state );
-
-			return true;
+		if ( '' === $token ) {
+			return false;
 		}
 
-		return '' !== $state['token_hash'] && $this->tokens->verify( $token, $state['token_hash'] );
+		$state = $this->state();
+		if ( '' === (string) ( $state['token_hash'] ?? '' ) ) {
+			return false;
+		}
+
+		// Reject tokens older than the rotation window. ensure_token() refreshes
+		// the token on every checkout render, so a legitimate client always
+		// carries a current one; the doubled window absorbs the case where a page
+		// was rendered immediately before the rotation boundary.
+		$day       = defined( 'DAY_IN_SECONDS' ) ? DAY_IN_SECONDS : 86400;
+		$issued_at = (int) ( $state['token_issued_at'] ?? 0 );
+		if ( $issued_at <= 0 || $issued_at < ( time() - ( 2 * $day ) ) ) {
+			return false;
+		}
+
+		return $this->tokens->verify( $token, (string) $state['token_hash'] );
 	}
 
 	/**
