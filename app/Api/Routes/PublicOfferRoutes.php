@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WPAnchorBay\UpsellBay\Core\Constants;
 use WPAnchorBay\UpsellBay\Core\Hooks;
+use WPAnchorBay\UpsellBay\Core\Settings;
 use WPAnchorBay\UpsellBay\Data\CartSession;
 use WPAnchorBay\UpsellBay\Domain\Cart\CartMutator;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferSchema;
@@ -56,6 +57,13 @@ final class PublicOfferRoutes {
 	private $rate_limit;
 
 	/**
+	 * Plugin settings.
+	 *
+	 * @var Settings
+	 */
+	private Settings $settings;
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 1.0.0
@@ -64,12 +72,14 @@ final class PublicOfferRoutes {
 	 * @param CartMutator $cart         Cart mutator.
 	 * @param CartSession $session      Cart session.
 	 * @param callable    $rate_limit   Rate limiter.
+	 * @param Settings    $settings     Plugin settings.
 	 */
-	public function __construct( callable $offer_loader, CartMutator $cart, CartSession $session, callable $rate_limit ) {
+	public function __construct( callable $offer_loader, CartMutator $cart, CartSession $session, callable $rate_limit, Settings $settings ) {
 		$this->offer_loader = $offer_loader;
 		$this->cart         = $cart;
 		$this->session      = $session;
 		$this->rate_limit   = $rate_limit;
+		$this->settings     = $settings;
 	}
 
 	/**
@@ -90,14 +100,14 @@ final class PublicOfferRoutes {
 				'callback'            => [ $this, 'bump_toggle' ],
 				'permission_callback' => '__return_true',
 				'args'                => [
-					'offer_id'          => [
+					'offer_id'  => [
 						'required'          => true,
 						'type'              => 'integer',
 						'minimum'           => 1,
 						'sanitize_callback' => 'absint',
 						'validate_callback' => static fn( $value ) => absint( $value ) > 0,
 					],
-					'placement'         => [
+					'placement' => [
 						'required'          => false,
 						'type'              => 'string',
 						'default'           => 'checkout_bump',
@@ -108,21 +118,15 @@ final class PublicOfferRoutes {
 							true
 						),
 					],
-					'accepted'          => [
+					'accepted'  => [
 						'required'          => true,
 						'type'              => 'boolean',
 						'sanitize_callback' => 'rest_sanitize_boolean',
 					],
-					'token'             => [
+					'token'     => [
 						'required'          => true,
 						'type'              => 'string',
 						'sanitize_callback' => 'sanitize_text_field',
-					],
-					'viewed_product_id' => [
-						'required'          => false,
-						'type'              => 'integer',
-						'default'           => 0,
-						'sanitize_callback' => 'absint',
 					],
 				],
 			]
@@ -135,29 +139,23 @@ final class PublicOfferRoutes {
 				'callback'            => [ $this, 'dismiss' ],
 				'permission_callback' => '__return_true',
 				'args'                => [
-					'offer_id'          => [
+					'offer_id'  => [
 						'required'          => true,
 						'type'              => 'integer',
 						'minimum'           => 1,
 						'sanitize_callback' => 'absint',
 						'validate_callback' => static fn( $value ) => absint( $value ) > 0,
 					],
-					'placement'         => [
+					'placement' => [
 						'required'          => false,
 						'type'              => 'string',
 						'default'           => '',
 						'sanitize_callback' => 'sanitize_key',
 					],
-					'token'             => [
+					'token'     => [
 						'required'          => true,
 						'type'              => 'string',
 						'sanitize_callback' => 'sanitize_text_field',
-					],
-					'viewed_product_id' => [
-						'required'          => false,
-						'type'              => 'integer',
-						'default'           => 0,
-						'sanitize_callback' => 'absint',
 					],
 				],
 			]
@@ -173,8 +171,9 @@ final class PublicOfferRoutes {
 	 * @return array<string, mixed>|\WP_REST_Response
 	 */
 	public function bump_toggle( $request ) {
-		$params = $this->params( $request );
-		$guard  = $this->guard( 'bump_toggle', $params );
+		$params    = $this->params( $request );
+		$placement = (string) ( $params['placement'] ?? 'checkout_bump' );
+		$guard     = $this->guard( 'bump_toggle', $params, $placement );
 		if ( null !== $guard ) {
 			return $guard;
 		}
@@ -190,8 +189,7 @@ final class PublicOfferRoutes {
 			);
 		}
 
-		$placement = (string) ( $params['placement'] ?? 'checkout_bump' );
-		$context   = $this->build_request_context( $params, $placement );
+		$context = $this->build_request_context( $placement );
 
 		$result = true === ( $params['accepted'] ?? false )
 			? $this->cart->accept( $offer, $placement, $context )
@@ -223,6 +221,8 @@ final class PublicOfferRoutes {
 			'rules_failed'         => __( 'You are no longer eligible for this offer.', 'upsellbay-order-bump-for-woocommerce' ),
 			'placement_mismatch'   => __( 'This offer is not valid for this placement.', 'upsellbay-order-bump-for-woocommerce' ),
 			'subscription_discount_blocked' => __( 'Discounts cannot be applied to subscription products.', 'upsellbay-order-bump-for-woocommerce' ),
+			'add_to_cart_failed'   => __( 'This product could not be added to your cart. Please try again.', 'upsellbay-order-bump-for-woocommerce' ),
+			'unsupported_product_type' => __( 'This product is not supported as an offer.', 'upsellbay-order-bump-for-woocommerce' ),
 			default                => __( 'Unable to add this offer. Please try again.', 'upsellbay-order-bump-for-woocommerce' ),
 		};
 	}
@@ -230,14 +230,18 @@ final class PublicOfferRoutes {
 	/**
 	 * Build a cart-like rule context from the current session.
 	 *
-	 * @param array<string, mixed> $params Request params.
-	 * @param string               $placement Placement key.
+	 * Every value here is derived server-side from the WooCommerce session, cart,
+	 * and current user. Eligibility must never be decided from request-supplied
+	 * context, or a shopper could satisfy targeting rules they do not meet by
+	 * naming a product they never viewed.
+	 *
+	 * @param string $placement Placement key.
 	 * @return array<string, mixed>
 	 */
-	private function build_request_context( array $params, string $placement ): array {
+	private function build_request_context( string $placement ): array {
 		$context = [
 			'source_context'      => $placement,
-			'viewed_product_id'   => (int) ( $params['viewed_product_id'] ?? 0 ),
+			'viewed_product_id'   => 0,
 			'cart_product_ids'    => [],
 			'cart_category_ids'   => [],
 			'cart_tag_ids'        => [],
@@ -245,11 +249,6 @@ final class PublicOfferRoutes {
 			'viewed_tag_ids'      => [],
 			'cart_subtotal'       => '0',
 		];
-
-		if ( $context['viewed_product_id'] > 0 ) {
-			$context['viewed_category_ids'] = $this->product_term_ids( $context['viewed_product_id'], 'product_cat' );
-			$context['viewed_tag_ids']      = $this->product_term_ids( $context['viewed_product_id'], 'product_tag' );
-		}
 
 		if ( function_exists( 'WC' ) && WC()->cart ) {
 			$context['cart_subtotal'] = (string) WC()->cart->get_subtotal();
@@ -308,14 +307,14 @@ final class PublicOfferRoutes {
 	 * @return array<string, mixed>|\WP_REST_Response
 	 */
 	public function dismiss( $request ) {
-		$params = $this->params( $request );
-		$guard  = $this->guard( 'dismiss', $params );
+		$params    = $this->params( $request );
+		$placement = (string) ( $params['placement'] ?? '' );
+		$guard     = $this->guard( 'dismiss', $params, $placement );
 		if ( null !== $guard ) {
 			return $guard;
 		}
 
-		$offer_id  = (int) $params['offer_id'];
-		$placement = (string) ( $params['placement'] ?? '' );
+		$offer_id = (int) $params['offer_id'];
 		$this->session->dismiss_offer( $offer_id, $placement );
 		Hooks::action( 'offer_dismissed', $offer_id, $placement );
 
@@ -331,16 +330,16 @@ final class PublicOfferRoutes {
 	/**
 	 * Run shared public endpoint guards.
 	 *
-	 * @param string               $endpoint Endpoint key.
-	 * @param array<string, mixed> $params   Params.
+	 * @param string               $endpoint  Endpoint key.
+	 * @param array<string, mixed> $params    Params.
+	 * @param string               $placement Placement key, or '' to skip the placement gate.
 	 * @return array<string, mixed>|\WP_REST_Response|null
 	 */
-	private function guard( string $endpoint, array $params ) {
-		$client_key = (string) ( $params['token'] ?? $params['_wpnonce'] ?? 'guest' );
-
+	private function guard( string $endpoint, array $params, string $placement ) {
 		// WooCommerce only calls wc_load_cart() for frontend requests.
 		// REST API requests skip it, leaving WC()->session null.
-		// Our endpoints need the session to validate the shopper token.
+		// Our endpoints need the session to validate the shopper token, and to
+		// derive a rate-limit bucket the caller cannot choose.
 		if ( function_exists( 'wc_load_cart' ) && ( ! function_exists( 'WC' ) || null === WC()->session ) ) {
 			wc_load_cart();
 		}
@@ -348,7 +347,7 @@ final class PublicOfferRoutes {
 		// Rate-limit before authorization so rejected requests (invalid tokens
 		// included) cannot run unthrottled work — such as the extension token
 		// validator hooked below.
-		if ( ! ( $this->rate_limit )( $endpoint, $client_key ) ) {
+		if ( ! ( $this->rate_limit )( $endpoint, $this->rate_limit_key() ) ) {
 			Hooks::action( 'api_request_failed', $endpoint, 'rate_limited', $params );
 			return $this->response(
 				429,
@@ -396,7 +395,44 @@ final class PublicOfferRoutes {
 			);
 		}
 
+		// The merchant's master switches must gate the write path as well as the
+		// render path. Without this an offer post left `active` stays claimable
+		// after offers are switched off, a placement is disabled, or test mode is
+		// turned on to end a promotion.
+		if ( '' !== $placement && ! $this->settings->placement_available( $placement ) ) {
+			Hooks::action( 'api_request_failed', $endpoint, 'placement_unavailable', $params );
+			return $this->response(
+				403,
+				[
+					'success' => false,
+					'message' => __( 'This offer is not currently available.', 'upsellbay-order-bump-for-woocommerce' ),
+				]
+			);
+		}
+
 		return null;
+	}
+
+	/**
+	 * Return a rate-limit bucket key the caller cannot rotate.
+	 *
+	 * Keying on a request parameter would let a caller mint a fresh bucket per
+	 * request and bypass the limit entirely, so this prefers the WooCommerce
+	 * session customer ID and falls back to a hashed client address.
+	 *
+	 * @since 1.0.0
+	 */
+	private function rate_limit_key(): string {
+		if ( function_exists( 'WC' ) && isset( WC()->session ) ) {
+			$customer_id = (string) WC()->session->get_customer_id();
+			if ( '' !== $customer_id ) {
+				return 'session:' . $customer_id;
+			}
+		}
+
+		$address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) ) : '';
+
+		return '' === $address ? 'guest' : 'ip:' . hash( 'sha256', $address );
 	}
 
 	/**
