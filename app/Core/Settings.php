@@ -104,6 +104,36 @@ final class Settings {
 	}
 
 	/**
+	 * Return whether a placement may act for the current request.
+	 *
+	 * Single source of truth for the merchant's three master switches. Both the
+	 * render path and the public REST write path must consult this: gating only
+	 * the render path would let a shopper accept an offer the merchant has
+	 * already switched off, since the offer post itself is still `active`.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $placement Placement key.
+	 */
+	public function placement_available( string $placement ): bool {
+		$settings = $this->all();
+
+		if ( true !== ( $settings['enabled'] ?? true ) ) {
+			return false;
+		}
+
+		if ( false === ( $settings['placements'][ $placement ] ?? true ) ) {
+			return false;
+		}
+
+		if ( true === ( $settings['test_mode'] ?? false ) ) {
+			return function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
+		}
+
+		return true;
+	}
+
+	/**
 	 * Update settings after normalization.
 	 *
 	 * @since 1.0.0
@@ -173,6 +203,19 @@ final class Settings {
 			$max_display[ $key ] = max( 1, $val );
 		}
 		$settings['placement_max_display'] = $max_display;
+
+		// Style tokens are emitted into an inline <style> block, so they are
+		// re-validated here rather than trusting whatever wrote the option
+		// (WP-CLI, a migration, or an extension saving through the settings hook).
+		$tokens       = is_array( $settings['style_tokens'] ?? null ) ? $settings['style_tokens'] : [];
+		$accent       = isset( $tokens['accent_color'] ) ? (string) $tokens['accent_color'] : self::DEFAULT_ACCENT_COLOR;
+		$accent_valid = function_exists( 'sanitize_hex_color' ) ? sanitize_hex_color( $accent ) : ( preg_match( '/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $accent ) ? $accent : null );
+		$button_style = isset( $tokens['button_style'] ) ? (string) $tokens['button_style'] : 'theme';
+
+		$settings['style_tokens'] = [
+			'accent_color' => ( is_string( $accent_valid ) && '' !== $accent_valid ) ? $accent_valid : self::DEFAULT_ACCENT_COLOR,
+			'button_style' => in_array( $button_style, [ 'theme', 'outline' ], true ) ? $button_style : 'theme',
+		];
 
 		return $settings;
 	}
