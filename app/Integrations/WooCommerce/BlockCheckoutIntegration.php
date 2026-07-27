@@ -77,6 +77,22 @@ final class BlockCheckoutIntegration {
 			return;
 		}
 
+		// This fires from the Checkout block's integration registry on `init`,
+		// which runs on admin and REST requests too — not just the storefront.
+		// Without this the block script, storefront CSS, and inline styles were
+		// enqueued everywhere, and ensure_token() ran against a session that does
+		// not exist outside frontend requests.
+		if ( function_exists( 'is_admin' ) && is_admin() ) {
+			return;
+		}
+
+		// Match the render path: if the merchant has offers switched off, the
+		// placement disabled, or test mode on without the capability, nothing can
+		// render, so nothing needs loading.
+		if ( ! $this->settings->placement_available( 'checkout_bump' ) ) {
+			return;
+		}
+
 		$asset_file   = dirname( Constants::plugin_file() ) . '/assets/frontend/block-checkout.asset.php';
 		$asset        = file_exists( $asset_file ) ? require $asset_file : [
 			'dependencies' => [],
