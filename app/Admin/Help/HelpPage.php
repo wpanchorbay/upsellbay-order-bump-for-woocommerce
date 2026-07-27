@@ -87,16 +87,18 @@ final class HelpPage {
 	public function render(): void {
 		echo '<div class="wrap woocommerce upsellbay-admin">';
 
+		// Reference the SVG by URL rather than reading and echoing its markup.
+		// That removes the only unescaped echo of file contents in the plugin,
+		// along with the regex surgery previously done on that markup.
 		$logo_path = dirname( Constants::plugin_file() ) . '/assets/admin/upsellbay-logo.svg';
 		echo '<div style="margin-bottom: 20px; margin-top: 10px;">';
-		echo '<a href="' . esc_url( Constants::PLUGIN_URL ) . '" target="_blank" style="display:inline-block; max-width: 200px;">';
+		echo '<a href="' . esc_url( Constants::PLUGIN_URL ) . '" target="_blank" rel="noopener noreferrer" style="display:inline-block; max-width: 200px;">';
 		if ( file_exists( $logo_path ) ) {
-			$svg = file_get_contents( $logo_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-			// Remove XML declaration if it exists so it embeds cleanly.
-			$svg = preg_replace( '/^<\?xml[^>]+>\s*/i', '', $svg );
-			// Enforce max width directly on the SVG element for safety.
-			$svg = str_replace( '<svg ', '<svg style="max-width: 100%; height: auto; display: block;" ', $svg );
-			echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			printf(
+				'<img src="%s" alt="%s" style="max-width:100%%; height:auto; display:block;">',
+				esc_url( plugins_url( 'assets/admin/upsellbay-logo.svg', Constants::plugin_file() ) ),
+				esc_attr__( 'UpsellBay', 'upsellbay-order-bump-for-woocommerce' )
+			);
 		} else {
 			echo '<strong>UpsellBay</strong>';
 		}
@@ -138,7 +140,6 @@ final class HelpPage {
 		echo '<h2 style="margin-top:0;">' . esc_html__( 'Logs & Diagnostics', 'upsellbay-order-bump-for-woocommerce' ) . '</h2>';
 		echo '<p>' . esc_html__( 'Access system logs to troubleshoot issues or review plugin activity.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
 		echo '<table class="widefat striped upsellbay-help-table" style="margin-top: 15px;"><tbody>';
-		echo '<tr><td><a href="' . esc_url( admin_url( 'admin.php?page=upsellbay&tab=settings&section=logs' ) ) . '">' . esc_html__( 'UpsellBay Logs', 'upsellbay-order-bump-for-woocommerce' ) . '</a></td></tr>';
 		echo '<tr><td><a href="' . esc_url( admin_url( 'admin.php?page=wc-status&tab=logs' ) ) . '">' . esc_html__( 'WooCommerce Logs', 'upsellbay-order-bump-for-woocommerce' ) . '</a></td></tr>';
 		echo '<tr><td><a href="' . esc_url( admin_url( 'site-health.php' ) ) . '">' . esc_html__( 'WordPress Site Health & Logs', 'upsellbay-order-bump-for-woocommerce' ) . '</a></td></tr>';
 		echo '</tbody></table>';
