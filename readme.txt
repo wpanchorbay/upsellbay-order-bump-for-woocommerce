@@ -17,12 +17,12 @@ Add native WooCommerce order bumps to your classic and Block checkout. Relevant,
 
 UpsellBay – Order Bump for WooCommerce adds order bump offers to your existing WooCommerce checkout — on both the Classic and Block checkout — without replacing your checkout page, without a funnel builder, and without editing your theme templates.
 
-An order bump is a single-click offer shown above the Place order button. The shopper accepts it without leaving checkout, and the accepted item is attributed on the resulting order so you can see which bump earned it.
+An order bump is a single-click offer shown at checkout — above the Place order button on the Classic checkout, and in the order summary on the Block checkout. The shopper accepts it without leaving checkout, and the accepted item is attributed on the resulting order so you can see which bump earned it.
 
 = Offers and placement =
 
 * Order bumps on both Classic checkout and the WooCommerce Cart/Checkout Blocks checkout
-* Rendered above the Place order button, additively — your checkout page is never replaced
+* Added to your existing checkout — the page itself is never replaced
 * Show up to five offers per placement, or keep it to one (configurable per placement)
 * Offer product chosen with the native WooCommerce product search
 * Supports simple products and product variations
@@ -46,8 +46,8 @@ Combine any of these with AND / OR matching:
 * User role is
 * Customer order count is
 * Customer lifetime spend is
-* Stock status is
-* Exclude if a product is already in the cart
+* Offered product stock status is
+* Exclude if cart contains product
 
 = Reporting and attribution =
 
@@ -57,10 +57,10 @@ Combine any of these with AND / OR matching:
 
 = Admin experience =
 
-* Native WooCommerce admin UI under WooCommerce → Order Bumps
+* Native WooCommerce admin UI under WooCommerce → UpsellBay
 * First-run setup wizard for your first offer
 * Test mode, so offers render only for users who can manage WooCommerce while you review them
-* Accent colour and button style settings for the offer box
+* Accent color and button style settings for the offer box
 * Optional data cleanup on plugin deletion (off by default — your offers are preserved)
 
 = For developers =
@@ -72,7 +72,7 @@ The plugin exposes filters and actions for registering additional placements and
 1. Install and activate WooCommerce if it is not already active.
 2. Upload the plugin ZIP under Plugins → Add New → Upload Plugin.
 3. Activate the plugin.
-4. Go to WooCommerce → Order Bumps and create your first bump.
+4. Go to WooCommerce → UpsellBay and create your first bump.
 
 == Frequently Asked Questions ==
 
@@ -89,7 +89,7 @@ Yes. The plugin reads and writes order data through WooCommerce CRUD APIs only, 
 No. The offer price is applied to the cart item directly, so no coupon records are created in your store.
 
 = Will it slow my checkout? =
-The offer is rendered server-side, and the plugin's scripts and styles are only enqueued on requests where an offer actually renders. The plugin makes no external or remote requests.
+No scripts or styles are loaded globally. The plugin loads nothing in the WordPress admin, and its checkout assets are only enqueued while you have the order bump placement enabled — on the Classic checkout, only when an offer is actually rendered. The plugin makes no external or remote requests.
 
 = Does the plugin send any data anywhere? =
 No. There is no tracking, telemetry, or outbound request of any kind. All data stays in your WordPress database.
@@ -101,14 +101,14 @@ Your bumps stop rendering and your offer data is preserved. You can reactivate a
 
 = 1.0.0 =
 * Initial release.
-* Order bumps on Classic and Block checkout, rendered above the Place order button.
+* Order bumps on Classic and Block checkout.
 * Ten targeting rule types with AND / OR matching.
 * No discount, fixed amount, percentage, and fixed offer price discounts.
 * Configurable number of offers shown per placement.
 * Order-item attribution for accepted bumps (HPOS-safe, WooCommerce CRUD only).
 * Aggregate per-offer view, accept, and dismissal counters.
 * First-run setup wizard and admin-only test mode.
-* Accent colour and button style settings.
+* Accent color and button style settings.
 
 == Upgrade Notice ==
 
