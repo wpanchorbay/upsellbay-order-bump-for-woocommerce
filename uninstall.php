@@ -12,33 +12,59 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$upsellbay_settings = get_option( 'upsellbay_settings', [] );
+/**
+ * Remove this plugin's data from the current site.
+ *
+ * Conservative by default: nothing is deleted unless the merchant opted in via
+ * the Data settings section ('cleanup_on_delete'). Deletion goes through the
+ * WordPress APIs so meta, terms, and caches are cleaned up with the posts.
+ *
+ * @since 1.0.0
+ */
+function upsellbay_uninstall_site(): void {
+	$settings = get_option( 'upsellbay_settings', [] );
 
-// Conservative default: preserve data. Delete only if the merchant opted in
-// (the Data settings section stores this choice under 'cleanup_on_delete').
-$upsellbay_cleanup_on_delete = is_array( $upsellbay_settings ) && ! empty( $upsellbay_settings['cleanup_on_delete'] );
+	if ( ! is_array( $settings ) || empty( $settings['cleanup_on_delete'] ) ) {
+		return;
+	}
 
-if ( ! $upsellbay_cleanup_on_delete ) {
-	return;
+	delete_option( 'upsellbay_settings' );
+	delete_option( 'upsellbay_db_version' );
+
+	$offers = get_posts(
+		[
+			'post_type'   => 'upsellbay_offer',
+			'post_status' => 'any',
+			'numberposts' => -1,
+			'fields'      => 'ids',
+		]
+	);
+
+	if ( ! is_array( $offers ) ) {
+		return;
+	}
+
+	foreach ( $offers as $offer_id ) {
+		wp_delete_post( (int) $offer_id, true );
+	}
 }
 
-// Drop options.
-delete_option( 'upsellbay_settings' );
-delete_option( 'upsellbay_db_version' );
+// On a network install the settings and offers live per site, so the opt-in has
+// to be read and honoured per site. Running only against the current site would
+// silently leave every other site's data behind.
+if ( is_multisite() ) {
+	$upsellbay_site_ids = get_sites(
+		[
+			'fields' => 'ids',
+			'number' => 0,
+		]
+	);
 
-// Remove offer posts.
-$upsellbay_offers = get_posts(
-	[
-		'post_type'        => 'upsellbay_offer',
-		'post_status'      => 'any',
-		'numberposts'      => -1,
-		'fields'           => 'ids',
-		'delete_with_meta' => true,
-	]
-);
-
-if ( is_array( $upsellbay_offers ) ) {
-	foreach ( $upsellbay_offers as $upsellbay_offer_id ) {
-		wp_delete_post( (int) $upsellbay_offer_id, true );
+	foreach ( (array) $upsellbay_site_ids as $upsellbay_site_id ) {
+		switch_to_blog( (int) $upsellbay_site_id );
+		upsellbay_uninstall_site();
+		restore_current_blog();
 	}
+} else {
+	upsellbay_uninstall_site();
 }
