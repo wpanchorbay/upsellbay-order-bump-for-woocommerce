@@ -189,7 +189,8 @@ final class Plugin {
 				static fn ( int $offer_id ): ?array => $c->get( OfferService::class )->get( $offer_id ),
 				$c->get( CartMutator::class ),
 				$c->get( CartSession::class ),
-				static fn ( string $endpoint, string $client_key ): bool => $c->get( RateLimiter::class )->hit( $endpoint, $client_key )
+				static fn ( string $endpoint, string $client_key ): bool => $c->get( RateLimiter::class )->hit( $endpoint, $client_key ),
+				$c->get( Settings::class )
 			)
 		);
 		$this->container->set( OfferPreviewRoute::class, static fn ( Container $c ): OfferPreviewRoute => new OfferPreviewRoute( $c->get( OfferService::class ) ) );
@@ -197,7 +198,7 @@ final class Plugin {
 		$this->container->set( ProductsRoute::class, static fn ( Container $c ): ProductsRoute => new ProductsRoute( $c->get( ProductsController::class ) ) );
 		$this->container->set( TokenHelper::class, static fn (): TokenHelper => new TokenHelper() );
 		$this->container->set( RateLimiter::class, static fn (): RateLimiter => new RateLimiter() );
-		$this->container->set( OfferListTable::class, static fn ( Container $c ): OfferListTable => new OfferListTable( $c->get( OfferRepository::class ), $c->get( OfferService::class ) ) );
+		$this->container->set( OfferListTable::class, static fn ( Container $c ): OfferListTable => new OfferListTable( $c->get( OfferRepository::class ) ) );
 		$this->container->set( OffersPage::class, static fn ( Container $c ): OffersPage => new OffersPage( $c->get( OfferListTable::class ) ) );
 		$this->container->set( OfferEditPage::class, static fn ( Container $c ): OfferEditPage => new OfferEditPage( $c->get( OfferService::class ), $c->get( OfferValidator::class ), null, null, $c->get( OfferDefaults::class ), null, $c->get( OfferRepository::class ) ) );
 		$this->container->set( WizardController::class, static fn ( Container $c ): WizardController => new WizardController( $c->get( OfferService::class ), $c->get( Settings::class ), $c->get( OfferDefaults::class ) ) );
@@ -315,11 +316,147 @@ final class Plugin {
 			return;
 		}
 
-		foreach ( $cart->get_cart() as $cart_item ) {
-			if ( is_array( $cart_item ) ) {
-				$this->container->get( DiscountApplier::class )->apply_to_cart_item( $cart_item );
-			}
+		$items = $cart->get_cart();
+		if ( ! is_array( $items ) || [] === $items ) {
+			return;
 		}
+
+		$applier = $this->container->get( DiscountApplier::class );
+		$context = null;
+
+		foreach ( $items as $cart_item ) {
+			if ( ! is_array( $cart_item ) ) {
+				continue;
+			}
+
+			$offer_id = (int) ( $cart_item[ Constants::ATTRIBUTION_OFFER_ID ] ?? 0 );
+			if ( $offer_id > 0 ) {
+				if ( null === $context ) {
+					$context = $this->cart_rule_context( $items );
+				}
+
+				if ( ! $this->cart_rules_still_match( $offer_id, $context ) ) {
+					// The offer's cart conditions no longer hold, so the stored
+					// offer price is no longer justified. Leave the line at its
+					// normal price rather than honouring a stale discount.
+					continue;
+				}
+			}
+
+			$applier->apply_to_cart_item( $cart_item );
+		}
+	}
+
+	/**
+	 * Rule types whose outcome can change when the cart changes.
+	 *
+	 * Only these are revalidated while an accepted bump sits in the cart. Rules
+	 * about the shopper or the product's stock cannot be invalidated by a cart
+	 * edit, and re-checking them here would strip a legitimate discount.
+	 *
+	 * @var array<int, string>
+	 */
+	private const CART_DEPENDENT_RULE_TYPES = [
+		'cart_product',
+		'cart_category',
+		'cart_tag',
+		'cart_subtotal',
+		'exclude_if_product_in_cart',
+	];
+
+	/**
+	 * Build the cart-derived rule context used to revalidate accepted bumps.
+	 *
+	 * Mirrors the cart portion of the accept-time context so a bump is never
+	 * stripped of the discount it was just granted.
+	 *
+	 * @param array<string, mixed> $items Cart items.
+	 * @return array<string, mixed>
+	 */
+	private function cart_rule_context( array $items ): array {
+		$context = [
+			'cart_product_ids'  => [],
+			'cart_category_ids' => [],
+			'cart_tag_ids'      => [],
+			'cart_subtotal'     => '0',
+		];
+
+		if ( function_exists( 'WC' ) && isset( WC()->cart ) ) {
+			$context['cart_subtotal'] = (string) WC()->cart->get_subtotal();
+		}
+
+		foreach ( $items as $cart_item ) {
+			if ( ! is_array( $cart_item ) ) {
+				continue;
+			}
+
+			$product_id = (int) ( $cart_item['product_id'] ?? 0 );
+			if ( $product_id <= 0 ) {
+				continue;
+			}
+
+			$context['cart_product_ids'][] = $product_id;
+			$context['cart_category_ids']  = array_merge( $context['cart_category_ids'], $this->product_term_ids( $product_id, 'product_cat' ) );
+			$context['cart_tag_ids']       = array_merge( $context['cart_tag_ids'], $this->product_term_ids( $product_id, 'product_tag' ) );
+		}
+
+		return $context;
+	}
+
+	/**
+	 * Return whether an accepted offer's cart-dependent rules still hold.
+	 *
+	 * Revalidation is limited to `all`-match offers. Under `any`, a single
+	 * non-cart rule can carry eligibility on its own, so judging the cart subset
+	 * in isolation could wrongly strip a valid discount.
+	 *
+	 * @param int                  $offer_id Offer ID.
+	 * @param array<string, mixed> $context  Cart rule context.
+	 */
+	private function cart_rules_still_match( int $offer_id, array $context ): bool {
+		$offer = $this->container->get( OfferService::class )->get( $offer_id );
+		if ( null === $offer ) {
+			return true;
+		}
+
+		$meta = is_array( $offer['meta'] ?? null ) ? $offer['meta'] : [];
+		if ( 'all' !== (string) ( $meta['_ub_rules_match'] ?? 'all' ) ) {
+			return true;
+		}
+
+		$rules      = is_array( $meta['_ub_rules'] ?? null ) ? $meta['_ub_rules'] : [];
+		$cart_rules = array_values(
+			array_filter(
+				$rules,
+				static fn ( $rule ): bool => is_array( $rule ) && in_array( (string) ( $rule['type'] ?? '' ), self::CART_DEPENDENT_RULE_TYPES, true )
+			)
+		);
+
+		if ( [] === $cart_rules ) {
+			return true;
+		}
+
+		return $this->container->get( RuleEvaluator::class )->matches( $cart_rules, 'all', $context );
+	}
+
+	/**
+	 * Return product term IDs when taxonomy helpers are available.
+	 *
+	 * @param int    $product_id Product ID.
+	 * @param string $taxonomy   Taxonomy name.
+	 * @return array<int, int>
+	 */
+	private function product_term_ids( int $product_id, string $taxonomy ): array {
+		if ( $product_id <= 0 || ! function_exists( 'wp_get_post_terms' ) ) {
+			return [];
+		}
+
+		$terms = wp_get_post_terms( $product_id, $taxonomy, [ 'fields' => 'ids' ] );
+		if ( ! is_array( $terms ) ) {
+			return [];
+		}
+
+		return array_values( array_filter( array_map( 'intval', $terms ) ) );
 	}
 
 	/**
@@ -404,6 +541,11 @@ final class Plugin {
 			return;
 		}
 
+		// Only users who could act on a dependency problem should see it.
+		if ( function_exists( 'current_user_can' ) && ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
 		$wp_version = isset( $GLOBALS['wp_version'] ) ? (string) $GLOBALS['wp_version'] : '';
 		$result     = Platform::check( PHP_VERSION, $wp_version, Platform::is_woocommerce_active() );
 
@@ -428,8 +570,8 @@ final class Plugin {
 
 		check_admin_referer( 'upsellbay_delete_offer' );
 
-		$offer_id = isset( $_GET['offer_id'] ) ? (int) $_GET['offer_id'] : 0;
-		if ( $offer_id > 0 ) {
+		$offer_id = isset( $_GET['offer_id'] ) ? absint( wp_unslash( $_GET['offer_id'] ) ) : 0;
+		if ( $offer_id > 0 && current_user_can( 'delete_post', $offer_id ) ) {
 			$this->container->get( OfferService::class )->delete( $offer_id );
 		}
 
