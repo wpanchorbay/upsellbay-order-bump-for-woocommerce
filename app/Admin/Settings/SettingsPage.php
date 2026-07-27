@@ -165,8 +165,8 @@ final class SettingsPage {
 			/**
 			 * Fires when a non-native Settings section form is submitted.
 			 *
-			 * Allows an add-on to handle saving its own sections
-			 * (e.g. license activation) instead of the native settings option.
+			 * Allows an add-on to handle saving its own sections instead of the
+			 * native settings option.
 			 *
 			 * @since 1.0.0
 			 *

@@ -44,42 +44,8 @@
 	width: calc(100% + 20px);
 }
 
-.upsellbay-license-banner-slot:empty,
 .upsellbay-page-notices:empty {
 	display: none;
-}
-
-.upsellbay-license-banner {
-	background: #f0b849;
-	border: 0;
-	box-shadow: none;
-	box-sizing: border-box;
-	margin: 0 0 0 -20px;
-	padding: 10px 20px;
-	text-align: center;
-	width: calc(100% + 20px);
-}
-
-.upsellbay-license-banner p {
-	align-items: center;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	justify-content: center;
-	margin: 0;
-}
-
-.upsellbay-license-banner .button {
-	background: #1e1e1e;
-	border-color: #1e1e1e;
-	color: #fff;
-}
-
-.upsellbay-license-banner .button:hover,
-.upsellbay-license-banner .button:focus {
-	background: #1e1e1e;
-	border-color: #1e1e1e;
-	color: #f0b849;
 }
 
 .upsellbay-layout-header__tabs {
@@ -440,13 +406,6 @@
 
 	.upsellbay-layout-header {
 		margin-left: -10px;
-		width: calc(100% + 10px);
-	}
-
-	.upsellbay-license-banner {
-		margin-left: -10px;
-		padding-left: 24px;
-		padding-right: 24px;
 		width: calc(100% + 10px);
 	}
 
@@ -1145,7 +1104,6 @@
 
 /* Ensure our own notices remain visible */
 .upsellbay-page-notice,
-.upsellbay-license-banner,
 .upsellbay-notice {
 	display: block !important;
 }

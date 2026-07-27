@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-27T13:36:26+00:00\n"
+"POT-Creation-Date: 2026-07-27T21:17:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: upsellbay-order-bump-for-woocommerce\n"
@@ -39,328 +39,421 @@ msgstr ""
 msgid "https://wpanchorbay.com/"
 msgstr ""
 
-#: app/Admin/AdminPage.php:143
+#: app/Admin/AdminPage.php:139
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/AdminPage.php:143
 msgid "Close modal panel"
 msgstr ""
 
-#: app/Admin/AdminPage.php:170
-#: app/Admin/AdminPage.php:232
+#: app/Admin/AdminPage.php:166
+#: app/Admin/AdminPage.php:228
 #: app/Admin/AdminPageRegistrar.php:146
 #: app/Admin/AdminPageRegistrar.php:158
 #: app/Admin/AdminPageRegistrar.php:159
 #: app/Admin/Help/HelpPage.php:100
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/AdminPage.php:170
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/AdminPage.php:232
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/AdminPageRegistrar.php:146
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/AdminPageRegistrar.php:158
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/AdminPageRegistrar.php:159
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:100
 msgid "UpsellBay"
 msgstr ""
 
-#: app/Admin/AdminPage.php:172
+#: app/Admin/AdminPage.php:168
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/AdminPage.php:172
 msgid "Get Started"
 msgstr ""
 
-#: app/Admin/AdminPage.php:173
-#: app/Admin/AdminPage.php:240
+#: app/Admin/AdminPage.php:169
+#: app/Admin/AdminPage.php:236
 #: app/Admin/Offers/OfferSectionNavigation.php:65
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/AdminPage.php:173
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/AdminPage.php:240
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferSectionNavigation.php:65
 msgid "Add Offer"
 msgstr ""
 
 #: app/Admin/CompatibilityNotice.php:77
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/CompatibilityNotice.php:77
 msgid "Compatibility guide"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:59
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:59
 msgid "Welcome to UpsellBay!"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:60
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:60
 msgid "Increase your average order value (AOV) instantly by creating your first highly-targeted upsell offer."
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:61
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:61
 msgid "Create your first offer"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:66
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:66
 msgid "Store offer status"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:69
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:69
 msgid "Offers enabled"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:69
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:69
 msgid "Yes"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:69
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:69
 msgid "No"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:69
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:69
 msgid "Whether live eligible offers are allowed to render on enabled placements."
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:70
 #: app/Admin/Settings/SettingsPage.php:257
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:70
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:257
 msgid "Test mode"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:70
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:70
 msgid "On"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:70
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:70
 msgid "Off"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:70
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:70
 msgid "Admin-only preview mode for checking offers before shoppers see them."
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:71
 #: app/Admin/Offers/OffersPage.php:204
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:71
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:204
 msgid "Active offers"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:71
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:71
 msgid "Published offers currently marked active in UpsellBay."
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:75
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:75
 msgid "Lifetime performance"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:78
 #: app/Admin/Offers/OfferEditPage.php:1309
 #: app/Admin/Offers/OffersPage.php:155
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:78
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:1309
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:155
 msgid "Views"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:78
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:78
 msgid "Total offer render events across all offers."
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:79
 #: app/Admin/Offers/OfferEditPage.php:1310
 #: app/Admin/Offers/OffersPage.php:156
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:79
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:1310
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:156
 msgid "Accepts"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:79
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:79
 msgid "Total accepted offers across all offers."
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:80
 #: app/Admin/Offers/OfferEditPage.php:1311
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:80
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:1311
 msgid "Dismissals"
 msgstr ""
 
 #: app/Admin/Dashboard/DashboardPage.php:80
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Dashboard/DashboardPage.php:80
 msgid "Total dismissed offers across all offers."
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:36
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:36
 msgid "AOV offer setup guide"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:40
 #: app/Admin/Help/HelpPage.php:75
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:40
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:75
 msgid "First offer tutorial"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:44
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:44
 msgid "Compatibility matrix"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:48
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:48
 msgid "Data retention guide"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:52
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:52
 msgid "Developer docs"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:56
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:56
 msgid "UpsellBay AOV offer support"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:71
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:71
 msgid "Need a starting point?"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:72
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:72
 msgid "Use the first offer tutorial to create a draft offer, preview it in test mode, and publish only when the checkout looks right."
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:108
 #: app/Admin/Navigation/TabFactory.php:181
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:108
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Navigation/TabFactory.php:181
 msgid "Help"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:125
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:125
 msgid "Documentation"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:127
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:127
 msgid "View Full Documentation"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:132
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:132
 msgid "Contact Support"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:133
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:133
 msgid "Need help with UpsellBay? Our support team is here to assist you."
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:134
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:134
 msgid "Visit Support Portal"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:135
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:135
 msgid "Or email us directly:"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:140
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:140
 msgid "Logs & Diagnostics"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:141
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:141
 msgid "Access system logs to troubleshoot issues or review plugin activity."
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:143
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:143
 msgid "WooCommerce Logs"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:144
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Help/HelpPage.php:144
 msgid "WordPress Site Health & Logs"
 msgstr ""
 
 #: app/Admin/Navigation/TabFactory.php:116
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Navigation/TabFactory.php:116
 msgid "Dashboard"
 msgstr ""
 
 #: app/Admin/Navigation/TabFactory.php:123
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Navigation/TabFactory.php:123
 msgid "Offers"
 msgstr ""
 
 #: app/Admin/Navigation/TabFactory.php:148
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Navigation/TabFactory.php:148
 msgid "Offer saved successfully."
 msgstr ""
 
 #: app/Admin/Navigation/TabFactory.php:160
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Navigation/TabFactory.php:160
 msgid "Settings"
 msgstr ""
 
 #: app/Admin/Navigation/TabFactory.php:171
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Navigation/TabFactory.php:171
 msgid "Setup"
 msgstr ""
 
 #: app/Admin/Navigation/TabFactory.php:171
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Navigation/TabFactory.php:171
 msgid "Get started"
 msgstr ""
 
 #: app/Admin/Navigation/TabNavigation.php:33
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Navigation/TabNavigation.php:33
 msgid "UpsellBay sections"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:153
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:153
 msgid "You do not have permission to manage UpsellBay offers."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:160
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:160
 msgid "Offer save could not be verified. Please try again."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:169
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:169
 msgid "Offer name is required."
 msgstr ""
 
 #. translators: %s: exception message.
 #: app/Admin/Offers/OfferEditPage.php:218
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:218
 #, php-format
 msgid "Failed to save offer: %s"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:235
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:235
 msgid "Offer saved."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:290
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:290
 msgid "Required basics"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:295
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:295
 msgid "Targeting rules"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:300
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:300
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:74
 #: templates/admin/wizard.php:74
 msgid "Discount"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:305
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:305
 msgid "Display settings"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:310
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:310
 msgid "Schedule and priority"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:315
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:315
 msgid "Advanced metadata"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:331
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:331
 msgid "Choose the product shoppers can add from this offer. Product and stock are validated again before cart changes."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:332
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:332
 msgid "Rules narrow when an offer appears. Leave them empty for a simple first offer."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:333
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:333
 msgid "Discounts are calculated server-side from the selected product price. The updated price preview below the discount fields refreshes as you edit."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:334
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:334
 msgid "Priority controls which eligible offer wins when a placement has a display limit."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:335
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:335
 msgid "Test mode lets admins preview offers before shoppers can see them."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:336
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:336
 msgid "Compatibility notices flag checkout plugins that may alter the placement area."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:355
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:355
 msgid "Offer targeting rules"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:438
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:438
 msgid "To ensure reliable previews, this links to the first targeted product in your rules. If you only target categories instead of specific products, the automated preview link will be unavailable."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:440
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:440
 msgid "Previews use your most recent WooCommerce order. If you haven't placed an order yet, you may need to complete a test checkout first."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:442
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:442
 msgid "Links directly to your cart page. Add an item to your cart to see the offer preview."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:444
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:444
 msgid "Links directly to your checkout page. You must have an item in your cart to view checkout."
 msgstr ""
 
 #. translators: %d: offer ID
 #: app/Admin/Offers/OfferEditPage.php:450
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:450
 #, php-format
 msgid "UpsellBay Offer: ID - %d"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:451
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:451
 msgid "You can modify and save data"
 msgstr ""
 
@@ -368,466 +461,612 @@ msgstr ""
 #: app/Admin/Offers/OfferEditPage.php:468
 #: app/Admin/Offers/OffersPage.php:424
 #: app/Admin/Offers/OffersPage.php:426
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:462
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:468
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:424
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:426
 msgid "View Live"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:475
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:475
 msgid "Add UpsellBay Offer"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:518
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:518
 msgid "Save offer"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:519
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:519
 msgid "Back to offers"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:523
 #: app/Admin/Offers/OffersPage.php:429
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:523
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:429
 msgid "Delete Offer"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:523
 #: app/Admin/Offers/OffersPage.php:429
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:523
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:429
 msgid "Are you sure you want to permanently delete this offer? This cannot be undone."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:523
 #: app/Admin/Offers/OffersPage.php:429
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:523
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:429
 msgid "Delete"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:523
 #: app/Admin/Offers/OffersPage.php:429
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:523
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:429
 msgid "Cancel"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:523
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:523
 msgid "Delete offer"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:611
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:611
 msgid "Offer name"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:612
 #: app/Admin/Offers/OffersPage.php:153
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:612
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:153
 msgid "Status"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:613
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:613
 msgid "Offer type"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:614
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:614
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:56
 #: templates/admin/wizard.php:56
 msgid "Offer product"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:615
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:615
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:70
 #: templates/admin/wizard.php:70
 msgid "Headline"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:616
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:616
 msgid "Body text"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:617
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:617
 msgid "Button text"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:618
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:618
 msgid "Rule matching"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:619
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:619
 msgid "Rules"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:620
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:620
 msgid "Discount type"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:621
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:621
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:82
 #: templates/admin/wizard.php:82
 msgid "Discount value"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:622
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:622
 msgid "Show product image"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:623
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:623
 msgid "Hide if in cart"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:624
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:624
 msgid "Display position"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:625
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:625
 msgid "Start date"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:626
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:626
 msgid "End date"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:627
 #: app/Admin/Offers/OffersPage.php:154
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:627
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:154
 msgid "Priority"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:628
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:628
 msgid "Performance"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:629
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:629
 msgid "Trigger product IDs"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:630
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:630
 msgid "Trigger category IDs"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:631
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:631
 msgid "Offer goal"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:632
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:632
 msgid "Reason label"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:633
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:633
 msgid "Section heading"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:634
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:634
 msgid "Conflict override"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:642
 #: app/Admin/Offers/OfferEditPage.php:720
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:642
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:720
 msgid "Required"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:652
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:652
 msgid "Select an offer type"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:664
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:664
 msgid "All rules"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:665
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:665
 msgid "Any rule"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:671
 #: app/Admin/Offers/OffersPage.php:567
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:671
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:567
 msgid "Draft"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:672
 #: app/Admin/Offers/OffersPage.php:565
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:672
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:565
 msgid "Active"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:673
 #: app/Admin/Offers/OffersPage.php:566
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:673
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:566
 msgid "Paused"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:679
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:679
 msgid "Draft offers are only visible in the admin. Active offers are shown to shoppers. Paused offers are temporarily hidden."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:684
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:684
 msgid "Add-on (Complementary item)"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:690
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:690
 msgid "A short label describing this offer's purpose."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:693
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:693
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:77
 #: templates/admin/wizard.php:77
 msgid "No discount"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:694
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:694
 msgid "Percentage"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:695
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:695
 msgid "Fixed amount off"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:696
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:696
 msgid "Fixed offer price"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:698
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:698
 msgid "Choose the discount method first. The updated price preview below will refresh automatically."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:701
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:701
 msgid "Optional short description shown below the headline. Max 240 characters. Supports limited HTML: links, line breaks, bold, italic."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:704
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:704
 msgid "Controls the heading shown above the offer at checkout, in both block and classic checkout. Leave blank to use the default Recommended for you."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:706
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:706
 msgid "Show the WooCommerce product image when available."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:708
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:708
 msgid "Hide this offer if the offered product is already in the cart."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:709
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:709
 msgid "Uncheck this if you want customers to be able to add multiple quantities of the offered product."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:711
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:711
 msgid "Override conflict prevention (advanced)"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:712
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:712
 msgid "Dismisses the placement-crowding and funnel-overlap warnings shown when saving this offer. This does not change which offer is shown when several are eligible at once — that is always decided by priority. Use with caution."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:718
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:718
 msgid "Conflict override reason"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:719
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:719
 msgid "Write a reason (required)"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:738
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:738
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:60
 #: templates/admin/wizard.php:60
 msgid "Search for a product..."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:739
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:739
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:61
 #: templates/admin/wizard.php:61
 msgid "Clear search"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:767
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:767
 msgid "Lower numbers appear first when multiple offers are eligible for the same placement."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:772
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:772
 msgid "Comma-separated product IDs. When set, this offer only appears if one of these products is in the cart or being viewed."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:774
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:774
 msgid "Comma-separated category IDs. When set, this offer only appears if a product from one of these categories is in the cart or being viewed."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:815
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:815
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1251
 #: src/admin/offer-editor/index.js:1251
 msgid "Updated price"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:833
 #: app/Admin/Offers/OfferEditPage.php:842
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:833
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:842
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1192
 #: src/admin/offer-editor/index.js:1192
 msgid "Select a product to preview the updated price."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:834
 #: app/Admin/Offers/OfferEditPage.php:843
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:834
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:843
 msgid "The discount preview uses the selected product price."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:853
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:853
 msgid "This product does not expose a numeric price yet."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:854
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:854
 msgid "Pick a priced product to preview the discount outcome."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:862
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:862
 msgid "Unable to calculate the updated price for this configuration."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:863
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:863
 msgid "Double-check the selected discount values and try again."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:883
 #: app/Admin/Offers/OfferEditPage.php:890
 #: app/Admin/Offers/OfferEditPage.php:907
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:883
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:890
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:907
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1225
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1243
 #: src/admin/offer-editor/index.js:1225
 #: src/admin/offer-editor/index.js:1243
 msgid "Variable products show the lowest and highest variation prices until a variation is selected on the storefront."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:899
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:899
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1233
 #: src/admin/offer-editor/index.js:1233
 msgid "No discount is applied, so the current product price is shown here."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:908
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:908
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1244
 #: src/admin/offer-editor/index.js:1244
 msgid "This is the price shoppers will see after the selected discount is applied."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1010
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:1010
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:699
 #: src/admin/offer-editor/index.js:699
 msgid "Custom saved position"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1016
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:1016
 msgid "Choose from the predefined display positions. This updates the saved placement config without changing WooCommerce hook registration."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1018
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:1018
 msgid "Advanced JSON"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1020
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:1020
 msgid "Advanced users can add extra placement config keys here. The position selector preserves unknown keys when possible."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1178
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:1178
 msgid "A checkout bump is a last-step add-on shown on checkout before Place order. Shoppers can add it without leaving checkout. It appears when the offer is active, its rules match the current cart or checkout context, and the offered product is available."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1295
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:1295
 msgid "Performance stats will appear here after the offer is saved and starts receiving traffic."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1312
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferEditPage.php:1312
 msgid "Accept rate"
 msgstr ""
 
 #: app/Admin/Offers/OfferSectionNavigation.php:35
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferSectionNavigation.php:35
 msgid "Offer sections"
 msgstr ""
 
 #: app/Admin/Offers/OfferSectionNavigation.php:61
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OfferSectionNavigation.php:61
 msgid "Overview"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:79
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:79
 msgid "No UpsellBay offers yet"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:80
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:80
 msgid "Create your first checkout bump offer when you are ready to test it."
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:83
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:83
 msgid "Create offer"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:87
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:87
 msgid "Open setup wizard"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:151
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:151
 msgid "Offer"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:152
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:152
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:46
 #: templates/admin/wizard.php:46
 msgid "Placement"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:199
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:199
 msgid "Offers Overview"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:203
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:203
 msgid "Total offers"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:203
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:203
 msgid "All published UpsellBay offers stored in the private offer library."
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:204
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:204
 msgid "Offers currently eligible to render when their rules and placement match."
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:205
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:205
 msgid "Paused offers"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:205
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:205
 msgid "Offers saved for later but currently disabled from live rendering."
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:206
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:206
 msgid "Draft offers"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:206
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:206
 msgid "Unpublished or unfinished offers that are not yet live."
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:207
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:207
 msgid "Active offers with conflicts"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:207
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:207
 msgid "Active offers with detected placement crowding or funnel overlap."
 msgstr ""
 
 #. translators: 1: total offers, 2: active offers, 3: paused offers, 4: draft offers.
 #: app/Admin/Offers/OffersPage.php:223
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:223
 #, php-format
 msgid "%1$d total offers: %2$d active, %3$d paused, %4$d draft."
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:243
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:243
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1272
 #: src/admin/offer-editor/index.js:1272
 msgid "None"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:319
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:319
 msgid "All placements"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:320
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:320
 msgid "All statuses"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:321
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:321
 msgid "Filter"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:325
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:325
 msgid "Clear"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:331
 #: app/Admin/Offers/OffersPage.php:333
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:331
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:333
 msgid "Search offers"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:421
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:421
 msgid "Edit"
 msgstr ""
 
 #. translators: %s: number of offers.
 #: app/Admin/Offers/OffersPage.php:479
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:479
 #, php-format
 msgid "%s item"
 msgid_plural "%s items"
@@ -835,518 +1074,671 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: app/Admin/Offers/OffersPage.php:489
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:489
 msgid "First page"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:490
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:490
 msgid "Previous page"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:493
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:493
 msgid "of"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:499
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:499
 msgid "Next page"
 msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:500
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Offers/OffersPage.php:500
 msgid "Last page"
 msgstr ""
 
 #: app/Admin/PluginActionLinks.php:60
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/PluginActionLinks.php:60
 msgid "Manage"
 msgstr ""
 
 #: app/Admin/PluginActionLinks.php:65
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/PluginActionLinks.php:65
 msgid "Docs"
 msgstr ""
 
 #: app/Admin/PreviewLinks.php:65
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/PreviewLinks.php:65
 msgid "Checkout preview requires at least one item in the cart before the bump area can render."
 msgstr ""
 
 #: app/Admin/PreviewLinks.php:73
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/PreviewLinks.php:73
 msgid "Checkout preview is unavailable because the offered product is already in the cart and the bump would be hidden."
 msgstr ""
 
 #: app/Admin/PreviewLinks.php:83
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/PreviewLinks.php:83
 msgid "Preview is unavailable until the placement has enough context, such as a product URL or saved test order."
 msgstr ""
 
 #: app/Admin/PreviewLinks.php:117
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/PreviewLinks.php:117
 msgid "Open this as an admin while test mode is enabled."
 msgstr ""
 
 #: app/Admin/Settings/BasicSection.php:39
 #: app/Admin/Settings/SettingsPage.php:254
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/BasicSection.php:39
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:254
 msgid "Basic"
 msgstr ""
 
 #: app/Admin/Settings/DataSection.php:39
 #: app/Admin/Settings/SettingsPage.php:334
 #: app/Admin/Settings/SettingsSectionNavigation.php:68
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/DataSection.php:39
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:334
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsSectionNavigation.php:68
 msgid "Data"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:151
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:151
 msgid "You do not have permission to manage UpsellBay settings."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:158
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:158
 msgid "Settings save could not be verified. Please try again."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:180
 #: app/Admin/Settings/SettingsPage.php:193
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:180
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:193
 msgid "Settings saved."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:239
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:239
 msgid "Save changes"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:256
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:256
 msgid "Enable offers"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:256
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:256
 msgid "Allow eligible live offers to render on enabled placements."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:256
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:256
 msgid "Turn this off to pause all shopper-facing UpsellBay offers without changing individual offer status."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:257
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:257
 msgid "Limit previews and draft offer checks to store managers before shoppers see them."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:257
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:257
 msgid "Use test mode while configuring offers. It should be disabled before live shoppers need to see offers."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:259
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:259
 msgid "Placements"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:259
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:259
 msgid "Choose where UpsellBay is allowed to render active, eligible offers. Individual offers still need matching placement settings."
 msgstr ""
 
 #. translators: %s: placement label.
 #: app/Admin/Settings/SettingsPage.php:279
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:279
 #, php-format
 msgid "Enable %s"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:295
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:295
 msgid "Max active offers"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:297
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:297
 msgid "Maximum number of offers to show simultaneously in this placement."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:305
 #: app/Admin/Settings/StyleSection.php:41
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:305
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/StyleSection.php:41
 msgid "Style"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:308
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:308
 msgid "Accent color"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:308
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:308
 msgid "Used for UpsellBay offer accents while preserving the theme and WooCommerce layout."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:310
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:310
 msgid "Button style"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:310
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:310
 msgid "Theme buttons inherit the storefront button styling. Outline keeps the offer action visually lighter."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:313
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:313
 msgid "Use theme buttons"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:314
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:314
 msgid "Outline"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:336
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:336
 msgid "Delete data on uninstall"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:336
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:336
 msgid "Keep this off unless the merchant explicitly wants plugin data removed during uninstall."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:336
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:336
 msgid "When enabled, uninstall cleanup can remove UpsellBay settings and offers instead of preserving them."
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:453
 #: app/Domain/Offers/OfferSchema.php:123
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:453
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Offers/OfferSchema.php:123
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:21
 #: templates/admin/wizard.php:21
 msgid "Checkout bump"
 msgstr ""
 
 #: app/Admin/Settings/SettingsPage.php:454
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsPage.php:454
 msgid "Render order bumps on the checkout page before the place order button."
 msgstr ""
 
 #: app/Admin/Settings/SettingsSectionNavigation.php:38
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsSectionNavigation.php:38
 msgid "Settings sections"
 msgstr ""
 
 #: app/Admin/Settings/SettingsSectionNavigation.php:64
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Settings/SettingsSectionNavigation.php:64
 msgid "General"
 msgstr ""
 
 #: app/Admin/Wizard/WizardController.php:96
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Wizard/WizardController.php:96
 msgid "You do not have permission to run the UpsellBay wizard."
 msgstr ""
 
 #: app/Admin/Wizard/WizardController.php:103
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Wizard/WizardController.php:103
 msgid "Wizard save could not be verified. Please try again."
 msgstr ""
 
 #: app/Admin/Wizard/WizardController.php:127
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Wizard/WizardController.php:127
 msgid "Checkout bump offer"
 msgstr ""
 
 #. translators: %s: exception message.
 #: app/Admin/Wizard/WizardController.php:135
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Wizard/WizardController.php:135
 #, php-format
 msgid "Failed to save offer via wizard: %s"
 msgstr ""
 
 #: app/Admin/Wizard/WizardController.php:148
+#: dist/upsellbay-order-bump-for-woocommerce/app/Admin/Wizard/WizardController.php:148
 msgid "The offer draft created."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:187
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:187
 msgid "Offer not found."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:218
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:218
 msgid "This product is currently out of stock."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:219
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:219
 msgid "This product is not currently available for purchase."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:220
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:220
 msgid "This product could not be found."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:221
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:221
 msgid "You are no longer eligible for this offer."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:222
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:222
 msgid "This offer is not valid for this placement."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:223
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:223
 msgid "Discounts cannot be applied to subscription products."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:224
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:224
 msgid "This product could not be added to your cart. Please try again."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:225
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:225
 msgid "This product is not supported as an offer."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:226
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:226
 msgid "Unable to add this offer. Please try again."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:356
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:356
 msgid "Too many requests."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:393
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:393
 msgid "Invalid session token."
 msgstr ""
 
 #: app/Api/Routes/PublicOfferRoutes.php:408
+#: dist/upsellbay-order-bump-for-woocommerce/app/Api/Routes/PublicOfferRoutes.php:408
 msgid "This offer is not currently available."
 msgstr ""
 
 #: app/Core/Installer.php:108
+#: dist/upsellbay-order-bump-for-woocommerce/app/Core/Installer.php:108
 msgid "UpsellBay Offers"
 msgstr ""
 
 #: app/Core/Installer.php:109
+#: dist/upsellbay-order-bump-for-woocommerce/app/Core/Installer.php:109
 msgid "UpsellBay Offer"
 msgstr ""
 
 #: app/Core/Plugin.php:568
+#: dist/upsellbay-order-bump-for-woocommerce/app/Core/Plugin.php:568
 msgid "You do not have permission to manage offers."
 msgstr ""
 
 #: app/Core/Plugin.php:579
+#: dist/upsellbay-order-bump-for-woocommerce/app/Core/Plugin.php:579
 msgid "Offer deleted."
 msgstr ""
 
 #: app/Domain/Offers/OfferDefaults.php:71
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Offers/OfferDefaults.php:71
 msgid "Special Offer"
 msgstr ""
 
 #: app/Domain/Offers/OfferDefaults.php:72
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Offers/OfferDefaults.php:72
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:611
 #: src/admin/offer-editor/index.js:611
 msgid "Recommended for you"
 msgstr ""
 
 #: app/Domain/Offers/OfferDefaults.php:73
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Offers/OfferDefaults.php:73
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:612
 #: src/admin/offer-editor/index.js:612
 msgid "Complete your order with this add-on"
 msgstr ""
 
 #: app/Domain/Offers/OfferDefaults.php:74
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Offers/OfferDefaults.php:74
 msgid "Add a relevant product before placing the order."
 msgstr ""
 
 #: app/Domain/Offers/OfferDefaults.php:75
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Offers/OfferDefaults.php:75
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:613
 #: src/admin/offer-editor/index.js:613
 msgid "Add to order"
 msgstr ""
 
 #: app/Domain/Offers/OfferSchema.php:145
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Offers/OfferSchema.php:145
 msgid "Checkout bump, before Place order"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:162
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:162
 msgid "In stock"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:163
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:163
 msgid "Out of stock"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:164
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:164
 msgid "On backorder"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:298
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:298
 msgid "Contains"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:299
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:299
 msgid "Does not contain"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:300
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:300
 msgid "Equals"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:301
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:301
 msgid "Does not equal"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:302
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:302
 msgid "Greater than"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:303
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:303
 msgid "Greater than or equal to"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:304
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:304
 msgid "Less than"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:305
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:305
 msgid "Less than or equal to"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:317
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:317
 msgid "Cart contains product"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:318
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:318
 msgid "Cart contains category"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:319
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:319
 msgid "Cart contains tag"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:320
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:320
 msgid "Cart subtotal is"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:321
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:321
 msgid "Currently viewing product"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:322
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:322
 msgid "User role is"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:323
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:323
 msgid "Customer order count is"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:324
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:324
 msgid "Customer lifetime spend is"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:325
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:325
 msgid "Offered product stock status is"
 msgstr ""
 
 #: app/Domain/Rules/RuleDefinitions.php:326
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Rules/RuleDefinitions.php:326
 msgid "Exclude if cart contains product"
 msgstr ""
 
 #: app/Domain/Storefront/AbstractOfferRenderer.php:234
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Storefront/AbstractOfferRenderer.php:234
 msgid "No thanks"
 msgstr ""
 
 #: app/Domain/Storefront/AbstractOfferRenderer.php:262
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Storefront/AbstractOfferRenderer.php:262
 msgid "Already in cart"
 msgstr ""
 
 #: app/Domain/Storefront/ClassicCheckoutBump.php:61
+#: dist/upsellbay-order-bump-for-woocommerce/app/Domain/Storefront/ClassicCheckoutBump.php:61
 #: assets/frontend/block-checkout.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/frontend/block-checkout.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/block-checkout/checkout-bump.js:91
 #: src/block-checkout/checkout-bump.js:91
 msgid "One-Time Offer"
 msgstr ""
 
 #: app/Integrations/WooCommerce/StoreApiExtender.php:254
+#: dist/upsellbay-order-bump-for-woocommerce/app/Integrations/WooCommerce/StoreApiExtender.php:254
 msgid "Eligible Checkout bumps for UpsellBay"
 msgstr ""
 
 #: app/Integrations/WooCommerce/StoreApiExtender.php:331
+#: dist/upsellbay-order-bump-for-woocommerce/app/Integrations/WooCommerce/StoreApiExtender.php:331
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1028
 #: src/admin/offer-editor/index.js:1028
 msgid "Add"
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:30
 #: templates/admin/wizard.php:30
 msgid "View / Edit Offer"
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:36
 #: templates/admin/wizard.php:36
 msgid "An error occurred."
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:46
 #: templates/admin/wizard.php:46
 msgid "Start with the offer location you want to test first. You can change placement settings later in the offer editor."
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:56
 #: templates/admin/wizard.php:56
 msgid "Choose the product shoppers can add from the first offer. The draft is not shown to shoppers until published."
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:70
 #: templates/admin/wizard.php:70
 msgid "Keep this short and specific. It appears next to the offer product in the selected placement."
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:74
 #: templates/admin/wizard.php:74
 msgid "Optionally offer a discount to encourage shoppers to accept."
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:78
 #: templates/admin/wizard.php:78
 msgid "Percentage (%)"
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:79
 #: templates/admin/wizard.php:79
 msgid "Fixed amount"
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:80
 #: templates/admin/wizard.php:80
 msgid "Fixed price"
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:86
 #: templates/admin/wizard.php:86
 msgid "Targeting rule"
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:86
 #: templates/admin/wizard.php:86
 msgid "Optionally restrict when this offer appears. You can add more rules later."
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:93
 #: templates/admin/wizard.php:93
 msgid "Preview first"
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:93
 #: templates/admin/wizard.php:93
 msgid "Test mode is admin-only and helps verify the offer before live shoppers can see it."
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:97
 #: templates/admin/wizard.php:97
 msgid "Enable test mode so only admins can preview the offer before publishing."
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/templates/admin/wizard.php:103
 #: templates/admin/wizard.php:103
 msgid "Create draft offer"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:71
 #: src/admin/offer-editor/index.js:71
 msgid "Loading more..."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:67
 #: src/admin/offer-editor/index.js:67
 msgid "Loading..."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:122
 #: src/admin/offer-editor/index.js:122
 msgid "No products found."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:128
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:142
 #: src/admin/offer-editor/index.js:128
 #: src/admin/offer-editor/index.js:142
 msgid "Error loading products."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:408
 #: src/admin/offer-editor/index.js:408
 msgid "Product ID:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:409
 #: src/admin/offer-editor/index.js:409
 msgid "Restored from draft"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:452
 #: src/admin/offer-editor/index.js:452
 msgid "Are you sure you want to clear all fields?"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:475
 #: src/admin/offer-editor/index.js:475
 msgid "Please fill out the required field:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:486
 #: src/admin/offer-editor/index.js:486
 msgid "Please provide a reason for the conflict override."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:502
 #: src/admin/offer-editor/index.js:502
 msgid "Invalid JSON format in field:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:520
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:527
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:533
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1028
 #: src/admin/offer-editor/index.js:520
 #: src/admin/offer-editor/index.js:527
 #: src/admin/offer-editor/index.js:533
@@ -1355,133 +1747,187 @@ msgid "Rule"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:533
 #: src/admin/offer-editor/index.js:533
 msgid "needs a numeric value."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:527
 #: src/admin/offer-editor/index.js:527
 msgid "needs a value."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:520
 #: src/admin/offer-editor/index.js:520
 msgid "is not supported."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:545
 #: src/admin/offer-editor/index.js:545
 msgid "Please fix the following errors:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:976
 #: src/admin/offer-editor/index.js:976
 msgid "Rule type"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:976
 #: src/admin/offer-editor/index.js:976
 msgid "The condition to check before the offer appears."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:976
 #: src/admin/offer-editor/index.js:976
 msgid "Operator"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:976
 #: src/admin/offer-editor/index.js:976
 msgid "Shown only when the selected rule needs a comparison."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:976
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:978
 #: src/admin/offer-editor/index.js:976
 #: src/admin/offer-editor/index.js:978
 msgid "Value"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:976
 #: src/admin/offer-editor/index.js:976
 msgid "Use the selector or input required by the chosen rule type."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:985
 #: src/admin/offer-editor/index.js:985
 msgid "No items configured. Leave empty for default behavior."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:893
 #: src/admin/offer-editor/index.js:893
 msgid "Select stock status"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:850
 #: src/admin/offer-editor/index.js:850
 msgid "Not required"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1021
 #: src/admin/offer-editor/index.js:1021
 msgid "Remove"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1193
 #: src/admin/offer-editor/index.js:1193
 msgid "The discount preview uses the selected product base price."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1276
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1280
 #: src/admin/offer-editor/index.js:1276
 #: src/admin/offer-editor/index.js:1280
 msgid "OFF"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1281
 #: src/admin/offer-editor/index.js:1281
 msgid "OFF (Fixed)"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1284
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1285
 #: src/admin/offer-editor/index.js:1284
 #: src/admin/offer-editor/index.js:1285
 msgid "Fixed Price:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1289
 #: src/admin/offer-editor/index.js:1289
 msgid "Status:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1290
 #: src/admin/offer-editor/index.js:1290
 msgid "Placement:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1293
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1295
 #: src/admin/offer-editor/index.js:1293
 #: src/admin/offer-editor/index.js:1295
 msgid "Discount:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1293
 #: src/admin/offer-editor/index.js:1293
 msgid "High"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/admin/js/upsellbay-offer-editor.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1298
 #: src/admin/offer-editor/index.js:1298
 msgid "Updated price:"
 msgstr ""
 
 #: assets/frontend/classic-checkout.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/assets/frontend/classic-checkout.js:1
+#: dist/upsellbay-order-bump-for-woocommerce/src/classic-checkout/index.js:91
 #: src/classic-checkout/index.js:91
 msgid "Unable to update this offer. Please try again."
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:978
 #: src/admin/offer-editor/index.js:978
 msgid "Setting Key"
 msgstr ""
 
+#: dist/upsellbay-order-bump-for-woocommerce/src/admin/offer-editor/index.js:1028
 #: src/admin/offer-editor/index.js:1028
 msgid "Setting"
 msgstr ""

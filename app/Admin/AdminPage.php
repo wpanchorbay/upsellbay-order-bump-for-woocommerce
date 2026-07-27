@@ -96,10 +96,6 @@ final class AdminPage {
 		$active_tab = $this->router->current_tab( $request );
 		$active_tab->prepare( $request );
 
-		echo '<div class="upsellbay-license-banner-slot">';
-		do_action( 'upsellbay_admin_page_license_banner' );
-		echo '</div>';
-
 		$this->render_header( $active_tab );
 
 		echo '<div class="wrap woocommerce upsellbay-admin">';

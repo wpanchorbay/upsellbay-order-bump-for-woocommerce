@@ -10,7 +10,7 @@ window.jQuery( function ( $ ) {
 
 	$( document.body ).on(
 		'click',
-		'.upsellbay-license-remove-trigger, .upsellbay-modal-trigger',
+		'.upsellbay-modal-trigger',
 		function ( event ) {
 			event.preventDefault();
 
