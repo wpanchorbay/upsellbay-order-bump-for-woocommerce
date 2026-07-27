@@ -16,10 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 use WPAnchorBay\UpsellBay\Data\OfferRepository;
-use WPAnchorBay\UpsellBay\Domain\Offers\OfferService;
 
 /**
- * Provides native list-table compatible offer rows and actions.
+ * Provides native list-table compatible offer rows.
  *
  * @since 1.0.0
  */
@@ -32,15 +31,6 @@ final class OfferListTable {
 	 * @var OfferRepository
 	 */
 	private OfferRepository $repository;
-
-	/**
-	 * Offer service.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @var OfferService
-	 */
-	private OfferService $service;
 
 	/**
 	 * Total rows after filters and before pagination.
@@ -57,11 +47,9 @@ final class OfferListTable {
 	 * @since 1.0.0
 	 *
 	 * @param OfferRepository $repository Offer repository.
-	 * @param OfferService    $service    Offer service.
 	 */
-	public function __construct( OfferRepository $repository, OfferService $service ) {
+	public function __construct( OfferRepository $repository ) {
 		$this->repository = $repository;
-		$this->service    = $service;
 	}
 
 	/**
@@ -196,45 +184,6 @@ final class OfferListTable {
 	 */
 	public function sortable_columns(): array {
 		return [ 'title', 'placement', 'status', 'priority', 'views', 'accepts' ];
-	}
-
-	/**
-	 * Return supported bulk actions.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @return array<int, string>
-	 */
-	public function bulk_actions(): array {
-		return [ 'pause', 'duplicate', 'trash' ];
-	}
-
-	/**
-	 * Handle a nonce/capability-checked row action.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param string $action   Action.
-	 * @param int    $offer_id Offer ID.
-	 */
-	public function handle_row_action( string $action, int $offer_id ): bool {
-		if ( $offer_id < 1 ) {
-			return false;
-		}
-
-		if ( 'pause' === $action ) {
-			return $this->service->pause( $offer_id );
-		}
-
-		if ( 'duplicate' === $action ) {
-			return $this->service->duplicate( $offer_id ) > 0;
-		}
-
-		if ( 'trash' === $action || 'delete' === $action ) {
-			return $this->service->delete( $offer_id );
-		}
-
-		return false;
 	}
 
 	/**
