@@ -1,7 +1,7 @@
 /**
  * UpsellBay offer editor entry.
  */
-const __ = window.wp && window.wp.i18n ? window.wp.i18n.__ : (text) => text;
+import { __ } from "@wordpress/i18n";
 
 document.addEventListener("click", (event) => {
   const button = event.target.closest("[data-upsellbay-add-rule]");
@@ -526,7 +526,7 @@ window.jQuery(function ($) {
     if (!isValid) {
       e.preventDefault();
       isSubmitting = false;
-      alert(__("Please fix the following errors:", "upsellbay") + "\n\n- " + errorMessages.join("\n- "));
+      alert(__("Please fix the following errors:", "upsellbay-order-bump-for-woocommerce") + "\n\n- " + errorMessages.join("\n- "));
       return false;
     }
 
