@@ -131,29 +131,4 @@ final class Installer {
 		// This plugin does not create aggregate stats or logs tables.
 		// Extensions can manage their own tables via their own installer.
 	}
-
-	/**
-	 * Opt-in uninstall cleanup. Data is preserved by default.
-	 *
-	 * @since 1.0.0
-	 */
-	public function uninstall(): void {
-		$settings = $this->settings->all();
-		if ( true !== ( $settings['cleanup_on_delete'] ?? false ) ) {
-			return;
-		}
-
-		if ( function_exists( 'delete_option' ) ) {
-			delete_option( Constants::SETTINGS_OPTION );
-			delete_option( Constants::DB_VERSION_OPTION );
-		}
-
-		if ( isset( $GLOBALS['wpdb'] ) ) {
-			$wpdb = $GLOBALS['wpdb'];
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- One-time uninstall cleanup, not a cached runtime read.
-			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE %s", $wpdb->esc_like( '_ub_' ) . '%' ) );
-			$wpdb->query( "DELETE FROM {$wpdb->posts} WHERE post_type = '" . esc_sql( Constants::OFFER_POST_TYPE ) . "'" );
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		}
-	}
 }
