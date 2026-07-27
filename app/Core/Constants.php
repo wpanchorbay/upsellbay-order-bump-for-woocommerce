@@ -104,6 +104,32 @@ final class Constants {
 	}
 
 	/**
+	 * Return the absolute path to the bundled translations directory.
+	 *
+	 * @since 1.0.0
+	 */
+	public static function languages_path(): string {
+		return dirname( self::plugin_file() ) . '/languages';
+	}
+
+	/**
+	 * Register JS translations for an enqueued script handle.
+	 *
+	 * Without this, __() calls inside a bundle stay untranslated no matter how
+	 * correctly they are written, because WordPress never emits the locale data
+	 * for that handle.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $handle Registered script handle.
+	 */
+	public static function set_script_translations( string $handle ): void {
+		if ( function_exists( 'wp_set_script_translations' ) ) {
+			wp_set_script_translations( $handle, self::TEXT_DOMAIN, self::languages_path() );
+		}
+	}
+
+	/**
 	 * Build an option name from the shared prefix.
 	 *
 	 * @since 1.0.0
