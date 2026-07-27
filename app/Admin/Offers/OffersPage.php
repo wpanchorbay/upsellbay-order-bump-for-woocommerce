@@ -473,9 +473,13 @@ final class OffersPage {
 		$one_page    = $total_pages <= 1 ? ' one-page' : '';
 
 		echo '<div class="tablenav-pages' . esc_attr( $one_page ) . '">';
-		/* translators: %s: number of offers. */
-		$item_label = 1 === $total_items ? __( '%s item', 'upsellbay-order-bump-for-woocommerce' ) : __( '%s items', 'upsellbay-order-bump-for-woocommerce' );
-		echo '<span class="displaying-num">' . esc_html( sprintf( $item_label, number_format_i18n( $total_items ) ) ) . '</span> ';
+		echo '<span class="displaying-num">' . esc_html(
+			sprintf(
+				/* translators: %s: number of offers. */
+				_n( '%s item', '%s items', $total_items, 'upsellbay-order-bump-for-woocommerce' ),
+				number_format_i18n( $total_items )
+			)
+		) . '</span> ';
 		echo '<span class="pagination-links">';
 
 		if ( 1 === $current ) {
