@@ -38,28 +38,29 @@ final class ProductsController {
 		$include = (string) $request->get_param( 'include' );
 		$sku     = (string) $request->get_param( 'sku' );
 		$limit   = (int) $request->get_param( 'limit' );
-		$limit   = $limit > 0 ? $limit : 10;
-		$page    = (int) $request->get_param( 'page' );
-		$page    = $page > 0 ? $page : 1;
+		// Clamp so a caller cannot ask for an unbounded product query.
+		$limit = $limit > 0 ? min( 100, $limit ) : 10;
+		$page  = (int) $request->get_param( 'page' );
+		$page  = $page > 0 ? $page : 1;
 
-		$args = array(
+		$args = [
 			'limit'   => $limit,
 			'page'    => $page,
 			'status'  => 'publish',
 			'orderby' => ( '' === $search && '' === $include && '' === $sku ) ? 'date' : 'title',
 			'order'   => ( '' === $search && '' === $include && '' === $sku ) ? 'DESC' : 'ASC',
-		);
+		];
 
 		if ( '' !== $include ) {
-			$args['include'] = array( (int) $include );
+			$args['include'] = [ (int) $include ];
 			$args['limit']   = 1;
 		} elseif ( '' !== $sku ) {
 			// SKU prefix matching.
 			unset( $args['page'] );
 			$args['limit'] = 200;
-			$all_products  = function_exists( 'wc_get_products' ) ? wc_get_products( $args ) : array();
+			$all_products  = function_exists( 'wc_get_products' ) ? wc_get_products( $args ) : [];
 
-			$data      = array();
+			$data      = [];
 			$sku_lower = strtolower( sanitize_text_field( $sku ) );
 
 			foreach ( $all_products as $product ) {
@@ -75,8 +76,8 @@ final class ProductsController {
 			$args['s'] = sanitize_text_field( $search );
 		}
 
-		$products = function_exists( 'wc_get_products' ) ? wc_get_products( $args ) : array();
-		$data     = array();
+		$products = function_exists( 'wc_get_products' ) ? wc_get_products( $args ) : [];
+		$data     = [];
 
 		foreach ( $products as $product ) {
 			$data[] = $this->format_product( $product );
@@ -119,24 +120,24 @@ final class ProductsController {
 	 */
 	public function roles( WP_REST_Request $request ): WP_REST_Response {
 		$search = strtolower( sanitize_text_field( (string) $request->get_param( 'search' ) ) );
-		$roles  = function_exists( 'get_editable_roles' ) ? get_editable_roles() : array();
+		$roles  = function_exists( 'get_editable_roles' ) ? get_editable_roles() : [];
 
-		if ( array() === $roles && function_exists( 'wp_roles' ) ) {
+		if ( [] === $roles && function_exists( 'wp_roles' ) ) {
 			$wp_roles = wp_roles();
 			$roles    = $wp_roles->roles;
 		}
 
-		$data = array();
+		$data = [];
 		foreach ( $roles as $role_key => $role ) {
 			$name = (string) ( $role['name'] ?? $role_key );
 			if ( '' !== $search && ! str_contains( strtolower( $role_key . ' ' . $name ), $search ) ) {
 				continue;
 			}
 
-			$data[] = array(
+			$data[] = [
 				'id'   => sanitize_key( (string) $role_key ),
 				'name' => $name,
-			);
+			];
 		}
 
 		return new WP_REST_Response( $data );
@@ -153,36 +154,37 @@ final class ProductsController {
 		$search  = sanitize_text_field( (string) $request->get_param( 'search' ) );
 		$include = (int) $request->get_param( 'include' );
 		$limit   = (int) $request->get_param( 'limit' );
-		$limit   = $limit > 0 ? $limit : 20;
+		// Clamp so a caller cannot ask for an unbounded term query.
+		$limit = $limit > 0 ? min( 100, $limit ) : 20;
 
-		$args = array(
+		$args = [
 			'taxonomy'   => $taxonomy,
 			'hide_empty' => false,
 			'number'     => $limit,
 			'orderby'    => 'name',
 			'order'      => 'ASC',
-		);
+		];
 
 		if ( $include > 0 ) {
-			$args['include'] = array( $include );
+			$args['include'] = [ $include ];
 		} elseif ( '' !== $search ) {
 			$args['search'] = $search;
 		}
 
-		$terms = function_exists( 'get_terms' ) ? get_terms( $args ) : array();
+		$terms = function_exists( 'get_terms' ) ? get_terms( $args ) : [];
 
 		if ( function_exists( 'is_wp_error' ) && is_wp_error( $terms ) ) {
-			return array();
+			return [];
 		}
 
-		$data = array();
+		$data = [];
 		foreach ( $terms as $term ) {
-			$data[] = array(
+			$data[] = [
 				'id'    => $term->term_id,
 				'name'  => $term->name,
 				'count' => $term->count,
 				'slug'  => $term->slug,
-			);
+			];
 		}
 
 		return $data;
@@ -204,7 +206,7 @@ final class ProductsController {
 
 		if ( method_exists( $product, 'is_type' ) && $product->is_type( 'variable' ) && method_exists( $product, 'get_variation_prices' ) ) {
 			$variation_prices = $product->get_variation_prices( false );
-			if ( isset( $variation_prices['price'] ) && array() !== $variation_prices['price'] && is_array( $variation_prices['price'] ) ) {
+			if ( isset( $variation_prices['price'] ) && [] !== $variation_prices['price'] && is_array( $variation_prices['price'] ) ) {
 				$variation_min = min( $variation_prices['price'] );
 				$variation_max = max( $variation_prices['price'] );
 				if ( is_numeric( $variation_min ) ) {
@@ -214,7 +216,7 @@ final class ProductsController {
 					$price_max = (string) $variation_max;
 				}
 			}
-			if ( isset( $variation_prices['regular_price'] ) && array() !== $variation_prices['regular_price'] && is_array( $variation_prices['regular_price'] ) ) {
+			if ( isset( $variation_prices['regular_price'] ) && [] !== $variation_prices['regular_price'] && is_array( $variation_prices['regular_price'] ) ) {
 				$regular_variation_min = min( $variation_prices['regular_price'] );
 				$regular_variation_max = max( $variation_prices['regular_price'] );
 				if ( is_numeric( $regular_variation_min ) ) {
@@ -243,7 +245,7 @@ final class ProductsController {
 			$regular_max = $regular_price_max;
 		}
 
-		return array(
+		return [
 			'id'                 => $product->get_id(),
 			'name'               => $product->get_name(),
 			'sku'                => $product->get_sku(),
@@ -256,6 +258,6 @@ final class ProductsController {
 			'base_price_min_raw' => $regular_min,
 			'base_price_max_raw' => $regular_max,
 			'image'              => false !== $image_url ? $image_url : '',
-		);
+		];
 	}
 }
