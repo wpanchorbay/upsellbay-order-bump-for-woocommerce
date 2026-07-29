@@ -433,7 +433,21 @@ final class OfferRepository {
 		}
 
 		$post = get_post( $post_id, ARRAY_A );
-		return is_array( $post ) && Constants::OFFER_POST_TYPE === ( $post['post_type'] ?? null ) ? $post : null;
+
+		if ( ! is_array( $post ) || Constants::OFFER_POST_TYPE !== ( $post['post_type'] ?? null ) ) {
+			return null;
+		}
+
+		// Match the post_status filter query() applies. Without this the read
+		// path returns trashed offers that the render path already excludes, so
+		// a deleted offer stays claimable through the public write endpoints:
+		// trashing changes post_status but leaves the `_ub_status` meta alone,
+		// and the cart validator only inspects that meta.
+		if ( 'publish' !== ( $post['post_status'] ?? '' ) ) {
+			return null;
+		}
+
+		return $post;
 	}
 
 	/**
