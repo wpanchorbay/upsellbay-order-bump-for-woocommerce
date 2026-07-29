@@ -22,6 +22,7 @@ use WPAnchorBay\UpsellBay\Admin\Offers\OffersPage;
 use WPAnchorBay\UpsellBay\Admin\Settings\SettingsPage;
 use WPAnchorBay\UpsellBay\Admin\Wizard\WizardController;
 use WPAnchorBay\UpsellBay\Core\Hooks;
+use WPAnchorBay\UpsellBay\Core\Request;
 
 /**
  * Builds the internal UpsellBay admin tab registry.
@@ -133,7 +134,7 @@ final class TabFactory {
 					$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
 					if ( 'POST' === $method && 'edit' === $this->request_key( $request['action'] ?? '' ) ) {
 						// phpcs:ignore WordPress.Security.NonceVerification.Missing
-						$result = $this->offer_editor->save( wp_unslash( $_POST ) );
+						$result = $this->offer_editor->save( Request::sanitize( wp_unslash( $_POST ), [ '_ub_body' ], [ '_ub_rules', '_ub_placement_config' ] ) );
 						// phpcs:ignore WordPress.Security.NonceVerification.Missing
 						$posted_offer_id = isset( $_POST['offer_id'] ) ? (int) $_POST['offer_id'] : 0;
 

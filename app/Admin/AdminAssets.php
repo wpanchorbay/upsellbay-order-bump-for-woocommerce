@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WPAnchorBay\UpsellBay\Core\Constants;
 use WPAnchorBay\UpsellBay\Core\Hooks;
 use WPAnchorBay\UpsellBay\Domain\Rules\RuleDefinitions;
+use WPAnchorBay\UpsellBay\Core\Request;
 
 /**
  * Enqueues admin assets only for UpsellBay screens.
@@ -100,7 +101,8 @@ final class AdminAssets {
 	 * @param string $hook_suffix Current admin hook suffix.
 	 */
 	public function enqueue( string $hook_suffix ): void {
-		$request = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen detection; values are sanitized by consumers.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen detection; sanitized at this boundary.
+		$request = Request::sanitize( wp_unslash( $_GET ) );
 		$assets  = $this->assets_for_screen( $hook_suffix, $request );
 		if ( [] === $assets || ! function_exists( 'plugins_url' ) ) {
 			return;

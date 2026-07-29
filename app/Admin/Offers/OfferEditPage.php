@@ -20,6 +20,7 @@ use WPAnchorBay\UpsellBay\Domain\Offers\OfferValidator;
 use WPAnchorBay\UpsellBay\Domain\Discounts\DiscountCalculator;
 use WPAnchorBay\UpsellBay\Domain\Rules\RuleDefinitions;
 use Throwable;
+use WPAnchorBay\UpsellBay\Core\Request;
 
 /**
  * Handles offer editor forms and native admin notices.
@@ -154,7 +155,7 @@ final class OfferEditPage {
 			];
 		}
 
-		if ( ! ( $this->verify_nonce )( (string) ( $request['nonce'] ?? '' ) ) ) {
+		if ( ! ( $this->verify_nonce )( Request::nonce( $request ) ) ) {
 			return [
 				'success' => false,
 				'message' => __( 'Offer save could not be verified. Please try again.', 'upsellbay-order-bump-for-woocommerce' ),

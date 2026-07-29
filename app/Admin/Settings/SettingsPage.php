@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WPAnchorBay\UpsellBay\Core\Hooks;
 use WPAnchorBay\UpsellBay\Core\Settings;
+use WPAnchorBay\UpsellBay\Core\Request;
 
 /**
  * Handles the settings page for the free plugin.
@@ -152,7 +153,7 @@ final class SettingsPage {
 			];
 		}
 
-		if ( ! ( $this->verify_nonce )( (string) ( $request['nonce'] ?? '' ) ) ) {
+		if ( ! ( $this->verify_nonce )( Request::nonce( $request ) ) ) {
 			return [
 				'success' => false,
 				'message' => __( 'Settings save could not be verified. Please try again.', 'upsellbay-order-bump-for-woocommerce' ),
@@ -382,7 +383,7 @@ final class SettingsPage {
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$request = wp_unslash( $_REQUEST );
+		$request = Request::sanitize( wp_unslash( $_REQUEST ) );
 		$section = $this->current_section( $request );
 
 		$this->prepared_save_result = $this->maybe_handle_posted_settings();
@@ -435,7 +436,7 @@ final class SettingsPage {
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- save() verifies the submitted nonce and sanitizes section values; $_REQUEST is used so the ?section= query var is available alongside posted fields.
-		$request = wp_unslash( $_REQUEST );
+		$request = Request::sanitize( wp_unslash( $_REQUEST ) );
 
 		return $this->save( $request );
 	}

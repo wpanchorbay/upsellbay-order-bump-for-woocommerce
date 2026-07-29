@@ -19,6 +19,7 @@ use WPAnchorBay\UpsellBay\Admin\Navigation\AdminTab;
 use WPAnchorBay\UpsellBay\Admin\Navigation\TabNavigation;
 use WPAnchorBay\UpsellBay\Admin\Navigation\TabRegistry;
 use WPAnchorBay\UpsellBay\Admin\Navigation\TabRouter;
+use WPAnchorBay\UpsellBay\Core\Request;
 
 /**
  * Renders the single WooCommerce submenu page with internal tabs.
@@ -92,7 +93,8 @@ final class AdminPage {
 	 * @param mixed $request Request context or WordPress hook argument.
 	 */
 	public function render( $request = null ): void {
-		$request    = is_array( $request ) ? $request : wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab routing; values are sanitized by consumers.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab routing; sanitized at this boundary.
+		$request    = is_array( $request ) ? $request : Request::sanitize( wp_unslash( $_GET ) );
 		$active_tab = $this->router->current_tab( $request );
 		$active_tab->prepare( $request );
 
@@ -273,7 +275,8 @@ final class AdminPage {
 			return $admin_title;
 		}
 
-		$request    = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only title routing; values are sanitized by consumers.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only title routing; sanitized at this boundary.
+		$request    = Request::sanitize( wp_unslash( $_GET ) );
 		$active_tab = $this->router->current_tab( $request );
 		$new_title  = $this->page_heading( $active_tab, $request );
 

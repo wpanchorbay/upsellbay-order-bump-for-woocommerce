@@ -41,6 +41,7 @@ if ( file_exists( $upsellbay_autoload ) ) {
 	require_once __DIR__ . '/app/Core/Constants.php';
 	require_once __DIR__ . '/app/Core/Container.php';
 	require_once __DIR__ . '/app/Core/Hooks.php';
+	require_once __DIR__ . '/app/Core/Request.php';
 	require_once __DIR__ . '/app/Core/Settings.php';
 	require_once __DIR__ . '/app/Core/Platform.php';
 	require_once __DIR__ . '/app/Core/Installer.php';

@@ -20,6 +20,7 @@ use WPAnchorBay\UpsellBay\Core\Settings;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferDefaults;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferSchema;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferService;
+use WPAnchorBay\UpsellBay\Core\Request;
 
 /**
  * Creates the first draft offer and stores onboarding completion.
@@ -97,7 +98,7 @@ final class WizardController {
 			];
 		}
 
-		if ( ! ( $this->verify_nonce )( (string) ( $request['nonce'] ?? '' ) ) ) {
+		if ( ! ( $this->verify_nonce )( Request::nonce( $request ) ) ) {
 			return [
 				'success' => false,
 				'message' => __( 'Wizard save could not be verified. Please try again.', 'upsellbay-order-bump-for-woocommerce' ),
@@ -177,7 +178,7 @@ final class WizardController {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['nonce'] ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$result = $this->complete( wp_unslash( $_POST ) );
+			$result = $this->complete( Request::sanitize( wp_unslash( $_POST ), [ '_ub_body' ], [ '_ub_rules', '_ub_placement_config' ] ) );
 		}
 
 		$template = dirname( __DIR__, 3 ) . '/templates/admin/wizard.php';
