@@ -137,11 +137,9 @@ register_deactivation_hook(
 add_action(
 	'plugins_loaded',
 	static function (): void {
-		if ( function_exists( 'load_plugin_textdomain' ) ) {
-			// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
-			load_plugin_textdomain( 'upsellbay-order-bump-for-woocommerce', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-		}
-
+		// No load_plugin_textdomain() call: WordPress loads translations for
+		// directory-hosted plugins automatically since 4.6, and this plugin
+		// requires a far newer version.
 		Plugin::instance()->init();
 	}
 );
