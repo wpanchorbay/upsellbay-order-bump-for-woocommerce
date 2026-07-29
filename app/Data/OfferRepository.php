@@ -267,7 +267,15 @@ final class OfferRepository {
 	 * @param string $type     Counter type, e.g. 'views', 'accepts', 'dismissals'.
 	 */
 	public function increment_counter( int $offer_id, string $type ): bool {
-		$key     = '_ub_counter_' . $type;
+		// Counters are reachable from public endpoints via the offer_accepted /
+		// offer_dismissed hooks, so the ID must be confirmed to be one of our
+		// offers before any meta is written. Otherwise a caller-supplied ID
+		// turns this into an arbitrary postmeta write.
+		if ( ! $this->is_offer( $offer_id ) ) {
+			return false;
+		}
+
+		$key     = '_ub_counter_' . sanitize_key( $type );
 		$current = (int) ( $this->get_meta )( $offer_id, $key );
 
 		return ( $this->update_meta )( $offer_id, $key, $current + 1 );
@@ -282,7 +290,7 @@ final class OfferRepository {
 	 * @param string $type     Counter type, e.g. 'views', 'accepts', 'dismissals'.
 	 */
 	public function get_counter( int $offer_id, string $type ): int {
-		return (int) ( $this->get_meta )( $offer_id, '_ub_counter_' . $type );
+		return (int) ( $this->get_meta )( $offer_id, '_ub_counter_' . sanitize_key( $type ) );
 	}
 
 	/**

@@ -315,6 +315,21 @@ final class PublicOfferRoutes {
 		}
 
 		$offer_id = (int) $params['offer_id'];
+
+		// Resolve the offer before acting on the ID. Without this the endpoint
+		// accepts any positive integer, and listeners on `offer_dismissed`
+		// (which increment a per-offer counter) would write meta onto arbitrary
+		// posts on behalf of an unauthenticated caller.
+		if ( null === ( $this->offer_loader )( $offer_id ) ) {
+			return $this->response(
+				404,
+				[
+					'success' => false,
+					'message' => __( 'Offer not found.', 'upsellbay-order-bump-for-woocommerce' ),
+				]
+			);
+		}
+
 		$this->session->dismiss_offer( $offer_id, $placement );
 		Hooks::action( 'offer_dismissed', $offer_id, $placement );
 
