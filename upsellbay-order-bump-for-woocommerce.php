@@ -137,7 +137,7 @@ register_deactivation_hook(
 add_action(
 	'plugins_loaded',
 	static function (): void {
-		// No load_plugin_textdomain() call: WordPress loads translations for
+		// Translations are not loaded manually here: WordPress does it for
 		// directory-hosted plugins automatically since 4.6, and this plugin
 		// requires a far newer version.
 		Plugin::instance()->init();
