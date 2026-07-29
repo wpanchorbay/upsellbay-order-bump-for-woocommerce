@@ -112,8 +112,6 @@ final class Request {
 			return '';
 		}
 
-		$clean = self::sanitize( $decoded );
-
-		return function_exists( 'wp_json_encode' ) ? (string) wp_json_encode( $clean ) : (string) wp_json_encode( $clean );
+		return (string) wp_json_encode( self::sanitize( $decoded ) );
 	}
 }

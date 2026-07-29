@@ -256,3 +256,17 @@ if ( ! defined( 'DAY_IN_SECONDS' ) ) {
 if ( ! defined( 'MINUTE_IN_SECONDS' ) ) {
 	define( 'MINUTE_IN_SECONDS', 60 );
 }
+/**
+ * Controllable get_post() stub.
+ *
+ * Lets tests exercise OfferRepository's real WordPress read adapter, which is
+ * where the post_type and post_status gates live. Tests populate
+ * $GLOBALS['upsellbay_test_posts'] keyed by ID.
+ */
+if ( ! function_exists( 'get_post' ) ) {
+	function get_post( $post_id = null, $output = 'OBJECT' ) {
+		$posts = $GLOBALS['upsellbay_test_posts'] ?? [];
+
+		return $posts[ (int) $post_id ] ?? null;
+	}
+}
