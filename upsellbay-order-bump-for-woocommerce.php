@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       UpsellBay – Order Bump for WooCommerce
+ * Plugin Name:       UpsellBay - Order Bump for WooCommerce
  * Plugin URI:        https://wpanchorbay.com/plugins/upsellbay/
  * Description:       WooCommerce-native order bump offers on classic and Block checkout. Increase average order value without replacing checkout.
  * Version:           1.0.0
