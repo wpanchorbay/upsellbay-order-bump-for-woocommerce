@@ -185,6 +185,14 @@ class ReadmeClaimsTest extends TestCase {
 	/**
 	 * A declared Screenshots section requires matching image files, or the
 	 * directory listing renders broken placeholders.
+	 *
+	 * Screenshots are never part of the plugin package: WordPress.org serves
+	 * them from the repository's top-level `assets/` directory, which is
+	 * committed to SVN separately from `trunk/`. The release-asset staging
+	 * directory therefore lives outside this repository, and its location is
+	 * passed in via UPSELLBAY_WPORG_ASSETS. Without it there is nothing local
+	 * to check, so the test reports why it could not run rather than passing
+	 * silently.
 	 */
 	public function test_screenshots_section_has_matching_files(): void {
 		$readme = $this->readme();
@@ -193,11 +201,18 @@ class ReadmeClaimsTest extends TestCase {
 			return;
 		}
 
+		$assets = (string) getenv( 'UPSELLBAY_WPORG_ASSETS' );
+		if ( '' === $assets || ! is_dir( $assets ) ) {
+			$this->markTestSkipped( 'Set UPSELLBAY_WPORG_ASSETS to the WordPress.org assets directory to verify screenshots.' );
+		}
+
 		preg_match_all( '/^\d+\.\s+.+$/m', substr( $readme, strpos( $readme, '== Screenshots ==' ) ), $m );
+		$this->assertNotEmpty( $m[0], 'A Screenshots section must list at least one screenshot.' );
+
 		foreach ( array_keys( $m[0] ) as $i ) {
 			$n     = $i + 1;
-			$found = glob( self::root() . "/screenshot-{$n}.{png,jpg,jpeg,gif}", GLOB_BRACE );
-			$this->assertNotEmpty( $found, "readme declares screenshot {$n} but no screenshot-{$n}.* file ships." );
+			$found = glob( rtrim( $assets, '/' ) . "/screenshot-{$n}.{png,jpg,jpeg,gif}", GLOB_BRACE );
+			$this->assertNotEmpty( $found, "readme declares screenshot {$n} but no screenshot-{$n}.* file exists in the WordPress.org assets directory." );
 		}
 	}
 
@@ -224,7 +239,7 @@ class ReadmeClaimsTest extends TestCase {
 		// Parent menu the submenu is attached to.
 		$this->assertStringContainsString( "'woocommerce',", $registrar, 'Expected the page to be a WooCommerce submenu.' );
 
-		preg_match_all( '/WooCommerce\s*(?:→|->|&rarr;)\s*([A-Za-z0-9 ]+)/u', $this->readme(), $paths );
+		preg_match_all( '/WooCommerce\s*(?:→|->|&rarr;|>)\s*([A-Za-z0-9 ]+)/u', $this->readme(), $paths );
 		$this->assertNotEmpty( $paths[1], 'readme.txt should document the admin menu path.' );
 
 		// The capture may run on into surrounding prose ("… and create your
@@ -249,7 +264,7 @@ class ReadmeClaimsTest extends TestCase {
 	 * (really "Exclude if cart contains product").
 	 */
 	public function test_documented_rule_labels_match_rule_definitions(): void {
-		$documented = $this->bulletsUnder( 'Targeting rules' );
+		$documented = $this->bulletsUnder( 'Targeting Rules' );
 		$this->assertNotEmpty( $documented, 'readme.txt should list the targeting rules.' );
 
 		$config = ( new RuleDefinitions() )->admin_config();
@@ -303,7 +318,9 @@ class ReadmeClaimsTest extends TestCase {
 	 * The readme claims no outbound requests. Prove it against shipped code.
 	 */
 	public function test_no_remote_requests_claim_holds(): void {
-		if ( false === stripos( $this->readme(), 'no external or remote request' ) ) {
+		$claims = [ 'no external or remote request', 'makes no outbound requests', 'does not connect to third-party services' ];
+		$made   = array_filter( $claims, fn ( string $needle ): bool => false !== stripos( $this->readme(), $needle ) );
+		if ( [] === $made ) {
 			$this->markTestSkipped( 'readme no longer claims zero remote requests.' );
 		}
 
