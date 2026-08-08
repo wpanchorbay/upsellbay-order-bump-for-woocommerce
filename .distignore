@@ -23,10 +23,8 @@ phpunit.xml.dist
 .phpunit.result.cache
 composer.json
 composer.lock
-package.json
 package-lock.json
 bun.lock
-webpack.config.js
 graphify-out/
 *.md
 *.zip
