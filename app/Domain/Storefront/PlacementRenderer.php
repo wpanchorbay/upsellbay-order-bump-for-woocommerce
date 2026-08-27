@@ -57,6 +57,15 @@ final class PlacementRenderer {
 	private $date_provider;
 
 	/**
+	 * Placements already rendered during this request.
+	 *
+	 * @since 1.0.1
+	 *
+	 * @var array<string, bool>
+	 */
+	private static array $rendered = [];
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 1.0.0
@@ -94,6 +103,18 @@ final class PlacementRenderer {
 	 */
 	public function render( string $placement, array $offers, array $context = [], int $limit = 1 ): string {
 		if ( ! isset( $this->renderers[ $placement ] ) ) {
+			return '';
+		}
+
+		// A placement renders at most once per request. WooCommerce fires the
+		// classic checkout hooks once per page load, so a second call means
+		// something else is also rendering this placement — an add-on attached
+		// to the same native hook, most often — and the shopper would see the
+		// same offer twice.
+		$claimed = self::has_rendered( $placement )
+			|| true === Hooks::filter( 'placement_already_rendered', false, $placement );
+
+		if ( $claimed ) {
 			return '';
 		}
 
@@ -150,7 +171,47 @@ final class PlacementRenderer {
 			Hooks::action( 'offer_rendered', $offer_id, $placement, $offer, $context );
 		}
 
+		if ( '' !== $html ) {
+			self::mark_rendered( $placement );
+		}
+
 		return $html;
+	}
+
+	/**
+	 * Whether a placement has already produced output in this request.
+	 *
+	 * Add-ons that render through their own controller should consult the
+	 * public `upsellbay_placement_already_rendered` filter, which the host
+	 * answers from this registry, before emitting their own markup.
+	 *
+	 * @since 1.0.1
+	 *
+	 * @param string $placement Placement key.
+	 */
+	public static function has_rendered( string $placement ): bool {
+		return isset( self::$rendered[ $placement ] );
+	}
+
+	/**
+	 * Record that a placement has produced output in this request.
+	 *
+	 * @since 1.0.1
+	 *
+	 * @param string $placement Placement key.
+	 */
+	public static function mark_rendered( string $placement ): void {
+		self::$rendered[ $placement ] = true;
+		Hooks::action( 'placement_rendered', $placement );
+	}
+
+	/**
+	 * Clear the per-request render registry.
+	 *
+	 * @since 1.0.1
+	 */
+	public static function reset_rendered(): void {
+		self::$rendered = [];
 	}
 
 	/**
