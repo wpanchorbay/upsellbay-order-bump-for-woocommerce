@@ -784,7 +784,9 @@ final class OfferEditPage {
 				echo '<div id="upsellbay-builder-' . esc_attr( $field ) . '" class="upsellbay-visual-builder" data-preloaded-entities="' . esc_attr( wp_json_encode( $preloaded ) ) . '"></div>';
 			}
 		} elseif ( '_ub_start_at' === $field || '_ub_end_at' === $field ) {
-			echo '<input id="upsellbay-' . esc_attr( $field ) . '" name="' . esc_attr( $field ) . '" type="datetime-local" class="regular-text" value="' . esc_attr( (string) $value ) . '">';
+			echo '<input id="upsellbay-' . esc_attr( $field ) . '" name="' . esc_attr( $field ) . '" type="datetime-local" class="regular-text" value="' . esc_attr( $this->datetime_local_value( (string) $value ) ) . '">';
+			$schedule_hint = esc_html__( 'Uses the timezone set in your WordPress general settings.', 'upsellbay-order-bump-for-woocommerce' );
+			echo '<p class="description">' . $schedule_hint . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} else {
 			$display_value = (string) $value;
 			if ( '_ub_discount_value' === $field && is_numeric( $display_value ) && str_contains( $display_value, '.' ) ) {
@@ -802,6 +804,27 @@ final class OfferEditPage {
 		}
 
 		echo '</td></tr>';
+	}
+
+	/**
+	 * Format a stored schedule value for a datetime-local input.
+	 *
+	 * Schedules are stored as `Y-m-d H:i:s`. An `<input type="datetime-local">`
+	 * only accepts `Y-m-d\TH:i`; a browser discards any other value, so the
+	 * field rendered blank on every re-edit and the next save wrote the empty
+	 * value back, silently clearing the schedule.
+	 *
+	 * @since 1.0.1
+	 *
+	 * @param string $value Stored schedule value.
+	 */
+	private function datetime_local_value( string $value ): string {
+		$value = trim( $value );
+		if ( '' === $value ) {
+			return '';
+		}
+
+		return substr( str_replace( ' ', 'T', $value ), 0, 16 );
 	}
 
 	/**
