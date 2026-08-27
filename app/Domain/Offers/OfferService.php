@@ -181,9 +181,18 @@ final class OfferService {
 	 * @return array<string, mixed>
 	 */
 	public function preview_payload( array $offer ): array {
-		$meta = $this->validator->normalize( is_array( $offer['meta'] ?? null ) ? $offer['meta'] : [] );
+		$raw  = is_array( $offer['meta'] ?? null ) ? $offer['meta'] : [];
+		$meta = $this->validator->normalize( $raw );
+
+		// normalize() clamps a negative discount to zero, so reading the value
+		// afterwards makes a bad configuration look like "no discount" in the
+		// editor preview instead of an error. Read the raw value first, the
+		// same way OfferValidator::validate() does.
+		$raw_value = $raw['_ub_discount_value'] ?? null;
+		$invalid   = is_numeric( $raw_value ) && (float) $raw_value < 0;
 
 		return [
+			'discount_invalid' => $invalid,
 			'id'               => (int) ( $offer['id'] ?? 0 ),
 			'title'            => (string) ( $offer['title'] ?? '' ),
 			'placement'        => $meta['_ub_offer_type'],
