@@ -152,7 +152,7 @@ final class Settings {
 	 * @return array<string, mixed>
 	 */
 	public function defaults(): array {
-		return [
+		$defaults = [
 			'enabled'               => true,
 			'test_mode'             => false,
 			'placements'            => [
@@ -168,6 +168,37 @@ final class Settings {
 			'cleanup_on_delete'     => false,
 			'wizard_completed'      => false,
 		];
+
+		/**
+		 * Filter the settings defaults so an add-on can contribute its own keys.
+		 *
+		 * The normalize() pass rebuilds `placements` and `placement_max_display`
+		 * strictly from these defaults, so a key missing here is pruned from the
+		 * shared option every time the merchant saves the host's settings. An
+		 * add-on registering an extra placement must add it here to survive.
+		 *
+		 * The host's own keys are re-applied afterwards, so a callback can add
+		 * to the defaults but never remove or retype what this plugin needs.
+		 *
+		 * @since 1.0.1
+		 *
+		 * @param array<string, mixed> $defaults Settings defaults.
+		 */
+		$filtered = Hooks::filter( 'settings_defaults', $defaults );
+		if ( ! is_array( $filtered ) ) {
+			return $defaults;
+		}
+
+		$filtered['placements']            = array_merge(
+			is_array( $filtered['placements'] ?? null ) ? $filtered['placements'] : [],
+			$defaults['placements']
+		);
+		$filtered['placement_max_display'] = array_merge(
+			is_array( $filtered['placement_max_display'] ?? null ) ? $filtered['placement_max_display'] : [],
+			$defaults['placement_max_display']
+		);
+
+		return array_merge( $defaults, $filtered );
 	}
 
 	/**
