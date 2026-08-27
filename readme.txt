@@ -213,7 +213,7 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 
 = 1.0.1 =
 
-* Fixed - Accepting an order bump failed with "Invalid session token" for logged-in customers on Classic Checkout. The request now carries a REST nonce and the WooCommerce session cookie is started for signed-in shoppers, so the accept reaches the same session that issued the token.
+* Fixed - Accepting an order bump failed with "Invalid session token" for logged-in customers on Classic Checkout. The request now carries a REST nonce, so it is recognised as coming from the signed-in customer and reaches the same session that issued the offer token.
 * Fixed - Block Checkout recorded no offer views, so the offers list and dashboard showed zero views alongside a rising accept count. Block Checkout now reports each offer it displays.
 * Fixed - Offer start and end dates disappeared from the editor when reopening a saved offer, and the schedule was cleared on the next save.
 * Fixed - Offer schedules were evaluated in UTC instead of the store timezone, so promotions started and ended at the wrong local time on any store not set to UTC.
