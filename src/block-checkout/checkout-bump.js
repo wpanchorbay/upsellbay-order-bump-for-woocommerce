@@ -1,6 +1,6 @@
 import { registerPlugin } from '@wordpress/plugins';
 const { ExperimentalOrderMeta } = window.wc.blocksCheckout;
-import { useState } from '@wordpress/element';
+import { useState, useEffect, useRef } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
 
@@ -30,8 +30,43 @@ const refreshBlockCart = async () => {
 	}
 };
 
+// Block Checkout renders from the Store API cart response, which is also
+// fetched on the cart page and re-fetched on every cart mutation, so the server
+// cannot tell a real impression from a background refresh. The block reports
+// what it actually put on screen instead.
+const reportView = async ( offerId ) => {
+	const config = window.upsellbayOBStorefront || {};
+	if ( ! config.token ) {
+		return;
+	}
+
+	try {
+		await apiFetch( {
+			path: '/upsellbay/v1/offer-view',
+			method: 'POST',
+			data: {
+				offer_id: offerId,
+				placement: 'checkout_bump',
+				token: config.token,
+			},
+		} );
+	} catch ( error ) {
+		// A view that fails to record must never disturb the checkout.
+	}
+};
+
 const CheckoutBumpOffer = ( { offer } ) => {
 	const [ isLoading, setIsLoading ] = useState( false );
+	const viewReported = useRef( false );
+
+	useEffect( () => {
+		if ( viewReported.current ) {
+			return;
+		}
+
+		viewReported.current = true;
+		reportView( offer.id );
+	}, [ offer.id ] );
 
 	const handleToggle = async ( event ) => {
 		const isChecked = event.target.checked;

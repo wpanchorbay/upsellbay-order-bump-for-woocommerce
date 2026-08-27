@@ -274,6 +274,25 @@ final class Plugin {
 				$offer_repository->increment_counter( (int) $offer_id, 'dismissals' );
 			}
 		);
+		// Block Checkout reports its views through the offer-view route rather
+		// than server-side rendering, which never runs on a block store.
+		add_action(
+			Constants::hook_name( 'offer_viewed' ),
+			static function ( $offer_id ) use ( $offer_repository ): void {
+				$offer_repository->increment_counter( (int) $offer_id, 'views' );
+			}
+		);
+
+		// Answer the public de-dup question for add-ons that render a placement
+		// through their own controller instead of the host's placement seam.
+		add_filter(
+			Constants::hook_name( 'placement_already_rendered' ),
+			static function ( $rendered, $placement = '' ) {
+				return true === $rendered || PlacementRenderer::has_rendered( (string) $placement );
+			},
+			10,
+			2
+		);
 
 		add_action( 'rest_api_init', [ $this->container->get( PublicOfferRoutes::class ), 'register_routes' ] );
 		add_action( 'rest_api_init', [ $this->container->get( OfferPreviewRoute::class ), 'register_routes' ] );

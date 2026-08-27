@@ -280,10 +280,11 @@ final class StoreApiExtender {
 		$formatted_offers = [];
 
 		foreach ( $selected as $offer ) {
-			// Note: views for this placement are recorded by PlacementRenderer
-			// on classic checkout output; recording again here would double-count
-			// for shoppers who land on Block checkout, so this deliberately does
-			// not increment a view counter.
+			// Views are deliberately not counted here. This callback also runs
+			// for the cart page and re-runs on every cart mutation, so an
+			// increment here would count offers the shopper never saw. Classic
+			// checkout counts as PlacementRenderer writes the markup; Block
+			// Checkout reports its own impressions to the offer-view route.
 			$formatted_offers[] = $this->format_offer_for_api( $offer, $context );
 		}
 

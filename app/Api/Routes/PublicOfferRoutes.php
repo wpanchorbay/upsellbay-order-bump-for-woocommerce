@@ -133,6 +133,40 @@ final class PublicOfferRoutes {
 		);
 		register_rest_route(
 			Constants::REST_NAMESPACE,
+			'/offer-view',
+			[
+				'methods'             => 'POST',
+				'callback'            => [ $this, 'offer_view' ],
+				'permission_callback' => '__return_true',
+				'args'                => [
+					'offer_id'  => [
+						'required'          => true,
+						'type'              => 'integer',
+						'minimum'           => 1,
+						'sanitize_callback' => 'absint',
+						'validate_callback' => static fn( $value ) => absint( $value ) > 0,
+					],
+					'placement' => [
+						'required'          => false,
+						'type'              => 'string',
+						'default'           => 'checkout_bump',
+						'sanitize_callback' => 'sanitize_key',
+						'validate_callback' => static fn( $value ) => in_array(
+							sanitize_key( $value ),
+							( new OfferSchema() )->offer_types(),
+							true
+						),
+					],
+					'token'     => [
+						'required'          => true,
+						'type'              => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					],
+				],
+			]
+		);
+		register_rest_route(
+			Constants::REST_NAMESPACE,
 			'/dismiss',
 			[
 				'methods'             => 'POST',
@@ -296,6 +330,54 @@ final class PublicOfferRoutes {
 		}
 
 		return array_values( array_filter( array_map( 'intval', $terms ) ) );
+	}
+
+	/**
+	 * Record that an offer was displayed to the shopper.
+	 *
+	 * Classic checkout renders server-side, so PlacementRenderer counts the view
+	 * as it writes the markup. Block Checkout renders from the Store API cart
+	 * response, which is also fetched on the cart page and re-fetched on every
+	 * cart mutation — counting there would record views for offers that were
+	 * never on screen. The block reports its own views through this route
+	 * instead, so both checkouts count what a shopper actually saw.
+	 *
+	 * @since 1.0.1
+	 *
+	 * @param mixed $request Request or array.
+	 * @return array<string, mixed>|\WP_REST_Response
+	 */
+	public function offer_view( $request ) {
+		$params    = $this->params( $request );
+		$placement = (string) ( $params['placement'] ?? 'checkout_bump' );
+		$guard     = $this->guard( 'offer_view', $params, $placement );
+		if ( null !== $guard ) {
+			return $guard;
+		}
+
+		$offer_id = (int) $params['offer_id'];
+
+		// Resolve the offer before acting on the ID, for the same reason
+		// dismiss() does: listeners on this action increment per-offer meta.
+		if ( null === ( $this->offer_loader )( $offer_id ) ) {
+			return $this->response(
+				404,
+				[
+					'success' => false,
+					'message' => __( 'Offer not found.', 'upsellbay-order-bump-for-woocommerce' ),
+				]
+			);
+		}
+
+		Hooks::action( 'offer_viewed', $offer_id, $placement );
+
+		return $this->response(
+			200,
+			[
+				'success' => true,
+				'notices' => [],
+			]
+		);
 	}
 
 	/**

@@ -141,6 +141,7 @@ final class BlockCheckoutIntegration {
 			[
 				'restUrl'     => rest_url( Constants::REST_NAMESPACE ),
 				'token'       => $this->session->ensure_token(),
+				'nonce'       => function_exists( 'wp_create_nonce' ) ? wp_create_nonce( 'wp_rest' ) : '',
 				'cartUrl'     => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '',
 				'checkoutUrl' => function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '',
 			]
