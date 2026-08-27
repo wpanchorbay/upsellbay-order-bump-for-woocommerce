@@ -15,7 +15,7 @@ if ( file_exists( $autoloader ) ) {
 
 // Define plugin constants if not already defined
 if ( ! defined( 'UPSELLBAY_VERSION' ) ) {
-	define( 'UPSELLBAY_VERSION', '1.0.0' );
+	define( 'UPSELLBAY_VERSION', '1.0.1' );
 }
 if ( ! defined( 'UPSELLBAY_FILE' ) ) {
 	define( 'UPSELLBAY_FILE', dirname( __DIR__, 2 ) . '/upsellbay-order-bump-for-woocommerce.php' );
@@ -103,27 +103,68 @@ if ( ! function_exists( 'wp_kses' ) ) {
 	}
 }
 
-if ( ! function_exists( 'add_action' ) ) {
-	function add_action( string $hook, callable $callback, int $priority = 10, int $accepted_args = 1 ): bool {
-		return true;
-	}
-}
+// A minimal but real hook registry. The previous no-op stubs made every
+// extension seam untestable: a filter that prunes an add-on's settings keys,
+// or one that reports a placement as already rendered, only misbehaves once a
+// callback is actually attached.
+$GLOBALS['upsellbay_test_hooks'] = [];
 
 if ( ! function_exists( 'add_filter' ) ) {
 	function add_filter( string $hook, callable $callback, int $priority = 10, int $accepted_args = 1 ): bool {
-		return true;
-	}
-}
+		$GLOBALS['upsellbay_test_hooks'][ $hook ][ $priority ][] = [
+			'callback'      => $callback,
+			'accepted_args' => $accepted_args,
+		];
 
-if ( ! function_exists( 'do_action' ) ) {
-	function do_action( string $hook, ...$args ): void {
-		// No-op in tests
+		return true;
 	}
 }
 
 if ( ! function_exists( 'apply_filters' ) ) {
 	function apply_filters( string $hook, $value, ...$args ) {
+		$registered = $GLOBALS['upsellbay_test_hooks'][ $hook ] ?? [];
+		if ( [] === $registered ) {
+			return $value;
+		}
+
+		ksort( $registered );
+		foreach ( $registered as $callbacks ) {
+			foreach ( $callbacks as $entry ) {
+				$accepted = max( 1, (int) $entry['accepted_args'] );
+				$value    = ( $entry['callback'] )( ...array_slice( array_merge( [ $value ], $args ), 0, $accepted ) );
+			}
+		}
+
 		return $value;
+	}
+}
+
+if ( ! function_exists( 'add_action' ) ) {
+	function add_action( string $hook, callable $callback, int $priority = 10, int $accepted_args = 1 ): bool {
+		return add_filter( $hook, $callback, $priority, $accepted_args );
+	}
+}
+
+if ( ! function_exists( 'do_action' ) ) {
+	function do_action( string $hook, ...$args ): void {
+		$registered = $GLOBALS['upsellbay_test_hooks'][ $hook ] ?? [];
+		if ( [] === $registered ) {
+			return;
+		}
+
+		ksort( $registered );
+		foreach ( $registered as $callbacks ) {
+			foreach ( $callbacks as $entry ) {
+				$accepted = max( 1, (int) $entry['accepted_args'] );
+				( $entry['callback'] )( ...array_slice( $args, 0, $accepted ) );
+			}
+		}
+	}
+}
+
+if ( ! function_exists( 'wp_timezone' ) ) {
+	function wp_timezone(): DateTimeZone {
+		return new DateTimeZone( (string) ( $GLOBALS['upsellbay_test_timezone'] ?? 'UTC' ) );
 	}
 }
 
