@@ -218,7 +218,6 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 * Fixed - Offer start and end dates disappeared from the editor when reopening a saved offer, and the schedule was cleared on the next save.
 * Fixed - Offer schedules were evaluated in UTC instead of the store timezone, so promotions started and ended at the wrong local time on any store not set to UTC.
 * Fixed - View, accept, and dismissal counters could lose an increment when several shoppers hit the same offer at once. Counters are now incremented in the database.
-* Fixed - A negative discount value showed as "no discount" in the offer editor preview instead of being flagged.
 * Added - An offer placement now renders at most once per request, so a second renderer on the same WooCommerce hook cannot show the same offer twice.
 * Added - A settings defaults filter, so an extension can register its own placement keys without them being pruned when the merchant saves settings.
 * Tested with WordPress 7.1 and WooCommerce 11.0.
