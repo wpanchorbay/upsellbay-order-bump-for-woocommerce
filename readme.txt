@@ -7,7 +7,7 @@ Requires PHP: 8.0
 WC requires at least: 9.0
 WC tested up to: 10.9
 Requires Plugins: woocommerce
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -211,11 +211,26 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 
 == Changelog ==
 
+= 1.0.1 =
+
+* Fixed - Accepting an order bump failed with "Invalid session token" for logged-in customers on Classic Checkout. The request now carries a REST nonce and the WooCommerce session cookie is started for signed-in shoppers, so the accept reaches the same session that issued the token.
+* Fixed - Block Checkout recorded no offer views, so the offers list and dashboard showed zero views alongside a rising accept count. Block Checkout now reports each offer it displays.
+* Fixed - Offer start and end dates disappeared from the editor when reopening a saved offer, and the schedule was cleared on the next save.
+* Fixed - Offer schedules were evaluated in UTC instead of the store timezone, so promotions started and ended at the wrong local time on any store not set to UTC.
+* Fixed - View, accept, and dismissal counters could lose an increment when several shoppers hit the same offer at once. Counters are now incremented in the database.
+* Fixed - A negative discount value showed as "no discount" in the offer editor preview instead of being flagged.
+* Added - An offer placement now renders at most once per request, so a second renderer on the same WooCommerce hook cannot show the same offer twice.
+* Added - A settings defaults filter, so an extension can register its own placement keys without them being pruned when the merchant saves settings.
+
 = 1.0.0 =
 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+
+Fixes order bump accepts failing for logged-in customers on Classic Checkout, missing view counts on Block Checkout, and offer schedules using the wrong timezone.
 
 = 1.0.0 =
 

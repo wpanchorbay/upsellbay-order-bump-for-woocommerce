@@ -1,6 +1,6 @@
 {
 	"name": "upsellbay-order-bump-for-woocommerce",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"private": true,
 	"description": "Add a native WooCommerce order bump to your classic and Block checkout.",
 	"license": "GPL-2.0-or-later",
