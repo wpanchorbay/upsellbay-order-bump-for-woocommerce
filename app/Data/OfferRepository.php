@@ -85,6 +85,15 @@ final class OfferRepository {
 	private $trash_post;
 
 	/**
+	 * Atomic meta increment callback.
+	 *
+	 * @since 1.0.1
+	 *
+	 * @var callable(int, string): bool
+	 */
+	private $increment_meta;
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 1.0.0
@@ -97,6 +106,7 @@ final class OfferRepository {
 	 * @param callable|null  $update_meta Meta update callback.
 	 * @param callable|null  $get_meta    Meta read callback.
 	 * @param callable|null  $trash_post  Post trash callback.
+	 * @param callable|null  $increment_meta Atomic meta increment callback.
 	 */
 	public function __construct(
 		OfferValidator $validator,
@@ -106,7 +116,8 @@ final class OfferRepository {
 		?callable $query_posts = null,
 		?callable $update_meta = null,
 		?callable $get_meta = null,
-		?callable $trash_post = null
+		?callable $trash_post = null,
+		?callable $increment_meta = null
 	) {
 		$this->validator   = $validator;
 		$this->insert_post = $insert_post ?? [ $this, 'wp_insert_offer' ];
@@ -116,6 +127,8 @@ final class OfferRepository {
 		$this->update_meta = $update_meta ?? [ $this, 'wp_update_meta' ];
 		$this->get_meta    = $get_meta ?? [ $this, 'wp_get_meta' ];
 		$this->trash_post  = $trash_post ?? [ $this, 'wp_trash_offer' ];
+
+		$this->increment_meta = $increment_meta ?? [ $this, 'wp_increment_meta' ];
 	}
 
 	/**
@@ -275,10 +288,66 @@ final class OfferRepository {
 			return false;
 		}
 
-		$key     = '_ub_counter_' . sanitize_key( $type );
+		return (bool) ( $this->increment_meta )( $offer_id, '_ub_counter_' . sanitize_key( $type ) );
+	}
+
+	/**
+	 * Increment a counter in the database rather than in PHP.
+	 *
+	 * A read-modify-write drops increments when two shoppers hit the same offer
+	 * at once, which is exactly what a busy checkout does. Let the database add.
+	 *
+	 * @since 1.0.1
+	 *
+	 * @param int    $offer_id Offer ID.
+	 * @param string $key      Meta key.
+	 */
+	private function wp_increment_meta( int $offer_id, string $key ): bool {
+		global $wpdb;
+
+		if ( ! isset( $wpdb ) || ! is_object( $wpdb ) || ! isset( $wpdb->postmeta ) ) {
+			return $this->php_increment_meta( $offer_id, $key );
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$updated = $wpdb->query(
+			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"UPDATE {$wpdb->postmeta} SET meta_value = meta_value + 1 WHERE post_id = %d AND meta_key = %s",
+				$offer_id,
+				$key
+			)
+		);
+
+		if ( is_int( $updated ) && $updated > 0 ) {
+			if ( function_exists( 'wp_cache_delete' ) ) {
+				wp_cache_delete( $offer_id, 'post_meta' );
+			}
+
+			return true;
+		}
+
+		// No row yet. add_post_meta()'s unique flag settles the race between two
+		// requests that both find the counter missing.
+		if ( function_exists( 'add_post_meta' ) && false !== add_post_meta( $offer_id, $key, 1, true ) ) {
+			return true;
+		}
+
+		return $this->php_increment_meta( $offer_id, $key );
+	}
+
+	/**
+	 * Read-modify-write fallback for environments without $wpdb.
+	 *
+	 * @since 1.0.1
+	 *
+	 * @param int    $offer_id Offer ID.
+	 * @param string $key      Meta key.
+	 */
+	private function php_increment_meta( int $offer_id, string $key ): bool {
 		$current = (int) ( $this->get_meta )( $offer_id, $key );
 
-		return ( $this->update_meta )( $offer_id, $key, $current + 1 );
+		return (bool) ( $this->update_meta )( $offer_id, $key, $current + 1 );
 	}
 
 	/**
