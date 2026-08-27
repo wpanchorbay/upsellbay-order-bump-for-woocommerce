@@ -119,6 +119,12 @@ final class StorefrontController {
 		}
 
 		// Force-start the session so the cookie is sent with this response.
+		//
+		// This only helps guests. A logged-in shopper already satisfies
+		// has_session(), and WooCommerce will not adopt a signed-in customer's
+		// session cookie on an anonymous request anyway — verified against a
+		// live store. Their offer actions are authorised by the REST nonce the
+		// storefront config carries instead.
 		if ( ! WC()->session->has_session() ) {
 			WC()->session->set_customer_session_cookie( true );
 		}
@@ -301,6 +307,11 @@ final class StorefrontController {
 				[
 					'restUrl' => rest_url( Constants::REST_NAMESPACE ),
 					'token'   => $this->session->ensure_token(),
+					// Without a REST nonce, WordPress treats a cookie-carrying
+					// request as anonymous (it calls wp_set_current_user( 0 )),
+					// so a logged-in shopper's accept lands in a different
+					// WooCommerce session than the one that issued the token.
+					'nonce'   => function_exists( 'wp_create_nonce' ) ? wp_create_nonce( 'wp_rest' ) : '',
 				]
 			);
 		}
