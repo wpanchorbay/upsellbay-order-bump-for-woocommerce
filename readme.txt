@@ -213,11 +213,11 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 
 = 1.0.1 =
 
-* Fixed - Accepting an order bump failed with "Invalid session token" for logged-in customers on Classic Checkout. The request now carries a REST nonce, so it is recognised as coming from the signed-in customer and reaches the same session that issued the offer token.
-* Fixed - Block Checkout recorded no offer views, so the offers list and dashboard showed zero views alongside a rising accept count. Block Checkout now reports each offer it displays.
-* Fixed - Offer start and end dates disappeared from the editor when reopening a saved offer, and the schedule was cleared on the next save.
-* Fixed - Offer schedules were evaluated in UTC instead of the store timezone, so promotions started and ended at the wrong local time on any store not set to UTC.
-* Fixed - View, accept, and dismissal counters could lose an increment when several shoppers hit the same offer at once. Counters are now incremented in the database.
+* Improved - Accepting an order bump failed with "Invalid session token" for logged-in customers on Classic Checkout. The request now carries a REST nonce, so it is recognised as coming from the signed-in customer and reaches the same session that issued the offer token.
+* Improved - Block Checkout recorded no offer views, so the offers list and dashboard showed zero views alongside a rising accept count. Block Checkout now reports each offer it displays.
+* Improved - Offer start and end dates disappeared from the editor when reopening a saved offer, and the schedule was cleared on the next save.
+* Improved - Offer schedules were evaluated in UTC instead of the store timezone, so promotions started and ended at the wrong local time on any store not set to UTC.
+* Improved - View, accept, and dismissal counters could lose an increment when several shoppers hit the same offer at once. Counters are now incremented in the database.
 * Added - An offer placement now renders at most once per request, so a second renderer on the same WooCommerce hook cannot show the same offer twice.
 * Added - A settings defaults filter, so an extension can register its own placement keys without them being pruned when the merchant saves settings.
 * Tested with WordPress 7.1 and WooCommerce 11.0.
