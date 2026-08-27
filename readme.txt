@@ -2,10 +2,10 @@
 Contributors: wpanchorbay, forhadkhan
 Tags: woocommerce, order bump, checkout, upsell, aov
 Requires at least: 6.6
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.0
 WC requires at least: 9.0
-WC tested up to: 10.9
+WC tested up to: 11.0
 Requires Plugins: woocommerce
 Stable tag: 1.0.1
 License: GPLv2 or later
@@ -221,6 +221,7 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 * Fixed - A negative discount value showed as "no discount" in the offer editor preview instead of being flagged.
 * Added - An offer placement now renders at most once per request, so a second renderer on the same WooCommerce hook cannot show the same offer twice.
 * Added - A settings defaults filter, so an extension can register its own placement keys without them being pruned when the merchant saves settings.
+* Tested with WordPress 7.1 and WooCommerce 11.0.
 
 = 1.0.0 =
 
