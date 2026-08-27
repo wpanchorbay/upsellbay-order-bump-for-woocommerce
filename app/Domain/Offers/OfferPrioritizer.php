@@ -250,12 +250,36 @@ final class OfferPrioritizer {
 	 * @param mixed $value Date value.
 	 */
 	private function datetime_to_timestamp( $value ): ?int {
-		if ( null === $value || '' === $value ) {
+		$value = trim( (string) ( $value ?? '' ) );
+		if ( '' === $value ) {
 			return null;
 		}
 
-		$timestamp = strtotime( (string) $value );
-		return false === $timestamp ? null : $timestamp;
+		// Schedule values are stored as the wall-clock time the merchant typed,
+		// with no timezone marker. WordPress pins PHP's default timezone to UTC,
+		// so a bare strtotime() reads "09:00" as 09:00 UTC and shifts every
+		// boundary by the store's offset. Anchor to the site timezone instead.
+		try {
+			return ( new \DateTimeImmutable( $value, self::site_timezone() ) )->getTimestamp();
+		} catch ( \Exception $e ) {
+			return null;
+		}
+	}
+
+	/**
+	 * Return the store's configured timezone.
+	 *
+	 * Falls back to UTC when WordPress is not loaded, so the domain layer stays
+	 * testable outside a WordPress runtime.
+	 *
+	 * @since 1.0.1
+	 */
+	public static function site_timezone(): \DateTimeZone {
+		if ( function_exists( 'wp_timezone' ) ) {
+			return wp_timezone();
+		}
+
+		return new \DateTimeZone( 'UTC' );
 	}
 
 	/**

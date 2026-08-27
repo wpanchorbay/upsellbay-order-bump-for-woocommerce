@@ -243,8 +243,19 @@ final class OfferValidator {
 			return null;
 		}
 
-		$timestamp = strtotime( $value );
-		return false === $timestamp ? null : gmdate( 'Y-m-d H:i:s', $timestamp );
+		// Parsed and stored in the store's timezone, matching how the merchant
+		// entered it and how OfferPrioritizer reads it back. A bare strtotime()
+		// here would resolve against PHP's default timezone (UTC under
+		// WordPress), which is not the clock the merchant is looking at.
+		$zone = OfferPrioritizer::site_timezone();
+
+		try {
+			$date = new \DateTimeImmutable( $value, $zone );
+		} catch ( \Exception $e ) {
+			return null;
+		}
+
+		return $date->setTimezone( $zone )->format( 'Y-m-d H:i:s' );
 	}
 
 	/**
