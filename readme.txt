@@ -1,13 +1,13 @@
 === UpsellBay - Order Bump for WooCommerce ===
 Contributors: wpanchorbay, forhadkhan
-Tags: woocommerce, order bump, checkout, upsell, aov
+Tags: order bump, woocommerce upsell, upsells, aov, checkout upsell
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
 WC requires at least: 9.0
-WC tested up to: 11.0
+WC tested up to: 11.2
 Requires Plugins: woocommerce
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -211,6 +211,14 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 
 == Changelog ==
 
+= 1.0.2 =
+
+* Improved - Searching for a product in the offer editor sometimes showed results for an earlier search term. The list now always reflects the latest term typed.
+* Improved - Saving an offer no longer triggers the browser's "Leave site?" prompt when you move to another page.
+* Improved - Product names in the offer editor's rule value picker no longer include screen-reader price text such as "Original price was:" for products on sale. Variable products show their price range and grouped products their lowest price, following your store's tax display setting.
+* Improved - The Block Checkout script and styles now load only on checkout pages instead of on every storefront page.
+* Improved - Registering the checkout bumps plugin a second time on Block Checkout no longer throws a console error.
+
 = 1.0.1 =
 
 * Improved - Accepting an order bump failed with "Invalid session token" for logged-in customers on Classic Checkout. The request now carries a REST nonce, so it is recognised as coming from the signed-in customer and reaches the same session that issued the offer token.
@@ -227,6 +235,10 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+
+Fixes offer product search in the editor, the "Leave site?" prompt after saving, and loads Block Checkout assets only on checkout pages.
 
 = 1.0.1 =
 

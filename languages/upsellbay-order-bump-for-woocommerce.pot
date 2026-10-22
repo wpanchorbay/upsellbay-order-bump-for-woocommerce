@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: UpsellBay - Order Bump for WooCommerce 1.0.1\n"
+"Project-Id-Version: UpsellBay - Order Bump for WooCommerce 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/upsellbay-order-bump-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-27T14:04:06+00:00\n"
+"POT-Creation-Date: 2026-10-22T13:53:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: upsellbay-order-bump-for-woocommerce\n"
@@ -39,26 +39,26 @@ msgstr ""
 msgid "https://wpanchorbay.com/"
 msgstr ""
 
-#: app/Admin/AdminPage.php:127
+#: app/Admin/AdminPage.php:128
 msgid "Close modal panel"
 msgstr ""
 
-#: app/Admin/AdminPage.php:154
-#: app/Admin/AdminPage.php:216
-#: app/Admin/AdminPageRegistrar.php:146
-#: app/Admin/AdminPageRegistrar.php:158
-#: app/Admin/AdminPageRegistrar.php:159
-#: app/Admin/Help/HelpPage.php:100
+#: app/Admin/AdminPage.php:157
+#: app/Admin/AdminPage.php:221
+#: app/Admin/AdminPageRegistrar.php:160
+#: app/Admin/AdminPageRegistrar.php:173
+#: app/Admin/AdminPageRegistrar.php:174
+#: app/Admin/Help/HelpPage.php:104
 msgid "UpsellBay"
 msgstr ""
 
-#: app/Admin/AdminPage.php:156
+#: app/Admin/AdminPage.php:160
 msgid "Get Started"
 msgstr ""
 
-#: app/Admin/AdminPage.php:157
-#: app/Admin/AdminPage.php:224
-#: app/Admin/Offers/OfferSectionNavigation.php:65
+#: app/Admin/AdminPage.php:162
+#: app/Admin/AdminPage.php:229
+#: app/Admin/Offers/OfferSectionNavigation.php:66
 msgid "Add Offer"
 msgstr ""
 
@@ -66,94 +66,94 @@ msgstr ""
 msgid "Compatibility guide"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:59
+#: app/Admin/Dashboard/DashboardPage.php:61
 msgid "Welcome to UpsellBay!"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:60
+#: app/Admin/Dashboard/DashboardPage.php:63
 msgid "Increase your average order value (AOV) instantly by creating your first highly-targeted upsell offer."
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:61
+#: app/Admin/Dashboard/DashboardPage.php:70
 msgid "Create your first offer"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:66
+#: app/Admin/Dashboard/DashboardPage.php:76
 msgid "Store offer status"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:69
+#: app/Admin/Dashboard/DashboardPage.php:80
 msgid "Offers enabled"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:69
+#: app/Admin/Dashboard/DashboardPage.php:82
 msgid "Yes"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:69
+#: app/Admin/Dashboard/DashboardPage.php:83
 msgid "No"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:69
+#: app/Admin/Dashboard/DashboardPage.php:84
 msgid "Whether live eligible offers are allowed to render on enabled placements."
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:70
-#: app/Admin/Settings/SettingsPage.php:258
+#: app/Admin/Dashboard/DashboardPage.php:90
+#: app/Admin/Settings/SettingsPage.php:289
 msgid "Test mode"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:70
+#: app/Admin/Dashboard/DashboardPage.php:92
 msgid "On"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:70
+#: app/Admin/Dashboard/DashboardPage.php:93
 msgid "Off"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:70
+#: app/Admin/Dashboard/DashboardPage.php:94
 msgid "Admin-only preview mode for checking offers before shoppers see them."
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:71
-#: app/Admin/Offers/OffersPage.php:204
+#: app/Admin/Dashboard/DashboardPage.php:100
+#: app/Admin/Offers/OffersPage.php:220
 msgid "Active offers"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:71
+#: app/Admin/Dashboard/DashboardPage.php:102
 msgid "Published offers currently marked active in UpsellBay."
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:75
+#: app/Admin/Dashboard/DashboardPage.php:108
 msgid "Lifetime performance"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:78
-#: app/Admin/Offers/OfferEditPage.php:1333
-#: app/Admin/Offers/OffersPage.php:155
+#: app/Admin/Dashboard/DashboardPage.php:112
+#: app/Admin/Offers/OfferEditPage.php:1699
+#: app/Admin/Offers/OffersPage.php:160
 msgid "Views"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:78
+#: app/Admin/Dashboard/DashboardPage.php:114
 msgid "Total offer render events across all offers."
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:79
-#: app/Admin/Offers/OfferEditPage.php:1334
-#: app/Admin/Offers/OffersPage.php:156
+#: app/Admin/Dashboard/DashboardPage.php:117
+#: app/Admin/Offers/OfferEditPage.php:1700
+#: app/Admin/Offers/OffersPage.php:161
 msgid "Accepts"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:79
+#: app/Admin/Dashboard/DashboardPage.php:119
 msgid "Total accepted offers across all offers."
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:80
-#: app/Admin/Offers/OfferEditPage.php:1335
+#: app/Admin/Dashboard/DashboardPage.php:122
+#: app/Admin/Offers/OfferEditPage.php:1701
 msgid "Dismissals"
 msgstr ""
 
-#: app/Admin/Dashboard/DashboardPage.php:80
+#: app/Admin/Dashboard/DashboardPage.php:124
 msgid "Total dismissed offers across all offers."
 msgstr ""
 
@@ -162,7 +162,7 @@ msgid "AOV offer setup guide"
 msgstr ""
 
 #: app/Admin/Help/HelpPage.php:40
-#: app/Admin/Help/HelpPage.php:75
+#: app/Admin/Help/HelpPage.php:78
 msgid "First offer tutorial"
 msgstr ""
 
@@ -190,541 +190,542 @@ msgstr ""
 msgid "Use the first offer tutorial to create a draft offer, preview it in test mode, and publish only when the checkout looks right."
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:108
-#: app/Admin/Navigation/TabFactory.php:182
+#: app/Admin/Help/HelpPage.php:113
+#: app/Admin/Navigation/TabFactory.php:209
 msgid "Help"
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:125
+#: app/Admin/Help/HelpPage.php:131
 msgid "Documentation"
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:127
+#: app/Admin/Help/HelpPage.php:135
 msgid "View Full Documentation"
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:132
+#: app/Admin/Help/HelpPage.php:141
 msgid "Contact Support"
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:133
+#: app/Admin/Help/HelpPage.php:144
 msgid "Need help with UpsellBay? Our support team is here to assist you."
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:134
+#: app/Admin/Help/HelpPage.php:150
 msgid "Visit Support Portal"
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:135
+#: app/Admin/Help/HelpPage.php:152
 msgid "Or email us directly:"
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:140
+#: app/Admin/Help/HelpPage.php:159
 msgid "Logs & Diagnostics"
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:141
+#: app/Admin/Help/HelpPage.php:162
 msgid "Access system logs to troubleshoot issues or review plugin activity."
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:143
+#: app/Admin/Help/HelpPage.php:169
 msgid "WooCommerce Logs"
 msgstr ""
 
-#: app/Admin/Help/HelpPage.php:144
+#: app/Admin/Help/HelpPage.php:171
 msgid "WordPress Site Health & Logs"
 msgstr ""
 
-#: app/Admin/Navigation/TabFactory.php:117
+#: app/Admin/Navigation/TabFactory.php:124
 msgid "Dashboard"
 msgstr ""
 
-#: app/Admin/Navigation/TabFactory.php:124
+#: app/Admin/Navigation/TabFactory.php:131
 msgid "Offers"
 msgstr ""
 
-#: app/Admin/Navigation/TabFactory.php:149
+#: app/Admin/Navigation/TabFactory.php:167
 msgid "Offer saved successfully."
 msgstr ""
 
-#: app/Admin/Navigation/TabFactory.php:161
+#: app/Admin/Navigation/TabFactory.php:186
 msgid "Settings"
 msgstr ""
 
-#: app/Admin/Navigation/TabFactory.php:172
+#: app/Admin/Navigation/TabFactory.php:198
 msgid "Setup"
 msgstr ""
 
-#: app/Admin/Navigation/TabFactory.php:172
+#: app/Admin/Navigation/TabFactory.php:199
 msgid "Get started"
 msgstr ""
 
-#: app/Admin/Navigation/TabNavigation.php:33
+#: app/Admin/Navigation/TabNavigation.php:34
 msgid "UpsellBay sections"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:154
+#: app/Admin/Offers/OfferEditPage.php:171
 msgid "You do not have permission to manage UpsellBay offers."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:161
+#: app/Admin/Offers/OfferEditPage.php:181
 msgid "Offer save could not be verified. Please try again."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:170
+#: app/Admin/Offers/OfferEditPage.php:193
 msgid "Offer name is required."
 msgstr ""
 
 #. translators: %s: exception message.
-#: app/Admin/Offers/OfferEditPage.php:219
+#: app/Admin/Offers/OfferEditPage.php:243
 #, php-format
 msgid "Failed to save offer: %s"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:236
+#: app/Admin/Offers/OfferEditPage.php:262
 msgid "Offer saved."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:291
+#: app/Admin/Offers/OfferEditPage.php:317
 msgid "Required basics"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:296
+#: app/Admin/Offers/OfferEditPage.php:333
 msgid "Targeting rules"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:301
-#: templates/admin/wizard.php:74
+#: app/Admin/Offers/OfferEditPage.php:338
+#: templates/admin/wizard.php:134
 msgid "Discount"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:306
+#: app/Admin/Offers/OfferEditPage.php:343
 msgid "Display settings"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:311
+#: app/Admin/Offers/OfferEditPage.php:348
 msgid "Schedule and priority"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:316
+#: app/Admin/Offers/OfferEditPage.php:353
 msgid "Advanced metadata"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:332
+#: app/Admin/Offers/OfferEditPage.php:374
 msgid "Choose the product shoppers can add from this offer. Product and stock are validated again before cart changes."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:333
+#: app/Admin/Offers/OfferEditPage.php:378
 msgid "Rules narrow when an offer appears. Leave them empty for a simple first offer."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:334
+#: app/Admin/Offers/OfferEditPage.php:382
 msgid "Discounts are calculated server-side from the selected product price. The updated price preview below the discount fields refreshes as you edit."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:335
+#: app/Admin/Offers/OfferEditPage.php:387
 msgid "Priority controls which eligible offer wins when a placement has a display limit."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:336
+#: app/Admin/Offers/OfferEditPage.php:391
 msgid "Test mode lets admins preview offers before shoppers can see them."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:337
+#: app/Admin/Offers/OfferEditPage.php:395
 msgid "Compatibility notices flag checkout plugins that may alter the placement area."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:356
+#: app/Admin/Offers/OfferEditPage.php:417
 msgid "Offer targeting rules"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:439
+#: app/Admin/Offers/OfferEditPage.php:504
 msgid "To ensure reliable previews, this links to the first targeted product in your rules. If you only target categories instead of specific products, the automated preview link will be unavailable."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:441
+#: app/Admin/Offers/OfferEditPage.php:510
 msgid "Previews use your most recent WooCommerce order. If you haven't placed an order yet, you may need to complete a test checkout first."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:443
+#: app/Admin/Offers/OfferEditPage.php:516
 msgid "Links directly to your cart page. Add an item to your cart to see the offer preview."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:445
+#: app/Admin/Offers/OfferEditPage.php:521
 msgid "Links directly to your checkout page. You must have an item in your cart to view checkout."
 msgstr ""
 
 #. translators: %d: offer ID
-#: app/Admin/Offers/OfferEditPage.php:451
+#: app/Admin/Offers/OfferEditPage.php:533
 #, php-format
 msgid "UpsellBay Offer: ID - %d"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:452
+#: app/Admin/Offers/OfferEditPage.php:537
 msgid "You can modify and save data"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:463
-#: app/Admin/Offers/OfferEditPage.php:469
-#: app/Admin/Offers/OffersPage.php:424
-#: app/Admin/Offers/OffersPage.php:426
+#: app/Admin/Offers/OfferEditPage.php:549
+#: app/Admin/Offers/OfferEditPage.php:556
+#: app/Admin/Offers/OffersPage.php:495
+#: app/Admin/Offers/OffersPage.php:499
 msgid "View Live"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:476
+#: app/Admin/Offers/OfferEditPage.php:564
 msgid "Add UpsellBay Offer"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:519
+#: app/Admin/Offers/OfferEditPage.php:609
 msgid "Save offer"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:520
+#: app/Admin/Offers/OfferEditPage.php:611
 msgid "Back to offers"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:524
-#: app/Admin/Offers/OffersPage.php:429
+#: app/Admin/Offers/OfferEditPage.php:621
+#: app/Admin/Offers/OffersPage.php:504
 msgid "Delete Offer"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:524
-#: app/Admin/Offers/OffersPage.php:429
+#: app/Admin/Offers/OfferEditPage.php:622
+#: app/Admin/Offers/OffersPage.php:505
 msgid "Are you sure you want to permanently delete this offer? This cannot be undone."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:524
-#: app/Admin/Offers/OffersPage.php:429
+#: app/Admin/Offers/OfferEditPage.php:626
+#: app/Admin/Offers/OffersPage.php:509
+#: app/Admin/Offers/OffersPage.php:511
 msgid "Delete"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:524
-#: app/Admin/Offers/OffersPage.php:429
+#: app/Admin/Offers/OfferEditPage.php:627
+#: app/Admin/Offers/OffersPage.php:510
 msgid "Cancel"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:524
+#: app/Admin/Offers/OfferEditPage.php:628
 msgid "Delete offer"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:612
+#: app/Admin/Offers/OfferEditPage.php:724
 msgid "Offer name"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:613
-#: app/Admin/Offers/OffersPage.php:153
+#: app/Admin/Offers/OfferEditPage.php:725
+#: app/Admin/Offers/OffersPage.php:158
 msgid "Status"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:614
+#: app/Admin/Offers/OfferEditPage.php:726
 msgid "Offer type"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:615
-#: templates/admin/wizard.php:56
+#: app/Admin/Offers/OfferEditPage.php:727
+#: templates/admin/wizard.php:82
 msgid "Offer product"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:616
-#: templates/admin/wizard.php:70
+#: app/Admin/Offers/OfferEditPage.php:728
+#: templates/admin/wizard.php:119
 msgid "Headline"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:617
+#: app/Admin/Offers/OfferEditPage.php:729
 msgid "Body text"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:618
+#: app/Admin/Offers/OfferEditPage.php:730
 msgid "Button text"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:619
+#: app/Admin/Offers/OfferEditPage.php:731
 msgid "Rule matching"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:620
+#: app/Admin/Offers/OfferEditPage.php:732
 msgid "Rules"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:621
+#: app/Admin/Offers/OfferEditPage.php:733
 msgid "Discount type"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:622
-#: templates/admin/wizard.php:82
+#: app/Admin/Offers/OfferEditPage.php:734
+#: templates/admin/wizard.php:158
 msgid "Discount value"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:623
+#: app/Admin/Offers/OfferEditPage.php:735
 msgid "Show product image"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:624
+#: app/Admin/Offers/OfferEditPage.php:736
 msgid "Hide if in cart"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:625
+#: app/Admin/Offers/OfferEditPage.php:737
 msgid "Display position"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:626
+#: app/Admin/Offers/OfferEditPage.php:738
 msgid "Start date"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:627
+#: app/Admin/Offers/OfferEditPage.php:739
 msgid "End date"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:628
-#: app/Admin/Offers/OffersPage.php:154
+#: app/Admin/Offers/OfferEditPage.php:740
+#: app/Admin/Offers/OffersPage.php:159
 msgid "Priority"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:629
+#: app/Admin/Offers/OfferEditPage.php:741
 msgid "Performance"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:630
+#: app/Admin/Offers/OfferEditPage.php:742
 msgid "Trigger product IDs"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:631
+#: app/Admin/Offers/OfferEditPage.php:743
 msgid "Trigger category IDs"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:632
+#: app/Admin/Offers/OfferEditPage.php:744
 msgid "Offer goal"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:633
+#: app/Admin/Offers/OfferEditPage.php:745
 msgid "Reason label"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:634
+#: app/Admin/Offers/OfferEditPage.php:746
 msgid "Section heading"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:635
+#: app/Admin/Offers/OfferEditPage.php:747
 msgid "Conflict override"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:643
-#: app/Admin/Offers/OfferEditPage.php:721
+#: app/Admin/Offers/OfferEditPage.php:762
+#: app/Admin/Offers/OfferEditPage.php:914
 msgid "Required"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:653
+#: app/Admin/Offers/OfferEditPage.php:773
 msgid "Select an offer type"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:665
+#: app/Admin/Offers/OfferEditPage.php:790
 msgid "All rules"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:666
+#: app/Admin/Offers/OfferEditPage.php:792
 msgid "Any rule"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:672
-#: app/Admin/Offers/OffersPage.php:567
+#: app/Admin/Offers/OfferEditPage.php:798
+#: app/Admin/Offers/OffersPage.php:669
 msgid "Draft"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:673
-#: app/Admin/Offers/OffersPage.php:565
+#: app/Admin/Offers/OfferEditPage.php:799
+#: app/Admin/Offers/OffersPage.php:667
 msgid "Active"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:674
-#: app/Admin/Offers/OffersPage.php:566
+#: app/Admin/Offers/OfferEditPage.php:800
+#: app/Admin/Offers/OffersPage.php:668
 msgid "Paused"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:680
+#: app/Admin/Offers/OfferEditPage.php:808
 msgid "Draft offers are only visible in the admin. Active offers are shown to shoppers. Paused offers are temporarily hidden."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:685
+#: app/Admin/Offers/OfferEditPage.php:817
 msgid "Add-on (Complementary item)"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:691
+#: app/Admin/Offers/OfferEditPage.php:825
 msgid "A short label describing this offer's purpose."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:694
-#: templates/admin/wizard.php:77
+#: app/Admin/Offers/OfferEditPage.php:833
+#: templates/admin/wizard.php:147
 msgid "No discount"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:695
+#: app/Admin/Offers/OfferEditPage.php:835
 msgid "Percentage"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:696
+#: app/Admin/Offers/OfferEditPage.php:837
 msgid "Fixed amount off"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:697
+#: app/Admin/Offers/OfferEditPage.php:839
 msgid "Fixed offer price"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:699
+#: app/Admin/Offers/OfferEditPage.php:842
 msgid "Choose the discount method first. The updated price preview below will refresh automatically."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:702
+#: app/Admin/Offers/OfferEditPage.php:851
 msgid "Optional short description shown below the headline. Max 240 characters. Supports limited HTML: links, line breaks, bold, italic."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:705
+#: app/Admin/Offers/OfferEditPage.php:861
 msgid "Controls the heading shown above the offer at checkout, in both block and classic checkout. Leave blank to use the default Recommended for you."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:707
+#: app/Admin/Offers/OfferEditPage.php:870
 msgid "Show the WooCommerce product image when available."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:709
+#: app/Admin/Offers/OfferEditPage.php:878
 msgid "Hide this offer if the offered product is already in the cart."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:710
+#: app/Admin/Offers/OfferEditPage.php:884
 msgid "Uncheck this if you want customers to be able to add multiple quantities of the offered product."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:712
+#: app/Admin/Offers/OfferEditPage.php:892
 msgid "Override conflict prevention (advanced)"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:713
+#: app/Admin/Offers/OfferEditPage.php:895
 msgid "Dismisses the placement-crowding and funnel-overlap warnings shown when saving this offer. This does not change which offer is shown when several are eligible at once — that is always decided by priority. Use with caution."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:719
+#: app/Admin/Offers/OfferEditPage.php:908
 msgid "Conflict override reason"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:720
+#: app/Admin/Offers/OfferEditPage.php:911
 msgid "Write a reason (required)"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:739
-#: templates/admin/wizard.php:60
+#: app/Admin/Offers/OfferEditPage.php:935
+#: templates/admin/wizard.php:101
 msgid "Search for a product..."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:740
-#: templates/admin/wizard.php:61
+#: app/Admin/Offers/OfferEditPage.php:938
+#: templates/admin/wizard.php:108
 msgid "Clear search"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:768
+#: app/Admin/Offers/OfferEditPage.php:985
 msgid "Lower numbers appear first when multiple offers are eligible for the same placement."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:773
+#: app/Admin/Offers/OfferEditPage.php:996
 msgid "Comma-separated product IDs. When set, this offer only appears if one of these products is in the cart or being viewed."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:775
+#: app/Admin/Offers/OfferEditPage.php:1003
 msgid "Comma-separated category IDs. When set, this offer only appears if a product from one of these categories is in the cart or being viewed."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:788
+#: app/Admin/Offers/OfferEditPage.php:1027
 msgid "Uses the timezone set in your WordPress general settings."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:839
+#: app/Admin/Offers/OfferEditPage.php:1085
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1251
+#: src/admin/offer-editor/index.js:1285
 msgid "Updated price"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:857
-#: app/Admin/Offers/OfferEditPage.php:866
+#: app/Admin/Offers/OfferEditPage.php:1105
+#: app/Admin/Offers/OfferEditPage.php:1120
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1192
+#: src/admin/offer-editor/index.js:1226
 msgid "Select a product to preview the updated price."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:858
-#: app/Admin/Offers/OfferEditPage.php:867
+#: app/Admin/Offers/OfferEditPage.php:1109
+#: app/Admin/Offers/OfferEditPage.php:1124
 msgid "The discount preview uses the selected product price."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:877
+#: app/Admin/Offers/OfferEditPage.php:1137
 msgid "This product does not expose a numeric price yet."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:878
+#: app/Admin/Offers/OfferEditPage.php:1141
 msgid "Pick a priced product to preview the discount outcome."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:886
+#: app/Admin/Offers/OfferEditPage.php:1152
 msgid "Unable to calculate the updated price for this configuration."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:887
+#: app/Admin/Offers/OfferEditPage.php:1156
 msgid "Double-check the selected discount values and try again."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:907
-#: app/Admin/Offers/OfferEditPage.php:914
-#: app/Admin/Offers/OfferEditPage.php:931
+#: app/Admin/Offers/OfferEditPage.php:1187
+#: app/Admin/Offers/OfferEditPage.php:1198
+#: app/Admin/Offers/OfferEditPage.php:1222
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1225
-#: src/admin/offer-editor/index.js:1243
+#: src/admin/offer-editor/index.js:1259
+#: src/admin/offer-editor/index.js:1277
 msgid "Variable products show the lowest and highest variation prices until a variation is selected on the storefront."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:923
+#: app/Admin/Offers/OfferEditPage.php:1210
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1233
+#: src/admin/offer-editor/index.js:1267
 msgid "No discount is applied, so the current product price is shown here."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:932
+#: app/Admin/Offers/OfferEditPage.php:1226
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1244
+#: src/admin/offer-editor/index.js:1278
 msgid "This is the price shoppers will see after the selected discount is applied."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1034
+#: app/Admin/Offers/OfferEditPage.php:1345
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:699
+#: src/admin/offer-editor/index.js:735
 msgid "Custom saved position"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1040
+#: app/Admin/Offers/OfferEditPage.php:1353
 msgid "Choose from the predefined display positions. This updates the saved placement config without changing WooCommerce hook registration."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1042
+#: app/Admin/Offers/OfferEditPage.php:1360
 msgid "Advanced JSON"
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1044
+#: app/Admin/Offers/OfferEditPage.php:1365
 msgid "Advanced users can add extra placement config keys here. The position selector preserves unknown keys when possible."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1202
+#: app/Admin/Offers/OfferEditPage.php:1557
 msgid "A checkout bump is a last-step add-on shown on checkout before Place order. Shoppers can add it without leaving checkout. It appears when the offer is active, its rules match the current cart or checkout context, and the offered product is available."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1319
+#: app/Admin/Offers/OfferEditPage.php:1681
 msgid "Performance stats will appear here after the offer is saved and starts receiving traffic."
 msgstr ""
 
-#: app/Admin/Offers/OfferEditPage.php:1336
+#: app/Admin/Offers/OfferEditPage.php:1702
 msgid "Accept rate"
 msgstr ""
 
-#: app/Admin/Offers/OfferSectionNavigation.php:35
+#: app/Admin/Offers/OfferSectionNavigation.php:36
 msgid "Offer sections"
 msgstr ""
 
-#: app/Admin/Offers/OfferSectionNavigation.php:61
+#: app/Admin/Offers/OfferSectionNavigation.php:62
 msgid "Overview"
 msgstr ""
 
@@ -736,125 +737,125 @@ msgstr ""
 msgid "Create your first checkout bump offer when you are ready to test it."
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:83
+#: app/Admin/Offers/OffersPage.php:86
 msgid "Create offer"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:87
+#: app/Admin/Offers/OffersPage.php:90
 msgid "Open setup wizard"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:151
+#: app/Admin/Offers/OffersPage.php:156
 msgid "Offer"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:152
-#: templates/admin/wizard.php:46
+#: app/Admin/Offers/OffersPage.php:157
+#: templates/admin/wizard.php:58
 msgid "Placement"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:199
+#: app/Admin/Offers/OffersPage.php:205
 msgid "Offers Overview"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:203
+#: app/Admin/Offers/OffersPage.php:212
 msgid "Total offers"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:203
+#: app/Admin/Offers/OffersPage.php:214
 msgid "All published UpsellBay offers stored in the private offer library."
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:204
+#: app/Admin/Offers/OffersPage.php:222
 msgid "Offers currently eligible to render when their rules and placement match."
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:205
+#: app/Admin/Offers/OffersPage.php:228
 msgid "Paused offers"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:205
+#: app/Admin/Offers/OffersPage.php:230
 msgid "Offers saved for later but currently disabled from live rendering."
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:206
+#: app/Admin/Offers/OffersPage.php:236
 msgid "Draft offers"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:206
+#: app/Admin/Offers/OffersPage.php:238
 msgid "Unpublished or unfinished offers that are not yet live."
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:207
+#: app/Admin/Offers/OffersPage.php:241
 msgid "Active offers with conflicts"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:207
+#: app/Admin/Offers/OffersPage.php:243
 msgid "Active offers with detected placement crowding or funnel overlap."
 msgstr ""
 
 #. translators: 1: total offers, 2: active offers, 3: paused offers, 4: draft offers.
-#: app/Admin/Offers/OffersPage.php:223
+#: app/Admin/Offers/OffersPage.php:263
 #, php-format
 msgid "%1$d total offers: %2$d active, %3$d paused, %4$d draft."
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:243
+#: app/Admin/Offers/OffersPage.php:286
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1272
+#: src/admin/offer-editor/index.js:1306
 msgid "None"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:319
+#: app/Admin/Offers/OffersPage.php:367
 msgid "All placements"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:320
+#: app/Admin/Offers/OffersPage.php:373
 msgid "All statuses"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:321
+#: app/Admin/Offers/OffersPage.php:377
 msgid "Filter"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:325
+#: app/Admin/Offers/OffersPage.php:385
 msgid "Clear"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:331
-#: app/Admin/Offers/OffersPage.php:333
+#: app/Admin/Offers/OffersPage.php:392
+#: app/Admin/Offers/OffersPage.php:396
 msgid "Search offers"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:421
+#: app/Admin/Offers/OffersPage.php:490
 msgid "Edit"
 msgstr ""
 
 #. translators: %s: number of offers.
-#: app/Admin/Offers/OffersPage.php:479
+#: app/Admin/Offers/OffersPage.php:561
 #, php-format
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/Admin/Offers/OffersPage.php:489
+#: app/Admin/Offers/OffersPage.php:574
 msgid "First page"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:490
+#: app/Admin/Offers/OffersPage.php:579
 msgid "Previous page"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:493
+#: app/Admin/Offers/OffersPage.php:584
 msgid "of"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:499
+#: app/Admin/Offers/OffersPage.php:596
 msgid "Next page"
 msgstr ""
 
-#: app/Admin/Offers/OffersPage.php:500
+#: app/Admin/Offers/OffersPage.php:601
 msgid "Last page"
 msgstr ""
 
@@ -866,224 +867,224 @@ msgstr ""
 msgid "Docs"
 msgstr ""
 
-#: app/Admin/PreviewLinks.php:65
+#: app/Admin/PreviewLinks.php:67
 msgid "Checkout preview requires at least one item in the cart before the bump area can render."
 msgstr ""
 
-#: app/Admin/PreviewLinks.php:73
+#: app/Admin/PreviewLinks.php:78
 msgid "Checkout preview is unavailable because the offered product is already in the cart and the bump would be hidden."
 msgstr ""
 
-#: app/Admin/PreviewLinks.php:83
+#: app/Admin/PreviewLinks.php:91
 msgid "Preview is unavailable until the placement has enough context, such as a product URL or saved test order."
 msgstr ""
 
-#: app/Admin/PreviewLinks.php:117
+#: app/Admin/PreviewLinks.php:129
 msgid "Open this as an admin while test mode is enabled."
 msgstr ""
 
 #: app/Admin/Settings/BasicSection.php:39
-#: app/Admin/Settings/SettingsPage.php:255
+#: app/Admin/Settings/SettingsPage.php:275
 msgid "Basic"
 msgstr ""
 
 #: app/Admin/Settings/DataSection.php:39
-#: app/Admin/Settings/SettingsPage.php:335
-#: app/Admin/Settings/SettingsSectionNavigation.php:68
+#: app/Admin/Settings/SettingsPage.php:414
+#: app/Admin/Settings/SettingsSectionNavigation.php:69
 msgid "Data"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:152
+#: app/Admin/Settings/SettingsPage.php:165
 msgid "You do not have permission to manage UpsellBay settings."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:159
+#: app/Admin/Settings/SettingsPage.php:175
 msgid "Settings save could not be verified. Please try again."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:181
-#: app/Admin/Settings/SettingsPage.php:194
+#: app/Admin/Settings/SettingsPage.php:200
+#: app/Admin/Settings/SettingsPage.php:213
 msgid "Settings saved."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:240
+#: app/Admin/Settings/SettingsPage.php:260
 msgid "Save changes"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:257
+#: app/Admin/Settings/SettingsPage.php:279
 msgid "Enable offers"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:257
+#: app/Admin/Settings/SettingsPage.php:281
 msgid "Allow eligible live offers to render on enabled placements."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:257
+#: app/Admin/Settings/SettingsPage.php:282
 msgid "Turn this off to pause all shopper-facing UpsellBay offers without changing individual offer status."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:258
+#: app/Admin/Settings/SettingsPage.php:291
 msgid "Limit previews and draft offer checks to store managers before shoppers see them."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:258
+#: app/Admin/Settings/SettingsPage.php:295
 msgid "Use test mode while configuring offers. It should be disabled before live shoppers need to see offers."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:260
+#: app/Admin/Settings/SettingsPage.php:300
 msgid "Placements"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:260
+#: app/Admin/Settings/SettingsPage.php:303
 msgid "Choose where UpsellBay is allowed to render active, eligible offers. Individual offers still need matching placement settings."
 msgstr ""
 
 #. translators: %s: placement label.
-#: app/Admin/Settings/SettingsPage.php:280
+#: app/Admin/Settings/SettingsPage.php:330
 #, php-format
 msgid "Enable %s"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:296
+#: app/Admin/Settings/SettingsPage.php:349
 msgid "Max active offers"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:298
+#: app/Admin/Settings/SettingsPage.php:352
 msgid "Maximum number of offers to show simultaneously in this placement."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:306
+#: app/Admin/Settings/SettingsPage.php:367
 #: app/Admin/Settings/StyleSection.php:41
 msgid "Style"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:309
+#: app/Admin/Settings/SettingsPage.php:370
 msgid "Accent color"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:309
+#: app/Admin/Settings/SettingsPage.php:373
 msgid "Used for UpsellBay offer accents while preserving the theme and WooCommerce layout."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:311
+#: app/Admin/Settings/SettingsPage.php:382
 msgid "Button style"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:311
+#: app/Admin/Settings/SettingsPage.php:385
 msgid "Theme buttons inherit the storefront button styling. Outline keeps the offer action visually lighter."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:314
+#: app/Admin/Settings/SettingsPage.php:393
 msgid "Use theme buttons"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:315
+#: app/Admin/Settings/SettingsPage.php:394
 msgid "Outline"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:337
+#: app/Admin/Settings/SettingsPage.php:418
 msgid "Delete data on uninstall"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:337
+#: app/Admin/Settings/SettingsPage.php:420
 msgid "Keep this off unless the merchant explicitly wants plugin data removed during uninstall."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:337
+#: app/Admin/Settings/SettingsPage.php:424
 msgid "When enabled, uninstall cleanup can remove UpsellBay settings and offers instead of preserving them."
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:454
-#: app/Domain/Offers/OfferSchema.php:123
-#: templates/admin/wizard.php:21
+#: app/Admin/Settings/SettingsPage.php:551
+#: app/Domain/Offers/OfferSchema.php:124
+#: templates/admin/wizard.php:23
 msgid "Checkout bump"
 msgstr ""
 
-#: app/Admin/Settings/SettingsPage.php:455
+#: app/Admin/Settings/SettingsPage.php:552
 msgid "Render order bumps on the checkout page before the place order button."
 msgstr ""
 
-#: app/Admin/Settings/SettingsSectionNavigation.php:38
+#: app/Admin/Settings/SettingsSectionNavigation.php:39
 msgid "Settings sections"
 msgstr ""
 
-#: app/Admin/Settings/SettingsSectionNavigation.php:64
+#: app/Admin/Settings/SettingsSectionNavigation.php:65
 msgid "General"
 msgstr ""
 
-#: app/Admin/Wizard/WizardController.php:97
+#: app/Admin/Wizard/WizardController.php:108
 msgid "You do not have permission to run the UpsellBay wizard."
 msgstr ""
 
-#: app/Admin/Wizard/WizardController.php:104
+#: app/Admin/Wizard/WizardController.php:118
 msgid "Wizard save could not be verified. Please try again."
 msgstr ""
 
-#: app/Admin/Wizard/WizardController.php:128
+#: app/Admin/Wizard/WizardController.php:149
 msgid "Checkout bump offer"
 msgstr ""
 
 #. translators: %s: exception message.
-#: app/Admin/Wizard/WizardController.php:136
+#: app/Admin/Wizard/WizardController.php:158
 #, php-format
 msgid "Failed to save offer via wizard: %s"
 msgstr ""
 
-#: app/Admin/Wizard/WizardController.php:149
+#: app/Admin/Wizard/WizardController.php:173
 msgid "The offer draft created."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:221
-#: app/Api/Routes/PublicOfferRoutes.php:367
-#: app/Api/Routes/PublicOfferRoutes.php:410
+#: app/Api/Routes/PublicOfferRoutes.php:227
+#: app/Api/Routes/PublicOfferRoutes.php:412
+#: app/Api/Routes/PublicOfferRoutes.php:455
 msgid "Offer not found."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:252
+#: app/Api/Routes/PublicOfferRoutes.php:263
 msgid "This product is currently out of stock."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:253
+#: app/Api/Routes/PublicOfferRoutes.php:267
 msgid "This product is not currently available for purchase."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:254
+#: app/Api/Routes/PublicOfferRoutes.php:271
 msgid "This product could not be found."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:255
+#: app/Api/Routes/PublicOfferRoutes.php:272
 msgid "You are no longer eligible for this offer."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:256
+#: app/Api/Routes/PublicOfferRoutes.php:276
 msgid "This offer is not valid for this placement."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:257
+#: app/Api/Routes/PublicOfferRoutes.php:280
 msgid "Discounts cannot be applied to subscription products."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:258
+#: app/Api/Routes/PublicOfferRoutes.php:284
 msgid "This product could not be added to your cart. Please try again."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:259
+#: app/Api/Routes/PublicOfferRoutes.php:288
 msgid "This product is not supported as an offer."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:260
+#: app/Api/Routes/PublicOfferRoutes.php:292
 msgid "Unable to add this offer. Please try again."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:453
+#: app/Api/Routes/PublicOfferRoutes.php:498
 msgid "Too many requests."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:490
+#: app/Api/Routes/PublicOfferRoutes.php:535
 msgid "Invalid session token."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:505
+#: app/Api/Routes/PublicOfferRoutes.php:550
 msgid "This offer is not currently available."
 msgstr ""
 
@@ -1095,387 +1096,387 @@ msgstr ""
 msgid "UpsellBay Offer"
 msgstr ""
 
-#: app/Core/Plugin.php:587
+#: app/Core/Plugin.php:739
 msgid "You do not have permission to manage offers."
 msgstr ""
 
-#: app/Core/Plugin.php:598
+#: app/Core/Plugin.php:753
 msgid "Offer deleted."
 msgstr ""
 
-#: app/Domain/Offers/OfferDefaults.php:71
+#: app/Domain/Offers/OfferDefaults.php:73
 msgid "Special Offer"
 msgstr ""
 
-#: app/Domain/Offers/OfferDefaults.php:72
-#: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:611
-msgid "Recommended for you"
-msgstr ""
-
-#: app/Domain/Offers/OfferDefaults.php:73
-#: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:612
-msgid "Complete your order with this add-on"
-msgstr ""
-
 #: app/Domain/Offers/OfferDefaults.php:74
-msgid "Add a relevant product before placing the order."
+#: assets/admin/js/upsellbay-offer-editor.js:1
+#: src/admin/offer-editor/index.js:647
+msgid "Recommended for you"
 msgstr ""
 
 #: app/Domain/Offers/OfferDefaults.php:75
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:613
+#: src/admin/offer-editor/index.js:648
+msgid "Complete your order with this add-on"
+msgstr ""
+
+#: app/Domain/Offers/OfferDefaults.php:79
+msgid "Add a relevant product before placing the order."
+msgstr ""
+
+#: app/Domain/Offers/OfferDefaults.php:83
+#: assets/admin/js/upsellbay-offer-editor.js:1
+#: src/admin/offer-editor/index.js:649
 msgid "Add to order"
 msgstr ""
 
-#: app/Domain/Offers/OfferSchema.php:145
+#: app/Domain/Offers/OfferSchema.php:148
 msgid "Checkout bump, before Place order"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:162
+#: app/Domain/Rules/RuleDefinitions.php:163
 msgid "In stock"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:163
+#: app/Domain/Rules/RuleDefinitions.php:166
 msgid "Out of stock"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:164
+#: app/Domain/Rules/RuleDefinitions.php:169
 msgid "On backorder"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:298
+#: app/Domain/Rules/RuleDefinitions.php:305
 msgid "Contains"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:299
+#: app/Domain/Rules/RuleDefinitions.php:308
 msgid "Does not contain"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:300
+#: app/Domain/Rules/RuleDefinitions.php:310
 msgid "Equals"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:301
+#: app/Domain/Rules/RuleDefinitions.php:312
 msgid "Does not equal"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:302
+#: app/Domain/Rules/RuleDefinitions.php:315
 msgid "Greater than"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:303
+#: app/Domain/Rules/RuleDefinitions.php:318
 msgid "Greater than or equal to"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:304
+#: app/Domain/Rules/RuleDefinitions.php:321
 msgid "Less than"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:305
+#: app/Domain/Rules/RuleDefinitions.php:324
 msgid "Less than or equal to"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:317
+#: app/Domain/Rules/RuleDefinitions.php:338
 msgid "Cart contains product"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:318
+#: app/Domain/Rules/RuleDefinitions.php:341
 msgid "Cart contains category"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:319
+#: app/Domain/Rules/RuleDefinitions.php:344
 msgid "Cart contains tag"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:320
+#: app/Domain/Rules/RuleDefinitions.php:347
 msgid "Cart subtotal is"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:321
+#: app/Domain/Rules/RuleDefinitions.php:350
 msgid "Currently viewing product"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:322
+#: app/Domain/Rules/RuleDefinitions.php:353
 msgid "User role is"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:323
+#: app/Domain/Rules/RuleDefinitions.php:356
 msgid "Customer order count is"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:324
+#: app/Domain/Rules/RuleDefinitions.php:359
 msgid "Customer lifetime spend is"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:325
+#: app/Domain/Rules/RuleDefinitions.php:362
 msgid "Offered product stock status is"
 msgstr ""
 
-#: app/Domain/Rules/RuleDefinitions.php:326
+#: app/Domain/Rules/RuleDefinitions.php:365
 msgid "Exclude if cart contains product"
 msgstr ""
 
-#: app/Domain/Storefront/AbstractOfferRenderer.php:234
+#: app/Domain/Storefront/AbstractOfferRenderer.php:258
 msgid "No thanks"
 msgstr ""
 
-#: app/Domain/Storefront/AbstractOfferRenderer.php:262
+#: app/Domain/Storefront/AbstractOfferRenderer.php:288
 msgid "Already in cart"
 msgstr ""
 
-#: app/Domain/Storefront/ClassicCheckoutBump.php:61
+#: app/Domain/Storefront/ClassicCheckoutBump.php:66
 #: assets/frontend/block-checkout.js:1
 #: src/block-checkout/checkout-bump.js:126
 msgid "One-Time Offer"
 msgstr ""
 
-#: app/Integrations/WooCommerce/StoreApiExtender.php:254
+#: app/Integrations/WooCommerce/StoreApiExtender.php:260
 msgid "Eligible Checkout bumps for UpsellBay"
 msgstr ""
 
-#: app/Integrations/WooCommerce/StoreApiExtender.php:332
+#: app/Integrations/WooCommerce/StoreApiExtender.php:346
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1028
+#: src/admin/offer-editor/index.js:1062
 msgid "Add"
 msgstr ""
 
-#: templates/admin/wizard.php:30
+#: templates/admin/wizard.php:41
 msgid "View / Edit Offer"
 msgstr ""
 
-#: templates/admin/wizard.php:36
+#: templates/admin/wizard.php:47
 msgid "An error occurred."
 msgstr ""
 
-#: templates/admin/wizard.php:46
+#: templates/admin/wizard.php:62
 msgid "Start with the offer location you want to test first. You can change placement settings later in the offer editor."
 msgstr ""
 
-#: templates/admin/wizard.php:56
+#: templates/admin/wizard.php:87
 msgid "Choose the product shoppers can add from the first offer. The draft is not shown to shoppers until published."
 msgstr ""
 
-#: templates/admin/wizard.php:70
+#: templates/admin/wizard.php:123
 msgid "Keep this short and specific. It appears next to the offer product in the selected placement."
 msgstr ""
 
-#: templates/admin/wizard.php:74
+#: templates/admin/wizard.php:138
 msgid "Optionally offer a discount to encourage shoppers to accept."
 msgstr ""
 
-#: templates/admin/wizard.php:78
+#: templates/admin/wizard.php:148
 msgid "Percentage (%)"
 msgstr ""
 
-#: templates/admin/wizard.php:79
+#: templates/admin/wizard.php:149
 msgid "Fixed amount"
 msgstr ""
 
-#: templates/admin/wizard.php:80
+#: templates/admin/wizard.php:150
 msgid "Fixed price"
 msgstr ""
 
-#: templates/admin/wizard.php:86
+#: templates/admin/wizard.php:164
 msgid "Targeting rule"
 msgstr ""
 
-#: templates/admin/wizard.php:86
+#: templates/admin/wizard.php:168
 msgid "Optionally restrict when this offer appears. You can add more rules later."
 msgstr ""
 
-#: templates/admin/wizard.php:93
+#: templates/admin/wizard.php:182
 msgid "Preview first"
 msgstr ""
 
-#: templates/admin/wizard.php:93
+#: templates/admin/wizard.php:186
 msgid "Test mode is admin-only and helps verify the offer before live shoppers can see it."
 msgstr ""
 
-#: templates/admin/wizard.php:97
+#: templates/admin/wizard.php:197
 msgid "Enable test mode so only admins can preview the offer before publishing."
 msgstr ""
 
-#: templates/admin/wizard.php:103
+#: templates/admin/wizard.php:207
 msgid "Create draft offer"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:71
+#: src/admin/offer-editor/index.js:83
 msgid "Loading more..."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:67
+#: src/admin/offer-editor/index.js:79
 msgid "Loading..."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:122
+#: src/admin/offer-editor/index.js:138
 msgid "No products found."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:128
-#: src/admin/offer-editor/index.js:142
+#: src/admin/offer-editor/index.js:144
+#: src/admin/offer-editor/index.js:162
 msgid "Error loading products."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:408
+#: src/admin/offer-editor/index.js:442
 msgid "Product ID:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:409
+#: src/admin/offer-editor/index.js:443
 msgid "Restored from draft"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:452
+#: src/admin/offer-editor/index.js:486
 msgid "Are you sure you want to clear all fields?"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:475
+#: src/admin/offer-editor/index.js:509
 msgid "Please fill out the required field:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:486
+#: src/admin/offer-editor/index.js:520
 msgid "Please provide a reason for the conflict override."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:502
+#: src/admin/offer-editor/index.js:536
 msgid "Invalid JSON format in field:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:520
-#: src/admin/offer-editor/index.js:527
-#: src/admin/offer-editor/index.js:533
-#: src/admin/offer-editor/index.js:1028
+#: src/admin/offer-editor/index.js:554
+#: src/admin/offer-editor/index.js:561
+#: src/admin/offer-editor/index.js:567
+#: src/admin/offer-editor/index.js:1062
 msgid "Rule"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:533
+#: src/admin/offer-editor/index.js:567
 msgid "needs a numeric value."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:527
+#: src/admin/offer-editor/index.js:561
 msgid "needs a value."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:520
+#: src/admin/offer-editor/index.js:554
 msgid "is not supported."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:545
+#: src/admin/offer-editor/index.js:579
 msgid "Please fix the following errors:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:976
+#: src/admin/offer-editor/index.js:1010
 msgid "Rule type"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:976
+#: src/admin/offer-editor/index.js:1010
 msgid "The condition to check before the offer appears."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:976
+#: src/admin/offer-editor/index.js:1010
 msgid "Operator"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:976
+#: src/admin/offer-editor/index.js:1010
 msgid "Shown only when the selected rule needs a comparison."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:976
-#: src/admin/offer-editor/index.js:978
+#: src/admin/offer-editor/index.js:1010
+#: src/admin/offer-editor/index.js:1012
 msgid "Value"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:976
+#: src/admin/offer-editor/index.js:1010
 msgid "Use the selector or input required by the chosen rule type."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:985
+#: src/admin/offer-editor/index.js:1019
 msgid "No items configured. Leave empty for default behavior."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:893
+#: src/admin/offer-editor/index.js:929
 msgid "Select stock status"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:850
+#: src/admin/offer-editor/index.js:886
 msgid "Not required"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1021
+#: src/admin/offer-editor/index.js:1055
 msgid "Remove"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1193
+#: src/admin/offer-editor/index.js:1227
 msgid "The discount preview uses the selected product base price."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1276
-#: src/admin/offer-editor/index.js:1280
+#: src/admin/offer-editor/index.js:1310
+#: src/admin/offer-editor/index.js:1314
 msgid "OFF"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1281
+#: src/admin/offer-editor/index.js:1315
 msgid "OFF (Fixed)"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1284
-#: src/admin/offer-editor/index.js:1285
+#: src/admin/offer-editor/index.js:1318
+#: src/admin/offer-editor/index.js:1319
 msgid "Fixed Price:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1289
+#: src/admin/offer-editor/index.js:1323
 msgid "Status:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1290
+#: src/admin/offer-editor/index.js:1324
 msgid "Placement:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1293
-#: src/admin/offer-editor/index.js:1295
+#: src/admin/offer-editor/index.js:1327
+#: src/admin/offer-editor/index.js:1329
 msgid "Discount:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1293
+#: src/admin/offer-editor/index.js:1327
 msgid "High"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1298
+#: src/admin/offer-editor/index.js:1332
 msgid "Updated price:"
 msgstr ""
 
@@ -1484,10 +1485,10 @@ msgstr ""
 msgid "Unable to update this offer. Please try again."
 msgstr ""
 
-#: src/admin/offer-editor/index.js:978
+#: src/admin/offer-editor/index.js:1012
 msgid "Setting Key"
 msgstr ""
 
-#: src/admin/offer-editor/index.js:1028
+#: src/admin/offer-editor/index.js:1062
 msgid "Setting"
 msgstr ""
