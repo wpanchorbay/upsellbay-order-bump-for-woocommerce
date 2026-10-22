@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WP_REST_Request;
 use WP_REST_Response;
+use WPAnchorBay\UpsellBay\Utils\PriceLabel;
 
 /**
  * Handles product, taxonomy, and role searching for the admin offer editor.
@@ -216,7 +217,11 @@ final class ProductsController {
 					$price_max = (string) $variation_max;
 				}
 			}
-			if ( isset( $variation_prices['regular_price'] ) && [] !== $variation_prices['regular_price'] && is_array( $variation_prices['regular_price'] ) ) {
+			if (
+				isset( $variation_prices['regular_price'] )
+				&& [] !== $variation_prices['regular_price']
+				&& is_array( $variation_prices['regular_price'] )
+			) {
 				$regular_variation_min = min( $variation_prices['regular_price'] );
 				$regular_variation_max = max( $variation_prices['regular_price'] );
 				if ( is_numeric( $regular_variation_min ) ) {
@@ -234,7 +239,9 @@ final class ProductsController {
 		}
 
 		if ( null === $regular_min || null === $regular_max ) {
-			$regular_price = method_exists( $product, 'get_regular_price' ) ? (string) $product->get_regular_price() : '';
+			$regular_price = method_exists( $product, 'get_regular_price' )
+				? (string) $product->get_regular_price()
+				: '';
 			if ( '' === $regular_price ) {
 				$regular_price     = $price_min;
 				$regular_price_max = $price_max;
@@ -250,6 +257,7 @@ final class ProductsController {
 			'name'               => $product->get_name(),
 			'sku'                => $product->get_sku(),
 			'price'              => $product->get_price_html(),
+			'price_label'        => PriceLabel::for_product( $product ),
 			'price_raw'          => (string) $product->get_price(),
 			'regular_price_raw'  => $regular_min,
 			'base_price_raw'     => $regular_min,

@@ -53,10 +53,22 @@ function initProductSelector($selector, options) {
   let hasMore = true;
   let currentSearch = "";
   let hasOpened = false;
+  let currentRequest = null;
+  let requestId = 0;
 
   function fetchProducts(append = false) {
-    if (isLoading || (append && !hasMore)) {
+    if (append && (isLoading || !hasMore)) {
       return;
+    }
+
+    // A new list or search request supersedes any request still in flight, so
+    // the default list opened on focus can never swallow or overwrite the
+    // first typed search: the latest term always wins.
+    // Bump the id first: abort() runs the old request's error callback at once,
+    // and it must see itself as stale.
+    const thisRequest = ++requestId;
+    if (currentRequest) {
+      currentRequest.abort();
     }
 
     isLoading = true;
@@ -72,7 +84,7 @@ function initProductSelector($selector, options) {
       );
     }
 
-    $.ajax({
+    currentRequest = $.ajax({
       url: window.upsellbay_data.rest_url + "upsellbay/v1/products",
       type: "GET",
       data: {
@@ -83,7 +95,11 @@ function initProductSelector($selector, options) {
         xhr.setRequestHeader("X-WP-Nonce", window.upsellbay_data.nonce);
       },
       success: (response) => {
+        if (thisRequest !== requestId) {
+          return;
+        }
         isLoading = false;
+        currentRequest = null;
         $results
           .find(
             ".upsellbay-product-selector__message, .upsellbay-product-selector__loading-more",
@@ -131,7 +147,11 @@ function initProductSelector($selector, options) {
         }
       },
       error: () => {
+        if (thisRequest !== requestId) {
+          return;
+        }
         isLoading = false;
+        currentRequest = null;
         $results
           .find(
             ".upsellbay-product-selector__message, .upsellbay-product-selector__loading-more",
@@ -369,14 +389,28 @@ window.jQuery(function ($) {
   // sync, placement config, default copy). Those bubble into the delegated
   // handler below, which would otherwise mark an untouched form dirty on every
   // page load — raising a spurious "leave site?" prompt and caching a draft
-  // that then replaces the saved values on the next visit. All jQuery ready
-  // handlers run in one task, so clearing the flag on a zero timeout lets the
-  // synchronous init settle first while still tracking real edits, including
-  // the programmatic change fired when a product is chosen from search.
-  let isInitializing = true;
-  window.setTimeout( function () {
-    isInitializing = false;
-  }, 0 );
+  // that then replaces the saved values on the next visit. Some of that init
+  // is asynchronous (selected products and rule values are hydrated over REST),
+  // so a timeout is not enough: nothing counts as an edit until the user has
+  // actually interacted with the form. Only trusted native events qualify, so
+  // scripted events never do, while the programmatic change fired afterwards
+  // (for example when a product is chosen from search) is tracked normally.
+  let hasUserInteracted = false;
+  [ 'pointerdown', 'keydown', 'input', 'change' ].forEach( function ( type ) {
+    document.addEventListener(
+      type,
+      function ( event ) {
+        if ( ! event.isTrusted || hasUserInteracted ) {
+          return;
+        }
+        const scope = '#upsellbay-offer-editor-form, .select2-container, .select2-dropdown';
+        if ( event.target && event.target.closest && event.target.closest( scope ) ) {
+          hasUserInteracted = true;
+        }
+      },
+      true
+    );
+  } );
 
   const requiredFields = ['title', '_ub_headline', '_ub_button_text', '_ub_offer_product_id'];
   const jsonFields = ['_ub_rules', '_ub_placement_config'];
@@ -440,7 +474,7 @@ window.jQuery(function ($) {
   }
 
   $form.on('input change', 'input, select, textarea', function() {
-    if (isInitializing) {
+    if (!hasUserInteracted || isSubmitting) {
       return;
     }
     saveCache();
@@ -546,6 +580,8 @@ window.jQuery(function ($) {
       return false;
     }
 
+    // Saved: nothing is unsaved now, and the draft must not be written again.
+    isDirty = false;
     localStorage.removeItem(cacheKey);
   });
 
@@ -938,11 +974,9 @@ window.jQuery(function ($) {
                   if (item.id) {
                     extras.push(`ID: ${item.id}`);
                   }
-                  if (item.price) {
-                    const priceText = $('<div>').html(item.price).text();
-                    if (priceText) {
-                      extras.push(priceText);
-                    }
+                  // price_label is plain text; item.price is markup with screen-reader spans.
+                  if (item.price_label) {
+                    extras.push(item.price_label);
                   }
                   if (extras.length > 0) {
                     text += ` (${extras.join(' - ')})`;
