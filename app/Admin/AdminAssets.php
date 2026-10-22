@@ -144,7 +144,8 @@ final class AdminAssets {
 				}
 
 				$version    = Constants::VERSION;
-				$asset_file = dirname( Constants::plugin_file() ) . '/' . str_replace( '.js', '.asset.php', $asset['js'] );
+				$asset_file = dirname( Constants::plugin_file() ) . '/'
+					. str_replace( '.js', '.asset.php', $asset['js'] );
 				if ( file_exists( $asset_file ) ) {
 					$asset_data = require $asset_file;
 					$version    = $asset_data['version'] ?? $version;
@@ -152,7 +153,9 @@ final class AdminAssets {
 					// silently drops handles the bundle actually needs, such as
 					// wp-i18n, which leaves __() calls untranslated.
 					if ( isset( $asset_data['dependencies'] ) && is_array( $asset_data['dependencies'] ) ) {
-						$dependencies = array_values( array_unique( array_merge( $dependencies, $asset_data['dependencies'] ) ) );
+						$dependencies = array_values(
+							array_unique( array_merge( $dependencies, $asset_data['dependencies'] ) )
+						);
 					}
 				}
 
@@ -162,7 +165,13 @@ final class AdminAssets {
 					$dependencies[] = 'wp-i18n';
 				}
 
-				wp_enqueue_script( $handle, plugins_url( $asset['js'], Constants::plugin_file() ), $dependencies, $version, true );
+				wp_enqueue_script(
+					$handle,
+					plugins_url( $asset['js'], Constants::plugin_file() ),
+					$dependencies,
+					$version,
+					true
+				);
 				Constants::set_script_translations( $handle );
 
 				if ( 'upsellbay-admin' === $handle_suffix ) {
@@ -170,11 +179,21 @@ final class AdminAssets {
 					$script_data      = [
 						'rest_url'           => get_rest_url( null, '/' ),
 						'nonce'              => wp_create_nonce( 'wp_rest' ),
-						'currency_symbol'    => function_exists( 'get_woocommerce_currency_symbol' ) ? get_woocommerce_currency_symbol() : '$',
-						'currency_position'  => function_exists( 'get_option' ) ? (string) get_option( 'woocommerce_currency_pos', 'left' ) : 'left',
-						'decimal_separator'  => function_exists( 'get_option' ) ? (string) get_option( 'woocommerce_price_decimal_sep', '.' ) : '.',
-						'thousand_separator' => function_exists( 'get_option' ) ? (string) get_option( 'woocommerce_price_thousand_sep', ',' ) : ',',
-						'price_decimals'     => function_exists( 'wc_get_price_decimals' ) ? (int) wc_get_price_decimals() : 2,
+						'currency_symbol'    => function_exists( 'get_woocommerce_currency_symbol' )
+							? get_woocommerce_currency_symbol()
+							: '$',
+						'currency_position'  => function_exists( 'get_option' )
+							? (string) get_option( 'woocommerce_currency_pos', 'left' )
+							: 'left',
+						'decimal_separator'  => function_exists( 'get_option' )
+							? (string) get_option( 'woocommerce_price_decimal_sep', '.' )
+							: '.',
+						'thousand_separator' => function_exists( 'get_option' )
+							? (string) get_option( 'woocommerce_price_thousand_sep', ',' )
+							: ',',
+						'price_decimals'     => function_exists( 'wc_get_price_decimals' )
+							? (int) wc_get_price_decimals()
+							: 2,
 						'rule_definitions'   => $rule_definitions->admin_config(),
 					];
 
@@ -229,7 +248,8 @@ final class AdminAssets {
 		wp_enqueue_script( 'jquery-tiptip' );
 		wp_add_inline_script(
 			'jquery-tiptip',
-			"jQuery( function( $ ) { if ( $.fn.tipTip ) { $( '.upsellbay-admin .woocommerce-help-tip' ).tipTip( { attribute: 'data-tip', fadeIn: 50, fadeOut: 50, delay: 200 } ); } } );"
+			'jQuery( function( $ ) { if ( $.fn.tipTip ) { '
+				. "$( '.upsellbay-admin .woocommerce-help-tip' ).tipTip( { attribute: 'data-tip', fadeIn: 50, fadeOut: 50, delay: 200 } ); } } );"
 		);
 	}
 

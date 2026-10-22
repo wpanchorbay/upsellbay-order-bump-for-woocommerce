@@ -61,9 +61,23 @@ final class AdminPageRegistrar {
 	 * @param array<string, callable> $callbacks       Page callbacks.
 	 */
 	public function __construct( ?callable $add_submenu_page = null, array $callbacks = [] ) {
-		$this->add_submenu_page = $add_submenu_page ?? static function ( string $parent_slug, string $page_title, string $menu_title, string $capability, string $menu_slug, callable $callback ): string {
+		$this->add_submenu_page = $add_submenu_page ?? static function (
+			string $parent_slug,
+			string $page_title,
+			string $menu_title,
+			string $capability,
+			string $menu_slug,
+			callable $callback
+		): string {
 			if ( function_exists( 'add_submenu_page' ) ) {
-				return (string) add_submenu_page( $parent_slug, $page_title, $menu_title, $capability, $menu_slug, $callback );
+				return (string) add_submenu_page(
+					$parent_slug,
+					$page_title,
+					$menu_title,
+					$capability,
+					$menu_slug,
+					$callback
+				);
 			}
 
 			return 'woocommerce_page_' . $menu_slug;
@@ -143,7 +157,8 @@ final class AdminPageRegistrar {
 	 * @since 1.0.0
 	 */
 	public function render_placeholder(): void {
-		echo '<div class="wrap"><h1>' . esc_html__( 'UpsellBay', 'upsellbay-order-bump-for-woocommerce' ) . '</h1></div>';
+		echo '<div class="wrap"><h1>' . esc_html__( 'UpsellBay', 'upsellbay-order-bump-for-woocommerce' )
+			. '</h1></div>';
 	}
 
 	/**

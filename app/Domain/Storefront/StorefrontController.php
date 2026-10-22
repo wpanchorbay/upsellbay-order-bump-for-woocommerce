@@ -67,7 +67,12 @@ final class StorefrontController {
 	 * @param CartSession       $session  Cart session.
 	 * @param Settings          $settings Plugin settings.
 	 */
-	public function __construct( OfferRepository $offers, PlacementRenderer $renderer, CartSession $session, Settings $settings ) {
+	public function __construct(
+		OfferRepository $offers,
+		PlacementRenderer $renderer,
+		CartSession $session,
+		Settings $settings
+	) {
 		$this->offers   = $offers;
 		$this->renderer = $renderer;
 		$this->session  = $session;
@@ -200,8 +205,14 @@ final class StorefrontController {
 				$product_id = (int) ( $cart_item['product_id'] ?? 0 );
 				if ( $product_id > 0 ) {
 					$context['cart_product_ids'][] = $product_id;
-					$context['cart_category_ids']  = array_merge( $context['cart_category_ids'], $this->product_term_ids( $product_id, 'product_cat' ) );
-					$context['cart_tag_ids']       = array_merge( $context['cart_tag_ids'], $this->product_term_ids( $product_id, 'product_tag' ) );
+					$context['cart_category_ids']  = array_merge(
+						$context['cart_category_ids'],
+						$this->product_term_ids( $product_id, 'product_cat' )
+					);
+					$context['cart_tag_ids']       = array_merge(
+						$context['cart_tag_ids'],
+						$this->product_term_ids( $product_id, 'product_tag' )
+					);
 				}
 			}
 		}
@@ -214,13 +225,21 @@ final class StorefrontController {
 		if ( function_exists( 'get_current_user_id' ) ) {
 			$customer_id = get_current_user_id();
 			if ( $customer_id > 0 ) {
-				$context['customer_order_count']    = function_exists( 'wc_get_customer_order_count' ) ? wc_get_customer_order_count( $customer_id ) : 0;
-				$context['customer_lifetime_spend'] = function_exists( 'wc_get_customer_total_spent' ) ? wc_get_customer_total_spent( $customer_id ) : '0';
+				$context['customer_order_count']    = function_exists( 'wc_get_customer_order_count' )
+					? wc_get_customer_order_count( $customer_id )
+					: 0;
+				$context['customer_lifetime_spend'] = function_exists( 'wc_get_customer_total_spent' )
+					? wc_get_customer_total_spent( $customer_id )
+					: '0';
 			}
 		}
 
 		// Merchant previews should remain inspectable even after a local dismiss action.
-		if ( true === $context['is_preview'] || ( function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ) ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown
+		if (
+			true === $context['is_preview']
+			// phpcs:ignore WordPress.WP.Capabilities.Unknown
+			|| ( function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ) )
+		) {
 			$context['dismissed_offer_ids'] = [];
 		}
 
@@ -349,8 +368,10 @@ final class StorefrontController {
 		$css .= '--upsellbay-accent-text:' . esc_attr( $text_color ) . ';}';
 
 		if ( 'outline' === $button_style ) {
-			$css .= '.upsellbay-offer .upsellbay-offer__button{background:transparent;color:var(--upsellbay-text);border:1px solid var(--upsellbay-accent);}';
-			$css .= '.upsellbay-offer .upsellbay-offer__button:hover,.upsellbay-offer .upsellbay-offer__button:focus{background:var(--upsellbay-accent);color:var(--upsellbay-accent-text);}';
+			$css .= '.upsellbay-offer .upsellbay-offer__button{background:transparent;color:var(--upsellbay-text);'
+				. 'border:1px solid var(--upsellbay-accent);}';
+			$css .= '.upsellbay-offer .upsellbay-offer__button:hover,.upsellbay-offer .upsellbay-offer__button:focus{'
+				. 'background:var(--upsellbay-accent);color:var(--upsellbay-accent-text);}';
 		}
 
 		wp_add_inline_style( $handle, $css );
@@ -376,7 +397,8 @@ final class StorefrontController {
 	 */
 	public function add_token_fragment( array $fragments ): array {
 		$token                                     = $this->session->ensure_token();
-		$fragments['div#upsellbay-token-fragment'] = '<div id="upsellbay-token-fragment" data-token="' . esc_attr( $token ) . '" style="display:none;"></div>';
+		$fragments['div#upsellbay-token-fragment'] = '<div id="upsellbay-token-fragment" data-token="'
+			. esc_attr( $token ) . '" style="display:none;"></div>';
 		return $fragments;
 	}
 }

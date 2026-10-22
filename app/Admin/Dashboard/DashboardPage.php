@@ -55,29 +55,74 @@ final class DashboardPage {
 		$data = $this->summary->data();
 
 		if ( 0 === (int) $data['active_offers'] ) {
-			echo '<div class="upsellbay-onboarding-panel" style="background: #fff; border: 1px solid #c3c4c7; padding: 30px; text-align: center; margin-bottom: 24px; border-radius: 4px;">';
-			echo '<h2 style="margin-top: 0;">' . esc_html__( 'Welcome to UpsellBay!', 'upsellbay-order-bump-for-woocommerce' ) . '</h2>';
-			echo '<p style="font-size: 16px; color: #50575e; max-width: 600px; margin: 0 auto 20px;">' . esc_html__( 'Increase your average order value (AOV) instantly by creating your first highly-targeted upsell offer.', 'upsellbay-order-bump-for-woocommerce' ) . '</p>';
-			echo '<a href="' . esc_url( 'admin.php?page=upsellbay&tab=offers&action=add' ) . '" class="button button-primary button-hero">' . esc_html__( 'Create your first offer', 'upsellbay-order-bump-for-woocommerce' ) . '</a>';
+			echo '<div class="upsellbay-onboarding-panel" style="background: #fff; border: 1px solid #c3c4c7; padding: 30px; '
+				. 'text-align: center; margin-bottom: 24px; border-radius: 4px;">';
+			echo '<h2 style="margin-top: 0;">'
+				. esc_html__( 'Welcome to UpsellBay!', 'upsellbay-order-bump-for-woocommerce' ) . '</h2>';
+			echo '<p style="font-size: 16px; color: #50575e; max-width: 600px; margin: 0 auto 20px;">'
+				. esc_html__(
+					'Increase your average order value (AOV) instantly by creating your first highly-targeted upsell offer.',
+					'upsellbay-order-bump-for-woocommerce'
+				)
+				. '</p>';
+			echo '<a href="' . esc_url( 'admin.php?page=upsellbay&tab=offers&action=add' )
+				. '" class="button button-primary button-hero">'
+				. esc_html__( 'Create your first offer', 'upsellbay-order-bump-for-woocommerce' ) . '</a>';
 			echo '</div>';
 		}
 
 		echo '<div class="upsellbay-overview-header">';
-		echo '<h3 class="upsellbay-overview-title">' . esc_html__( 'Store offer status', 'upsellbay-order-bump-for-woocommerce' ) . '</h3>';
+		echo '<h3 class="upsellbay-overview-title">'
+			. esc_html__( 'Store offer status', 'upsellbay-order-bump-for-woocommerce' ) . '</h3>';
 		echo '</div>';
 		echo '<div class="upsellbay-card-grid upsellbay-card-grid--metrics">';
-		$this->summary_item( __( 'Offers enabled', 'upsellbay-order-bump-for-woocommerce' ), true === $data['enabled'] ? __( 'Yes', 'upsellbay-order-bump-for-woocommerce' ) : __( 'No', 'upsellbay-order-bump-for-woocommerce' ), __( 'Whether live eligible offers are allowed to render on enabled placements.', 'upsellbay-order-bump-for-woocommerce' ) );
-		$this->summary_item( __( 'Test mode', 'upsellbay-order-bump-for-woocommerce' ), true === $data['test_mode'] ? __( 'On', 'upsellbay-order-bump-for-woocommerce' ) : __( 'Off', 'upsellbay-order-bump-for-woocommerce' ), __( 'Admin-only preview mode for checking offers before shoppers see them.', 'upsellbay-order-bump-for-woocommerce' ) );
-		$this->summary_item( __( 'Active offers', 'upsellbay-order-bump-for-woocommerce' ), (string) $data['active_offers'], __( 'Published offers currently marked active in UpsellBay.', 'upsellbay-order-bump-for-woocommerce' ) );
+		$this->summary_item(
+			__( 'Offers enabled', 'upsellbay-order-bump-for-woocommerce' ),
+			true === $data['enabled']
+				? __( 'Yes', 'upsellbay-order-bump-for-woocommerce' )
+				: __( 'No', 'upsellbay-order-bump-for-woocommerce' ),
+			__(
+				'Whether live eligible offers are allowed to render on enabled placements.',
+				'upsellbay-order-bump-for-woocommerce'
+			)
+		);
+		$this->summary_item(
+			__( 'Test mode', 'upsellbay-order-bump-for-woocommerce' ),
+			true === $data['test_mode']
+				? __( 'On', 'upsellbay-order-bump-for-woocommerce' )
+				: __( 'Off', 'upsellbay-order-bump-for-woocommerce' ),
+			__(
+				'Admin-only preview mode for checking offers before shoppers see them.',
+				'upsellbay-order-bump-for-woocommerce'
+			)
+		);
+		$this->summary_item(
+			__( 'Active offers', 'upsellbay-order-bump-for-woocommerce' ),
+			(string) $data['active_offers'],
+			__( 'Published offers currently marked active in UpsellBay.', 'upsellbay-order-bump-for-woocommerce' )
+		);
 		echo '</div>';
 
 		echo '<div class="upsellbay-overview-header">';
-		echo '<h3 class="upsellbay-overview-title">' . esc_html__( 'Lifetime performance', 'upsellbay-order-bump-for-woocommerce' ) . '</h3>';
+		echo '<h3 class="upsellbay-overview-title">'
+			. esc_html__( 'Lifetime performance', 'upsellbay-order-bump-for-woocommerce' ) . '</h3>';
 		echo '</div>';
 		echo '<div class="upsellbay-card-grid upsellbay-card-grid--metrics">';
-		$this->summary_item( __( 'Views', 'upsellbay-order-bump-for-woocommerce' ), (string) $data['views'], __( 'Total offer render events across all offers.', 'upsellbay-order-bump-for-woocommerce' ) );
-		$this->summary_item( __( 'Accepts', 'upsellbay-order-bump-for-woocommerce' ), (string) $data['accepts'], __( 'Total accepted offers across all offers.', 'upsellbay-order-bump-for-woocommerce' ) );
-		$this->summary_item( __( 'Dismissals', 'upsellbay-order-bump-for-woocommerce' ), (string) $data['dismissals'], __( 'Total dismissed offers across all offers.', 'upsellbay-order-bump-for-woocommerce' ) );
+		$this->summary_item(
+			__( 'Views', 'upsellbay-order-bump-for-woocommerce' ),
+			(string) $data['views'],
+			__( 'Total offer render events across all offers.', 'upsellbay-order-bump-for-woocommerce' )
+		);
+		$this->summary_item(
+			__( 'Accepts', 'upsellbay-order-bump-for-woocommerce' ),
+			(string) $data['accepts'],
+			__( 'Total accepted offers across all offers.', 'upsellbay-order-bump-for-woocommerce' )
+		);
+		$this->summary_item(
+			__( 'Dismissals', 'upsellbay-order-bump-for-woocommerce' ),
+			(string) $data['dismissals'],
+			__( 'Total dismissed offers across all offers.', 'upsellbay-order-bump-for-woocommerce' )
+		);
 		echo '</div>';
 
 		/**

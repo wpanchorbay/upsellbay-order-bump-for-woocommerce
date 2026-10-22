@@ -77,7 +77,13 @@ final class AdminTab {
 	 * @param callable|null $prepare_callback Optional pre-render callback.
 	 * @param bool          $show_in_nav      Whether to show in the navigation bar.
 	 */
-	public function __construct( string $id, string $label, callable $render_callback, ?callable $prepare_callback = null, bool $show_in_nav = true ) {
+	public function __construct(
+		string $id,
+		string $label,
+		callable $render_callback,
+		?callable $prepare_callback = null,
+		bool $show_in_nav = true
+	) {
 		$this->id               = $this->sanitize_id( $id );
 		$this->label            = $label;
 		$this->render_callback  = $render_callback;

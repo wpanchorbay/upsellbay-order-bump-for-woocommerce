@@ -100,7 +100,9 @@ final class Settings {
 		$all     = $this->all();
 		$default = $this->defaults()['placement_max_display'][ $placement ] ?? 1;
 
-		return isset( $all['placement_max_display'][ $placement ] ) ? max( 1, (int) $all['placement_max_display'][ $placement ] ) : $default;
+		return isset( $all['placement_max_display'][ $placement ] )
+			? max( 1, (int) $all['placement_max_display'][ $placement ] )
+			: $default;
 	}
 
 	/**
@@ -127,7 +129,9 @@ final class Settings {
 		}
 
 		if ( true === ( $settings['test_mode'] ?? false ) ) {
-			return function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
+			return function_exists( 'current_user_can' )
+				// phpcs:ignore WordPress.WP.Capabilities.Unknown
+				&& current_user_can( 'manage_woocommerce' );
 		}
 
 		return true;
@@ -230,7 +234,9 @@ final class Settings {
 
 		$max_display = [];
 		foreach ( $defaults['placement_max_display'] as $key => $default ) {
-			$val                 = isset( $settings['placement_max_display'][ $key ] ) ? (int) $settings['placement_max_display'][ $key ] : $default;
+			$val                 = isset( $settings['placement_max_display'][ $key ] )
+				? (int) $settings['placement_max_display'][ $key ]
+				: $default;
 			$max_display[ $key ] = max( 1, $val );
 		}
 		$settings['placement_max_display'] = $max_display;
@@ -239,12 +245,18 @@ final class Settings {
 		// re-validated here rather than trusting whatever wrote the option
 		// (WP-CLI, a migration, or an extension saving through the settings hook).
 		$tokens       = is_array( $settings['style_tokens'] ?? null ) ? $settings['style_tokens'] : [];
-		$accent       = isset( $tokens['accent_color'] ) ? (string) $tokens['accent_color'] : self::DEFAULT_ACCENT_COLOR;
-		$accent_valid = function_exists( 'sanitize_hex_color' ) ? sanitize_hex_color( $accent ) : ( preg_match( '/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $accent ) ? $accent : null );
+		$accent       = isset( $tokens['accent_color'] )
+			? (string) $tokens['accent_color']
+			: self::DEFAULT_ACCENT_COLOR;
+		$accent_valid = function_exists( 'sanitize_hex_color' )
+			? sanitize_hex_color( $accent )
+			: ( preg_match( '/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $accent ) ? $accent : null );
 		$button_style = isset( $tokens['button_style'] ) ? (string) $tokens['button_style'] : 'theme';
 
 		$settings['style_tokens'] = [
-			'accent_color' => ( is_string( $accent_valid ) && '' !== $accent_valid ) ? $accent_valid : self::DEFAULT_ACCENT_COLOR,
+			'accent_color' => ( is_string( $accent_valid ) && '' !== $accent_valid )
+				? $accent_valid
+				: self::DEFAULT_ACCENT_COLOR,
 			'button_style' => in_array( $button_style, [ 'theme', 'outline' ], true ) ? $button_style : 'theme',
 		];
 

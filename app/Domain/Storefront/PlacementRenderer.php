@@ -75,7 +75,12 @@ final class PlacementRenderer {
 	 * @param OfferRepository|null                  $repository   Offer repository for counter increments.
 	 * @param callable|null                         $date_provider Store-date callback.
 	 */
-	public function __construct( OfferPrioritizer $prioritizer, array $renderers, ?OfferRepository $repository = null, ?callable $date_provider = null ) {
+	public function __construct(
+		OfferPrioritizer $prioritizer,
+		array $renderers,
+		?OfferRepository $repository = null,
+		?callable $date_provider = null
+	) {
 		$this->prioritizer   = $prioritizer;
 		$this->renderers     = $renderers;
 		$this->repository    = $repository;

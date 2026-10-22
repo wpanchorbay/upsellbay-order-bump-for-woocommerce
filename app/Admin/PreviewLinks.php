@@ -57,12 +57,17 @@ final class PreviewLinks {
 		$offer_id   = (int) ( $offer['id'] ?? 0 );
 
 		if ( 'checkout_bump' === $placement && isset( $context['checkout_url'] ) && '' !== (string) $context['checkout_url'] ) {
-			$cart_product_ids = is_array( $context['cart_product_ids'] ?? null ) ? array_map( 'intval', $context['cart_product_ids'] ) : [];
+			$cart_product_ids = is_array( $context['cart_product_ids'] ?? null )
+				? array_map( 'intval', $context['cart_product_ids'] )
+				: [];
 			if ( [] === $cart_product_ids ) {
 				return [
 					'available' => false,
 					'url'       => '',
-					'message'   => __( 'Checkout preview requires at least one item in the cart before the bump area can render.', 'upsellbay-order-bump-for-woocommerce' ),
+					'message'   => __(
+						'Checkout preview requires at least one item in the cart before the bump area can render.',
+						'upsellbay-order-bump-for-woocommerce'
+					),
 				];
 			}
 
@@ -70,7 +75,10 @@ final class PreviewLinks {
 				return [
 					'available' => false,
 					'url'       => '',
-					'message'   => __( 'Checkout preview is unavailable because the offered product is already in the cart and the bump would be hidden.', 'upsellbay-order-bump-for-woocommerce' ),
+					'message'   => __(
+						'Checkout preview is unavailable because the offered product is already in the cart and the bump would be hidden.',
+						'upsellbay-order-bump-for-woocommerce'
+					),
 				];
 			}
 
@@ -80,7 +88,10 @@ final class PreviewLinks {
 		$fallback = [
 			'available' => false,
 			'url'       => '',
-			'message'   => __( 'Preview is unavailable until the placement has enough context, such as a product URL or saved test order.', 'upsellbay-order-bump-for-woocommerce' ),
+			'message'   => __(
+				'Preview is unavailable until the placement has enough context, such as a product URL or saved test order.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
 		];
 
 		/**
@@ -113,8 +124,12 @@ final class PreviewLinks {
 
 		return [
 			'available' => true,
-			'url'       => $url . $separator . 'upsellbay_preview=1&offer_id=' . $offer_id . '&placement=' . rawurlencode( $placement ),
-			'message'   => __( 'Open this as an admin while test mode is enabled.', 'upsellbay-order-bump-for-woocommerce' ),
+			'url'       => $url . $separator . 'upsellbay_preview=1&offer_id=' . $offer_id . '&placement='
+				. rawurlencode( $placement ),
+			'message'   => __(
+				'Open this as an admin while test mode is enabled.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
 		];
 	}
 }

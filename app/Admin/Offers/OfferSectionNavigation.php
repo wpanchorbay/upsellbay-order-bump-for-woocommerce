@@ -32,7 +32,8 @@ final class OfferSectionNavigation {
 		$sections = $this->sections();
 		$last_key = array_key_last( $sections );
 
-		echo '<ul id="upsellbay-offers-section-menu" class="subsubsub upsellbay-offers-section-menu" aria-label="' . esc_attr__( 'Offer sections', 'upsellbay-order-bump-for-woocommerce' ) . '">';
+		echo '<ul id="upsellbay-offers-section-menu" class="subsubsub upsellbay-offers-section-menu" aria-label="'
+			. esc_attr__( 'Offer sections', 'upsellbay-order-bump-for-woocommerce' ) . '">';
 		foreach ( $sections as $section_id => $section ) {
 			$is_active = $section_id === $active_section;
 			echo '<li><a href="' . esc_url( $section['url'] ) . '"';

@@ -159,9 +159,15 @@ final class RuleDefinitions {
 	 */
 	public function stock_statuses(): array {
 		return [
-			'instock'     => function_exists( '__' ) ? __( 'In stock', 'upsellbay-order-bump-for-woocommerce' ) : 'In stock',
-			'outofstock'  => function_exists( '__' ) ? __( 'Out of stock', 'upsellbay-order-bump-for-woocommerce' ) : 'Out of stock',
-			'onbackorder' => function_exists( '__' ) ? __( 'On backorder', 'upsellbay-order-bump-for-woocommerce' ) : 'On backorder',
+			'instock'     => function_exists( '__' )
+				? __( 'In stock', 'upsellbay-order-bump-for-woocommerce' )
+				: 'In stock',
+			'outofstock'  => function_exists( '__' )
+				? __( 'Out of stock', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Out of stock',
+			'onbackorder' => function_exists( '__' )
+				? __( 'On backorder', 'upsellbay-order-bump-for-woocommerce' )
+				: 'On backorder',
 		];
 	}
 
@@ -295,14 +301,28 @@ final class RuleDefinitions {
 	 */
 	private function operator_label( string $operator ): string {
 		return match ( $operator ) {
-			'contains' => function_exists( '__' ) ? __( 'Contains', 'upsellbay-order-bump-for-woocommerce' ) : 'Contains',
-			'not_in'   => function_exists( '__' ) ? __( 'Does not contain', 'upsellbay-order-bump-for-woocommerce' ) : 'Does not contain',
+			'contains' => function_exists( '__' )
+				? __( 'Contains', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Contains',
+			'not_in'   => function_exists( '__' )
+				? __( 'Does not contain', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Does not contain',
 			'eq'       => function_exists( '__' ) ? __( 'Equals', 'upsellbay-order-bump-for-woocommerce' ) : 'Equals',
-			'neq'      => function_exists( '__' ) ? __( 'Does not equal', 'upsellbay-order-bump-for-woocommerce' ) : 'Does not equal',
-			'gt'       => function_exists( '__' ) ? __( 'Greater than', 'upsellbay-order-bump-for-woocommerce' ) : 'Greater than',
-			'gte'      => function_exists( '__' ) ? __( 'Greater than or equal to', 'upsellbay-order-bump-for-woocommerce' ) : 'Greater than or equal to',
-			'lt'       => function_exists( '__' ) ? __( 'Less than', 'upsellbay-order-bump-for-woocommerce' ) : 'Less than',
-			'lte'      => function_exists( '__' ) ? __( 'Less than or equal to', 'upsellbay-order-bump-for-woocommerce' ) : 'Less than or equal to',
+			'neq'      => function_exists( '__' )
+				? __( 'Does not equal', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Does not equal',
+			'gt'       => function_exists( '__' )
+				? __( 'Greater than', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Greater than',
+			'gte'      => function_exists( '__' )
+				? __( 'Greater than or equal to', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Greater than or equal to',
+			'lt'       => function_exists( '__' )
+				? __( 'Less than', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Less than',
+			'lte'      => function_exists( '__' )
+				? __( 'Less than or equal to', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Less than or equal to',
 			default    => $operator,
 		};
 	}
@@ -314,16 +334,36 @@ final class RuleDefinitions {
 	 */
 	private function rule_label( string $type ): string {
 		return match ( $type ) {
-			'cart_product'               => function_exists( '__' ) ? __( 'Cart contains product', 'upsellbay-order-bump-for-woocommerce' ) : 'Cart contains product',
-			'cart_category'              => function_exists( '__' ) ? __( 'Cart contains category', 'upsellbay-order-bump-for-woocommerce' ) : 'Cart contains category',
-			'cart_tag'                   => function_exists( '__' ) ? __( 'Cart contains tag', 'upsellbay-order-bump-for-woocommerce' ) : 'Cart contains tag',
-			'cart_subtotal'              => function_exists( '__' ) ? __( 'Cart subtotal is', 'upsellbay-order-bump-for-woocommerce' ) : 'Cart subtotal is',
-			'viewed_product'             => function_exists( '__' ) ? __( 'Currently viewing product', 'upsellbay-order-bump-for-woocommerce' ) : 'Currently viewing product',
-			'user_role'                  => function_exists( '__' ) ? __( 'User role is', 'upsellbay-order-bump-for-woocommerce' ) : 'User role is',
-			'customer_order_count'       => function_exists( '__' ) ? __( 'Customer order count is', 'upsellbay-order-bump-for-woocommerce' ) : 'Customer order count is',
-			'customer_lifetime_spend'    => function_exists( '__' ) ? __( 'Customer lifetime spend is', 'upsellbay-order-bump-for-woocommerce' ) : 'Customer lifetime spend is',
-			'stock_status'               => function_exists( '__' ) ? __( 'Offered product stock status is', 'upsellbay-order-bump-for-woocommerce' ) : 'Offered product stock status is',
-			'exclude_if_product_in_cart' => function_exists( '__' ) ? __( 'Exclude if cart contains product', 'upsellbay-order-bump-for-woocommerce' ) : 'Exclude if cart contains product',
+			'cart_product'               => function_exists( '__' )
+				? __( 'Cart contains product', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Cart contains product',
+			'cart_category'              => function_exists( '__' )
+				? __( 'Cart contains category', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Cart contains category',
+			'cart_tag'                   => function_exists( '__' )
+				? __( 'Cart contains tag', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Cart contains tag',
+			'cart_subtotal'              => function_exists( '__' )
+				? __( 'Cart subtotal is', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Cart subtotal is',
+			'viewed_product'             => function_exists( '__' )
+				? __( 'Currently viewing product', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Currently viewing product',
+			'user_role'                  => function_exists( '__' )
+				? __( 'User role is', 'upsellbay-order-bump-for-woocommerce' )
+				: 'User role is',
+			'customer_order_count'       => function_exists( '__' )
+				? __( 'Customer order count is', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Customer order count is',
+			'customer_lifetime_spend'    => function_exists( '__' )
+				? __( 'Customer lifetime spend is', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Customer lifetime spend is',
+			'stock_status'               => function_exists( '__' )
+				? __( 'Offered product stock status is', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Offered product stock status is',
+			'exclude_if_product_in_cart' => function_exists( '__' )
+				? __( 'Exclude if cart contains product', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Exclude if cart contains product',
 			default                      => $type,
 		};
 	}

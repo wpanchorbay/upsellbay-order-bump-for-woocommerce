@@ -96,7 +96,14 @@ final class TabFactory {
 	 * @param WizardController $wizard       Setup wizard renderer.
 	 * @param HelpPage         $help         Help renderer.
 	 */
-	public function __construct( DashboardPage $dashboard, OffersPage $offers, OfferEditPage $offer_editor, SettingsPage $settings, WizardController $wizard, HelpPage $help ) {
+	public function __construct(
+		DashboardPage $dashboard,
+		OffersPage $offers,
+		OfferEditPage $offer_editor,
+		SettingsPage $settings,
+		WizardController $wizard,
+		HelpPage $help
+	) {
 		$this->dashboard    = $dashboard;
 		$this->offers       = $offers;
 		$this->offer_editor = $offer_editor;
@@ -131,10 +138,18 @@ final class TabFactory {
 					$this->offers->render_content( $request );
 				},
 				function ( array $request ): void {
-					$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+					$method = isset( $_SERVER['REQUEST_METHOD'] )
+						? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) )
+						: '';
 					if ( 'POST' === $method && 'edit' === $this->request_key( $request['action'] ?? '' ) ) {
-						// phpcs:ignore WordPress.Security.NonceVerification.Missing
-						$result = $this->offer_editor->save( Request::sanitize( wp_unslash( $_POST ), [ '_ub_body' ], [ '_ub_rules', '_ub_placement_config' ] ) );
+						$result = $this->offer_editor->save(
+							Request::sanitize(
+								// phpcs:ignore WordPress.Security.NonceVerification.Missing
+								wp_unslash( $_POST ),
+								[ '_ub_body' ],
+								[ '_ub_rules', '_ub_placement_config' ]
+							)
+						);
 						// phpcs:ignore WordPress.Security.NonceVerification.Missing
 						$posted_offer_id = isset( $_POST['offer_id'] ) ? (int) $_POST['offer_id'] : 0;
 
@@ -146,9 +161,19 @@ final class TabFactory {
 						}
 
 						if ( true === $result['success'] ) {
-							$redirect_url = add_query_arg( 'ub_message', rawurlencode( __( 'Offer saved successfully.', 'upsellbay-order-bump-for-woocommerce' ) ), $redirect_url );
+							$redirect_url = add_query_arg(
+								'ub_message',
+								rawurlencode(
+									__( 'Offer saved successfully.', 'upsellbay-order-bump-for-woocommerce' )
+								),
+								$redirect_url
+							);
 						} else {
-							$redirect_url = add_query_arg( 'ub_error', rawurlencode( $result['message'] ), $redirect_url );
+							$redirect_url = add_query_arg(
+								'ub_error',
+								rawurlencode( $result['message'] ),
+								$redirect_url
+							);
 						}
 
 						wp_safe_redirect( $redirect_url );
@@ -169,7 +194,9 @@ final class TabFactory {
 			),
 			new AdminTab(
 				'setup',
-				$this->wizard->is_completed() ? __( 'Setup', 'upsellbay-order-bump-for-woocommerce' ) : __( 'Get started', 'upsellbay-order-bump-for-woocommerce' ),
+				$this->wizard->is_completed()
+					? __( 'Setup', 'upsellbay-order-bump-for-woocommerce' )
+					: __( 'Get started', 'upsellbay-order-bump-for-woocommerce' ),
 				function ( array $request ): void {
 					unset( $request );
 					$this->wizard->render_content();

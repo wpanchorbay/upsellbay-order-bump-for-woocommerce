@@ -77,7 +77,10 @@ final class OffersPage {
 	public function empty_state(): array {
 		return [
 			'title'   => __( 'No UpsellBay offers yet', 'upsellbay-order-bump-for-woocommerce' ),
-			'message' => __( 'Create your first checkout bump offer when you are ready to test it.', 'upsellbay-order-bump-for-woocommerce' ),
+			'message' => __(
+				'Create your first checkout bump offer when you are ready to test it.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
 			'actions' => [
 				[
 					'label' => __( 'Create offer', 'upsellbay-order-bump-for-woocommerce' ),
@@ -127,9 +130,11 @@ final class OffersPage {
 
 		if ( [] === $rows ) {
 			$empty = $this->empty_state();
-			echo '<div class="notice notice-info inline"><p><strong>' . esc_html( $empty['title'] ) . '</strong></p><p>' . esc_html( $empty['message'] ) . '</p><p>';
+			echo '<div class="notice notice-info inline"><p><strong>' . esc_html( $empty['title'] ) . '</strong></p><p>'
+				. esc_html( $empty['message'] ) . '</p><p>';
 			foreach ( $empty['actions'] as $action ) {
-				echo '<a class="button" href="' . esc_url( $action['url'] ) . '">' . esc_html( $action['label'] ) . '</a> ';
+				echo '<a class="button" href="' . esc_url( $action['url'] ) . '">' . esc_html( $action['label'] )
+					. '</a> ';
 			}
 			echo '</p></div>';
 			return;
@@ -196,15 +201,50 @@ final class OffersPage {
 		$conflicted_offers = (int) ( $overview['conflicted_offers'] ?? 0 );
 
 		echo '<div class="upsellbay-overview-header">';
-		echo '<h3 class="upsellbay-overview-title">' . esc_html__( 'Offers Overview', 'upsellbay-order-bump-for-woocommerce' ) . '</h3>';
-		echo '<p class="description">' . esc_html( $this->overview_summary_text( $total_offers, $active_offers, $paused_offers, $draft_offers ) ) . '</p>';
+		echo '<h3 class="upsellbay-overview-title">'
+			. esc_html__( 'Offers Overview', 'upsellbay-order-bump-for-woocommerce' ) . '</h3>';
+		echo '<p class="description">'
+			. esc_html( $this->overview_summary_text( $total_offers, $active_offers, $paused_offers, $draft_offers ) )
+			. '</p>';
 		echo '</div>';
 		echo '<div class="upsellbay-card-grid upsellbay-card-grid--metrics">';
-		$this->summary_item( __( 'Total offers', 'upsellbay-order-bump-for-woocommerce' ), (string) $total_offers, __( 'All published UpsellBay offers stored in the private offer library.', 'upsellbay-order-bump-for-woocommerce' ) );
-		$this->summary_item( __( 'Active offers', 'upsellbay-order-bump-for-woocommerce' ), (string) $active_offers, __( 'Offers currently eligible to render when their rules and placement match.', 'upsellbay-order-bump-for-woocommerce' ) );
-		$this->summary_item( __( 'Paused offers', 'upsellbay-order-bump-for-woocommerce' ), (string) $paused_offers, __( 'Offers saved for later but currently disabled from live rendering.', 'upsellbay-order-bump-for-woocommerce' ) );
-		$this->summary_item( __( 'Draft offers', 'upsellbay-order-bump-for-woocommerce' ), (string) $draft_offers, __( 'Unpublished or unfinished offers that are not yet live.', 'upsellbay-order-bump-for-woocommerce' ) );
-		$this->summary_item( __( 'Active offers with conflicts', 'upsellbay-order-bump-for-woocommerce' ), $this->count_or_none( $conflicted_offers ), __( 'Active offers with detected placement crowding or funnel overlap.', 'upsellbay-order-bump-for-woocommerce' ) );
+		$this->summary_item(
+			__( 'Total offers', 'upsellbay-order-bump-for-woocommerce' ),
+			(string) $total_offers,
+			__(
+				'All published UpsellBay offers stored in the private offer library.',
+				'upsellbay-order-bump-for-woocommerce'
+			)
+		);
+		$this->summary_item(
+			__( 'Active offers', 'upsellbay-order-bump-for-woocommerce' ),
+			(string) $active_offers,
+			__(
+				'Offers currently eligible to render when their rules and placement match.',
+				'upsellbay-order-bump-for-woocommerce'
+			)
+		);
+		$this->summary_item(
+			__( 'Paused offers', 'upsellbay-order-bump-for-woocommerce' ),
+			(string) $paused_offers,
+			__(
+				'Offers saved for later but currently disabled from live rendering.',
+				'upsellbay-order-bump-for-woocommerce'
+			)
+		);
+		$this->summary_item(
+			__( 'Draft offers', 'upsellbay-order-bump-for-woocommerce' ),
+			(string) $draft_offers,
+			__( 'Unpublished or unfinished offers that are not yet live.', 'upsellbay-order-bump-for-woocommerce' )
+		);
+		$this->summary_item(
+			__( 'Active offers with conflicts', 'upsellbay-order-bump-for-woocommerce' ),
+			$this->count_or_none( $conflicted_offers ),
+			__(
+				'Active offers with detected placement crowding or funnel overlap.',
+				'upsellbay-order-bump-for-woocommerce'
+			)
+		);
 		echo '</div>';
 	}
 
@@ -220,7 +260,10 @@ final class OffersPage {
 	 */
 	private function overview_summary_text( int $total_offers, int $active_offers, int $paused_offers, int $draft_offers ): string {
 		/* translators: 1: total offers, 2: active offers, 3: paused offers, 4: draft offers. */
-		$message = __( '%1$d total offers: %2$d active, %3$d paused, %4$d draft.', 'upsellbay-order-bump-for-woocommerce' );
+		$message = __(
+			'%1$d total offers: %2$d active, %3$d paused, %4$d draft.',
+			'upsellbay-order-bump-for-woocommerce'
+		);
 
 		return sprintf(
 			$message,
@@ -258,7 +301,10 @@ final class OffersPage {
 	private function summary_item( string $label, string $value, string $help = '' ): void {
 		echo '<div class="upsellbay-metric-card">';
 		if ( '' !== $help ) {
-			echo '<span class="upsellbay-metric-card__help">' . $this->help_tip( $help ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- help_tip() returns escaped WooCommerce help markup.
+			echo '<span class="upsellbay-metric-card__help">'
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- help_tip() returns escaped WooCommerce help markup.
+				. $this->help_tip( $help )
+				. '</span>';
 		}
 		echo '<span class="upsellbay-metric-card__value">' . esc_html( $value ) . '</span>';
 		echo '<span class="upsellbay-metric-card__label">' . esc_html( $label ) . '</span>';
@@ -316,21 +362,38 @@ final class OffersPage {
 		echo '<div class="tablenav top" style="padding-bottom: 10px;">';
 
 		echo '<div class="alignleft actions">';
-		$this->select_filter( 'placement', __( 'All placements', 'upsellbay-order-bump-for-woocommerce' ), $this->placement_options(), (string) $filters['placement'] );
-		$this->select_filter( 'status', __( 'All statuses', 'upsellbay-order-bump-for-woocommerce' ), $this->status_options(), (string) $filters['status'] );
-		echo '<button type="submit" class="button">' . esc_html__( 'Filter', 'upsellbay-order-bump-for-woocommerce' ) . '</button>';
+		$this->select_filter(
+			'placement',
+			__( 'All placements', 'upsellbay-order-bump-for-woocommerce' ),
+			$this->placement_options(),
+			(string) $filters['placement']
+		);
+		$this->select_filter(
+			'status',
+			__( 'All statuses', 'upsellbay-order-bump-for-woocommerce' ),
+			$this->status_options(),
+			(string) $filters['status']
+		);
+		echo '<button type="submit" class="button">' . esc_html__( 'Filter', 'upsellbay-order-bump-for-woocommerce' )
+			. '</button>';
 
-		$has_active_filters = '' !== (string) $filters['placement'] || '' !== (string) $filters['status'] || '' !== (string) $filters['search'];
+		$has_active_filters = '' !== (string) $filters['placement']
+			|| '' !== (string) $filters['status']
+			|| '' !== (string) $filters['search'];
 		if ( $has_active_filters ) {
-			echo ' <a href="' . esc_url( admin_url( 'admin.php?page=upsellbay&tab=offers' ) ) . '" class="button">' . esc_html__( 'Clear', 'upsellbay-order-bump-for-woocommerce' ) . '</a>';
+			echo ' <a href="' . esc_url( admin_url( 'admin.php?page=upsellbay&tab=offers' ) ) . '" class="button">'
+				. esc_html__( 'Clear', 'upsellbay-order-bump-for-woocommerce' ) . '</a>';
 		}
 
 		echo '</div>';
 
 		echo '<div class="alignright actions">';
-		echo '<label class="screen-reader-text" for="upsellbay-offer-search-input">' . esc_html__( 'Search offers', 'upsellbay-order-bump-for-woocommerce' ) . '</label>';
-		echo '<input type="search" id="upsellbay-offer-search-input" name="s" value="' . esc_attr( (string) $filters['search'] ) . '"> ';
-		echo '<button type="submit" class="button">' . esc_html__( 'Search offers', 'upsellbay-order-bump-for-woocommerce' ) . '</button>';
+		echo '<label class="screen-reader-text" for="upsellbay-offer-search-input">'
+			. esc_html__( 'Search offers', 'upsellbay-order-bump-for-woocommerce' ) . '</label>';
+		echo '<input type="search" id="upsellbay-offer-search-input" name="s" value="'
+			. esc_attr( (string) $filters['search'] ) . '"> ';
+		echo '<button type="submit" class="button">'
+			. esc_html__( 'Search offers', 'upsellbay-order-bump-for-woocommerce' ) . '</button>';
 		echo '</div>';
 
 		echo '<br class="clear"></div>';
@@ -348,11 +411,13 @@ final class OffersPage {
 	 * @param string                $current Current value.
 	 */
 	private function select_filter( string $name, string $all, array $options, string $current ): void {
-		echo '<label class="screen-reader-text" for="upsellbay-filter-' . esc_attr( $name ) . '">' . esc_html( $all ) . '</label>';
+		echo '<label class="screen-reader-text" for="upsellbay-filter-' . esc_attr( $name ) . '">' . esc_html( $all )
+			. '</label>';
 		echo '<select id="upsellbay-filter-' . esc_attr( $name ) . '" name="' . esc_attr( $name ) . '">';
 		echo '<option value="">' . esc_html( $all ) . '</option>';
 		foreach ( $options as $value => $label ) {
-			echo '<option value="' . esc_attr( $value ) . '"' . selected( $current, $value, false ) . '>' . esc_html( $label ) . '</option>';
+			echo '<option value="' . esc_attr( $value ) . '"' . selected( $current, $value, false ) . '>'
+				. esc_html( $label ) . '</option>';
 		}
 		echo '</select> ';
 	}
@@ -415,18 +480,35 @@ final class OffersPage {
 	private function render_column_cell( string $column, array $row ): void {
 		if ( 'title' === $column ) {
 			$edit_url   = 'admin.php?page=upsellbay&tab=offers&action=edit&offer_id=' . (int) $row['id'];
-			$delete_url = wp_nonce_url( admin_url( 'admin-post.php?action=upsellbay_delete_offer&offer_id=' . (int) $row['id'] ), 'upsellbay_delete_offer' );
+			$delete_url = wp_nonce_url(
+				admin_url( 'admin-post.php?action=upsellbay_delete_offer&offer_id=' . (int) $row['id'] ),
+				'upsellbay_delete_offer'
+			);
 
 			echo '<strong>' . esc_html( (string) $row['title'] ) . '</strong><div class="row-actions">';
-			echo '<span><a href="' . esc_url( $edit_url ) . '">' . esc_html__( 'Edit', 'upsellbay-order-bump-for-woocommerce' ) . '</a> | </span>';
+			echo '<span><a href="' . esc_url( $edit_url ) . '">'
+				. esc_html__( 'Edit', 'upsellbay-order-bump-for-woocommerce' ) . '</a> | </span>';
 
 			if ( isset( $row['preview_url'] ) && '' !== $row['preview_url'] ) {
-				echo '<span class="view"><a href="' . esc_url( $row['preview_url'] ) . '" target="_blank" title="' . esc_attr( $row['preview_msg'] ) . '">' . esc_html__( 'View Live', 'upsellbay-order-bump-for-woocommerce' ) . '</a> | </span>';
+				echo '<span class="view"><a href="' . esc_url( $row['preview_url'] ) . '" target="_blank" title="'
+					. esc_attr( $row['preview_msg'] ) . '">'
+					. esc_html__( 'View Live', 'upsellbay-order-bump-for-woocommerce' ) . '</a> | </span>';
 			} else {
-				echo '<span class="view"><span style="color: #a7aaad; cursor: help;" title="' . esc_attr( $row['preview_msg'] ) . '">' . esc_html__( 'View Live', 'upsellbay-order-bump-for-woocommerce' ) . '</span> | </span>';
+				echo '<span class="view"><span style="color: #a7aaad; cursor: help;" title="'
+					. esc_attr( $row['preview_msg'] ) . '">'
+					. esc_html__( 'View Live', 'upsellbay-order-bump-for-woocommerce' ) . '</span> | </span>';
 			}
 
-			echo '<span class="trash"><a href="' . esc_url( $delete_url ) . '" class="submitdelete upsellbay-modal-trigger" data-modal-title="' . esc_attr__( 'Delete Offer', 'upsellbay-order-bump-for-woocommerce' ) . '" data-modal-message="' . esc_attr__( 'Are you sure you want to permanently delete this offer? This cannot be undone.', 'upsellbay-order-bump-for-woocommerce' ) . '" data-modal-confirm="' . esc_attr__( 'Delete', 'upsellbay-order-bump-for-woocommerce' ) . '" data-modal-cancel="' . esc_attr__( 'Cancel', 'upsellbay-order-bump-for-woocommerce' ) . '">' . esc_html__( 'Delete', 'upsellbay-order-bump-for-woocommerce' ) . '</a></span>';
+			echo '<span class="trash"><a href="' . esc_url( $delete_url )
+				. '" class="submitdelete upsellbay-modal-trigger" data-modal-title="'
+				. esc_attr__( 'Delete Offer', 'upsellbay-order-bump-for-woocommerce' ) . '" data-modal-message="'
+				. esc_attr__(
+					'Are you sure you want to permanently delete this offer? This cannot be undone.',
+					'upsellbay-order-bump-for-woocommerce'
+				)
+				. '" data-modal-confirm="' . esc_attr__( 'Delete', 'upsellbay-order-bump-for-woocommerce' )
+				. '" data-modal-cancel="' . esc_attr__( 'Cancel', 'upsellbay-order-bump-for-woocommerce' ) . '">'
+				. esc_html__( 'Delete', 'upsellbay-order-bump-for-woocommerce' ) . '</a></span>';
 			echo '</div>';
 			return;
 		}
@@ -486,18 +568,38 @@ final class OffersPage {
 			echo '<span class="tablenav-pages-navspan button disabled" aria-hidden="true">&laquo;</span> ';
 			echo '<span class="tablenav-pages-navspan button disabled" aria-hidden="true">&lsaquo;</span> ';
 		} else {
-			echo '<a class="first-page button" href="' . esc_url( $this->table_url( array_merge( $filters, [ 'paged' => 1 ] ) ) ) . '"><span class="screen-reader-text">' . esc_html__( 'First page', 'upsellbay-order-bump-for-woocommerce' ) . '</span><span aria-hidden="true">&laquo;</span></a> ';
-			echo '<a class="prev-page button" href="' . esc_url( $this->table_url( array_merge( $filters, [ 'paged' => max( 1, $current - 1 ) ] ) ) ) . '"><span class="screen-reader-text">' . esc_html__( 'Previous page', 'upsellbay-order-bump-for-woocommerce' ) . '</span><span aria-hidden="true">&lsaquo;</span></a> ';
+			echo '<a class="first-page button" href="'
+				. esc_url( $this->table_url( array_merge( $filters, [ 'paged' => 1 ] ) ) )
+				. '"><span class="screen-reader-text">'
+				. esc_html__( 'First page', 'upsellbay-order-bump-for-woocommerce' )
+				. '</span><span aria-hidden="true">&laquo;</span></a> ';
+			echo '<a class="prev-page button" href="'
+				. esc_url( $this->table_url( array_merge( $filters, [ 'paged' => max( 1, $current - 1 ) ] ) ) )
+				. '"><span class="screen-reader-text">'
+				. esc_html__( 'Previous page', 'upsellbay-order-bump-for-woocommerce' )
+				. '</span><span aria-hidden="true">&lsaquo;</span></a> ';
 		}
 
-		echo '<span class="paging-input">' . esc_html( (string) $current ) . ' ' . esc_html__( 'of', 'upsellbay-order-bump-for-woocommerce' ) . ' <span class="total-pages">' . esc_html( (string) $total_pages ) . '</span></span> ';
+		echo '<span class="paging-input">' . esc_html( (string) $current ) . ' '
+			. esc_html__( 'of', 'upsellbay-order-bump-for-woocommerce' ) . ' <span class="total-pages">'
+			. esc_html( (string) $total_pages ) . '</span></span> ';
 
 		if ( $current >= $total_pages ) {
 			echo '<span class="tablenav-pages-navspan button disabled" aria-hidden="true">&rsaquo;</span> ';
 			echo '<span class="tablenav-pages-navspan button disabled" aria-hidden="true">&raquo;</span>';
 		} else {
-			echo '<a class="next-page button" href="' . esc_url( $this->table_url( array_merge( $filters, [ 'paged' => min( $total_pages, $current + 1 ) ] ) ) ) . '"><span class="screen-reader-text">' . esc_html__( 'Next page', 'upsellbay-order-bump-for-woocommerce' ) . '</span><span aria-hidden="true">&rsaquo;</span></a> ';
-			echo '<a class="last-page button" href="' . esc_url( $this->table_url( array_merge( $filters, [ 'paged' => $total_pages ] ) ) ) . '"><span class="screen-reader-text">' . esc_html__( 'Last page', 'upsellbay-order-bump-for-woocommerce' ) . '</span><span aria-hidden="true">&raquo;</span></a>';
+			echo '<a class="next-page button" href="'
+				. esc_url(
+					$this->table_url( array_merge( $filters, [ 'paged' => min( $total_pages, $current + 1 ) ] ) )
+				)
+				. '"><span class="screen-reader-text">'
+				. esc_html__( 'Next page', 'upsellbay-order-bump-for-woocommerce' )
+				. '</span><span aria-hidden="true">&rsaquo;</span></a> ';
+			echo '<a class="last-page button" href="'
+				. esc_url( $this->table_url( array_merge( $filters, [ 'paged' => $total_pages ] ) ) )
+				. '"><span class="screen-reader-text">'
+				. esc_html__( 'Last page', 'upsellbay-order-bump-for-woocommerce' )
+				. '</span><span aria-hidden="true">&raquo;</span></a>';
 		}
 
 		echo '</span></div>';

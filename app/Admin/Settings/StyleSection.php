@@ -54,7 +54,10 @@ final class StyleSection extends AbstractSettingsSection {
 		$tokens = is_array( $settings['style_tokens'] ?? null ) ? $settings['style_tokens'] : [];
 
 		$button_style           = (string) ( $request['button_style'] ?? 'theme' );
-		$tokens['accent_color'] = $this->color_value( (string) ( $request['accent_color'] ?? Settings::DEFAULT_ACCENT_COLOR ), Settings::DEFAULT_ACCENT_COLOR );
+		$tokens['accent_color'] = $this->color_value(
+			(string) ( $request['accent_color'] ?? Settings::DEFAULT_ACCENT_COLOR ),
+			Settings::DEFAULT_ACCENT_COLOR
+		);
 		$tokens['button_style'] = in_array( $button_style, [ 'theme', 'outline' ], true ) ? $button_style : 'theme';
 
 		$settings['style_tokens'] = $tokens;

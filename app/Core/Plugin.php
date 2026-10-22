@@ -154,20 +154,60 @@ final class Plugin {
 	 */
 	private function register_services(): void {
 		$this->container->set( Settings::class, static fn (): Settings => new Settings() );
-		$this->container->set( Installer::class, static fn ( Container $c ): Installer => new Installer( $c->get( Settings::class ) ) );
+		$this->container->set(
+			Installer::class,
+			static fn ( Container $c ): Installer => new Installer( $c->get( Settings::class ) )
+		);
 		$this->container->set( OfferSchema::class, static fn (): OfferSchema => new OfferSchema() );
 		$this->container->set( OfferDefaults::class, static fn (): OfferDefaults => new OfferDefaults() );
-		$this->container->set( OfferValidator::class, static fn ( Container $c ): OfferValidator => new OfferValidator( $c->get( OfferSchema::class ) ) );
-		$this->container->set( OfferRepository::class, static fn ( Container $c ): OfferRepository => new OfferRepository( $c->get( OfferValidator::class ) ) );
-		$this->container->set( OfferService::class, static fn ( Container $c ): OfferService => new OfferService( $c->get( OfferRepository::class ), $c->get( OfferValidator::class ) ) );
+		$this->container->set(
+			OfferValidator::class,
+			static fn ( Container $c ): OfferValidator => new OfferValidator( $c->get( OfferSchema::class ) )
+		);
+		$this->container->set(
+			OfferRepository::class,
+			static fn ( Container $c ): OfferRepository => new OfferRepository( $c->get( OfferValidator::class ) )
+		);
+		$this->container->set(
+			OfferService::class,
+			static fn ( Container $c ): OfferService => new OfferService(
+				$c->get( OfferRepository::class ),
+				$c->get( OfferValidator::class )
+			)
+		);
 		$this->container->set( RuleParser::class, static fn (): RuleParser => new RuleParser() );
-		$this->container->set( RuleEvaluator::class, static fn ( Container $c ): RuleEvaluator => new RuleEvaluator( $c->get( RuleParser::class ) ) );
-		$this->container->set( DiscountCalculator::class, static fn (): DiscountCalculator => new DiscountCalculator() );
+		$this->container->set(
+			RuleEvaluator::class,
+			static fn ( Container $c ): RuleEvaluator => new RuleEvaluator( $c->get( RuleParser::class ) )
+		);
+		$this->container->set(
+			DiscountCalculator::class,
+			static fn (): DiscountCalculator => new DiscountCalculator()
+		);
 		$this->container->set( DiscountApplier::class, static fn (): DiscountApplier => new DiscountApplier() );
-		$this->container->set( CartSession::class, static fn ( Container $c ): CartSession => new CartSession( null, null, $c->get( TokenHelper::class ) ) );
-		$this->container->set( CartValidator::class, static fn ( Container $c ): CartValidator => new CartValidator( $c->get( RuleEvaluator::class ), $c->get( DiscountCalculator::class ) ) );
-		$this->container->set( CartMutator::class, static fn ( Container $c ): CartMutator => new CartMutator( $c->get( CartSession::class ), $c->get( CartValidator::class ), $c->get( DiscountCalculator::class ) ) );
-		$this->container->set( OfferPrioritizer::class, static fn ( Container $c ): OfferPrioritizer => new OfferPrioritizer( $c->get( RuleEvaluator::class ) ) );
+		$this->container->set(
+			CartSession::class,
+			static fn ( Container $c ): CartSession => new CartSession( null, null, $c->get( TokenHelper::class ) )
+		);
+		$this->container->set(
+			CartValidator::class,
+			static fn ( Container $c ): CartValidator => new CartValidator(
+				$c->get( RuleEvaluator::class ),
+				$c->get( DiscountCalculator::class )
+			)
+		);
+		$this->container->set(
+			CartMutator::class,
+			static fn ( Container $c ): CartMutator => new CartMutator(
+				$c->get( CartSession::class ),
+				$c->get( CartValidator::class ),
+				$c->get( DiscountCalculator::class )
+			)
+		);
+		$this->container->set(
+			OfferPrioritizer::class,
+			static fn ( Container $c ): OfferPrioritizer => new OfferPrioritizer( $c->get( RuleEvaluator::class ) )
+		);
 		$this->container->set(
 			PlacementRenderer::class,
 			static fn ( Container $c ): PlacementRenderer => new PlacementRenderer(
@@ -180,33 +220,104 @@ final class Plugin {
 		);
 		$this->container->set( AttributionWriter::class, static fn (): AttributionWriter => new AttributionWriter() );
 		$this->container->set( AttributionReader::class, static fn (): AttributionReader => new AttributionReader() );
-		$this->container->set( StorefrontController::class, static fn ( Container $c ): StorefrontController => new StorefrontController( $c->get( OfferRepository::class ), $c->get( PlacementRenderer::class ), $c->get( CartSession::class ), $c->get( Settings::class ) ) );
-		$this->container->set( StoreApiExtender::class, static fn ( Container $c ): StoreApiExtender => new StoreApiExtender( $c->get( OfferRepository::class ), $c->get( OfferPrioritizer::class ), $c->get( CartSession::class ), $c->get( Settings::class ), $c->get( DiscountCalculator::class ) ) );
-		$this->container->set( BlockCheckoutIntegration::class, static fn ( Container $c ): BlockCheckoutIntegration => new BlockCheckoutIntegration( $c->get( Settings::class ), $c->get( CartSession::class ) ) );
+		$this->container->set(
+			StorefrontController::class,
+			static fn ( Container $c ): StorefrontController => new StorefrontController(
+				$c->get( OfferRepository::class ),
+				$c->get( PlacementRenderer::class ),
+				$c->get( CartSession::class ),
+				$c->get( Settings::class )
+			)
+		);
+		$this->container->set(
+			StoreApiExtender::class,
+			static fn ( Container $c ): StoreApiExtender => new StoreApiExtender(
+				$c->get( OfferRepository::class ),
+				$c->get( OfferPrioritizer::class ),
+				$c->get( CartSession::class ),
+				$c->get( Settings::class ),
+				$c->get( DiscountCalculator::class )
+			)
+		);
+		$this->container->set(
+			BlockCheckoutIntegration::class,
+			static fn ( Container $c ): BlockCheckoutIntegration => new BlockCheckoutIntegration(
+				$c->get( Settings::class ),
+				$c->get( CartSession::class )
+			)
+		);
 		$this->container->set(
 			PublicOfferRoutes::class,
 			static fn ( Container $c ): PublicOfferRoutes => new PublicOfferRoutes(
 				static fn ( int $offer_id ): ?array => $c->get( OfferService::class )->get( $offer_id ),
 				$c->get( CartMutator::class ),
 				$c->get( CartSession::class ),
-				static fn ( string $endpoint, string $client_key ): bool => $c->get( RateLimiter::class )->hit( $endpoint, $client_key ),
+				static fn ( string $endpoint, string $client_key ): bool => $c->get( RateLimiter::class )->hit(
+					$endpoint,
+					$client_key
+				),
 				$c->get( Settings::class )
 			)
 		);
-		$this->container->set( OfferPreviewRoute::class, static fn ( Container $c ): OfferPreviewRoute => new OfferPreviewRoute( $c->get( OfferService::class ) ) );
-		$this->container->set( ProductsController::class, static fn (): ProductsController => new ProductsController() );
-		$this->container->set( ProductsRoute::class, static fn ( Container $c ): ProductsRoute => new ProductsRoute( $c->get( ProductsController::class ) ) );
+		$this->container->set(
+			OfferPreviewRoute::class,
+			static fn ( Container $c ): OfferPreviewRoute => new OfferPreviewRoute( $c->get( OfferService::class ) )
+		);
+		$this->container->set(
+			ProductsController::class,
+			static fn (): ProductsController => new ProductsController()
+		);
+		$this->container->set(
+			ProductsRoute::class,
+			static fn ( Container $c ): ProductsRoute => new ProductsRoute( $c->get( ProductsController::class ) )
+		);
 		$this->container->set( TokenHelper::class, static fn (): TokenHelper => new TokenHelper() );
 		$this->container->set( RateLimiter::class, static fn (): RateLimiter => new RateLimiter() );
-		$this->container->set( OfferListTable::class, static fn ( Container $c ): OfferListTable => new OfferListTable( $c->get( OfferRepository::class ) ) );
-		$this->container->set( OffersPage::class, static fn ( Container $c ): OffersPage => new OffersPage( $c->get( OfferListTable::class ) ) );
-		$this->container->set( OfferEditPage::class, static fn ( Container $c ): OfferEditPage => new OfferEditPage( $c->get( OfferService::class ), $c->get( OfferValidator::class ), null, null, $c->get( OfferDefaults::class ), null, $c->get( OfferRepository::class ) ) );
-		$this->container->set( WizardController::class, static fn ( Container $c ): WizardController => new WizardController( $c->get( OfferService::class ), $c->get( Settings::class ), $c->get( OfferDefaults::class ) ) );
+		$this->container->set(
+			OfferListTable::class,
+			static fn ( Container $c ): OfferListTable => new OfferListTable( $c->get( OfferRepository::class ) )
+		);
+		$this->container->set(
+			OffersPage::class,
+			static fn ( Container $c ): OffersPage => new OffersPage( $c->get( OfferListTable::class ) )
+		);
+		$this->container->set(
+			OfferEditPage::class,
+			static fn ( Container $c ): OfferEditPage => new OfferEditPage(
+				$c->get( OfferService::class ),
+				$c->get( OfferValidator::class ),
+				null,
+				null,
+				$c->get( OfferDefaults::class ),
+				null,
+				$c->get( OfferRepository::class )
+			)
+		);
+		$this->container->set(
+			WizardController::class,
+			static fn ( Container $c ): WizardController => new WizardController(
+				$c->get( OfferService::class ),
+				$c->get( Settings::class ),
+				$c->get( OfferDefaults::class )
+			)
+		);
 		$this->container->set( PreviewLinks::class, static fn (): PreviewLinks => new PreviewLinks() );
-		$this->container->set( SettingsPage::class, static fn ( Container $c ): SettingsPage => new SettingsPage( $c->get( Settings::class ) ) );
+		$this->container->set(
+			SettingsPage::class,
+			static fn ( Container $c ): SettingsPage => new SettingsPage( $c->get( Settings::class ) )
+		);
 		$this->container->set( HelpPage::class, static fn (): HelpPage => new HelpPage() );
-		$this->container->set( OverviewSummary::class, static fn ( Container $c ): OverviewSummary => new OverviewSummary( $c->get( OfferRepository::class ), $c->get( Settings::class ) ) );
-		$this->container->set( DashboardPage::class, static fn ( Container $c ): DashboardPage => new DashboardPage( $c->get( OverviewSummary::class ) ) );
+		$this->container->set(
+			OverviewSummary::class,
+			static fn ( Container $c ): OverviewSummary => new OverviewSummary(
+				$c->get( OfferRepository::class ),
+				$c->get( Settings::class )
+			)
+		);
+		$this->container->set(
+			DashboardPage::class,
+			static fn ( Container $c ): DashboardPage => new DashboardPage( $c->get( OverviewSummary::class ) )
+		);
 		$this->container->set(
 			TabFactory::class,
 			static fn ( Container $c ): TabFactory => new TabFactory(
@@ -218,10 +329,25 @@ final class Plugin {
 				$c->get( HelpPage::class )
 			)
 		);
-		$this->container->set( TabRegistry::class, static fn ( Container $c ): TabRegistry => $c->get( TabFactory::class )->registry() );
-		$this->container->set( TabRouter::class, static fn ( Container $c ): TabRouter => new TabRouter( $c->get( TabRegistry::class ) ) );
-		$this->container->set( AdminPage::class, static fn ( Container $c ): AdminPage => new AdminPage( $c->get( TabRegistry::class ), $c->get( TabRouter::class ) ) );
-		$this->container->set( CompatibilityNotice::class, static fn (): CompatibilityNotice => new CompatibilityNotice() );
+		$this->container->set(
+			TabRegistry::class,
+			static fn ( Container $c ): TabRegistry => $c->get( TabFactory::class )->registry()
+		);
+		$this->container->set(
+			TabRouter::class,
+			static fn ( Container $c ): TabRouter => new TabRouter( $c->get( TabRegistry::class ) )
+		);
+		$this->container->set(
+			AdminPage::class,
+			static fn ( Container $c ): AdminPage => new AdminPage(
+				$c->get( TabRegistry::class ),
+				$c->get( TabRouter::class )
+			)
+		);
+		$this->container->set(
+			CompatibilityNotice::class,
+			static fn (): CompatibilityNotice => new CompatibilityNotice()
+		);
 		$this->container->set( PluginActionLinks::class, static fn (): PluginActionLinks => new PluginActionLinks() );
 		$this->container->set( AdminAssets::class, static fn (): AdminAssets => new AdminAssets() );
 		$this->container->set(
@@ -308,7 +434,12 @@ final class Plugin {
 		add_action( 'rest_api_init', static fn () => Hooks::action( 'rest_routes' ) );
 
 		add_action( 'woocommerce_before_calculate_totals', [ $this, 'apply_offer_discounts' ] );
-		add_action( 'woocommerce_checkout_create_order_line_item', [ $this, 'write_offer_line_item_attribution' ], 10, 4 );
+		add_action(
+			'woocommerce_checkout_create_order_line_item',
+			[ $this, 'write_offer_line_item_attribution' ],
+			10,
+			4
+		);
 
 		// Extension seam: add-ons can hook into this to register additional services.
 		Hooks::action( 'register_services', $this->container );
@@ -415,8 +546,14 @@ final class Plugin {
 			}
 
 			$context['cart_product_ids'][] = $product_id;
-			$context['cart_category_ids']  = array_merge( $context['cart_category_ids'], $this->product_term_ids( $product_id, 'product_cat' ) );
-			$context['cart_tag_ids']       = array_merge( $context['cart_tag_ids'], $this->product_term_ids( $product_id, 'product_tag' ) );
+			$context['cart_category_ids']  = array_merge(
+				$context['cart_category_ids'],
+				$this->product_term_ids( $product_id, 'product_cat' )
+			);
+			$context['cart_tag_ids']       = array_merge(
+				$context['cart_tag_ids'],
+				$this->product_term_ids( $product_id, 'product_tag' )
+			);
 		}
 
 		return $context;
@@ -447,7 +584,11 @@ final class Plugin {
 		$cart_rules = array_values(
 			array_filter(
 				$rules,
-				static fn ( $rule ): bool => is_array( $rule ) && in_array( (string) ( $rule['type'] ?? '' ), self::CART_DEPENDENT_RULE_TYPES, true )
+				static fn ( $rule ): bool => is_array( $rule ) && in_array(
+					(string) ( $rule['type'] ?? '' ),
+					self::CART_DEPENDENT_RULE_TYPES,
+					true
+				)
 			)
 		);
 
@@ -497,9 +638,13 @@ final class Plugin {
 		}
 
 		$offer     = $this->container->get( OfferService::class )->get( $offer_id );
-		$placement = (string) ( $values[ Constants::ATTRIBUTION_OFFER_PLACEMENT ] ?? $values[ Constants::ATTRIBUTION_OFFER_TYPE ] ?? '' );
+		$placement = (string) (
+			$values[ Constants::ATTRIBUTION_OFFER_PLACEMENT ] ?? $values[ Constants::ATTRIBUTION_OFFER_TYPE ] ?? ''
+		);
 		$discount  = (string) ( $values[ Constants::ATTRIBUTION_DISCOUNT_AMOUNT ] ?? '0.000000' );
-		$context   = (string) ( $values[ Constants::ATTRIBUTION_SOURCE_CONTEXT ] ?? $values['_ub_source_context'] ?? $placement );
+		$context   = (string) (
+			$values[ Constants::ATTRIBUTION_SOURCE_CONTEXT ] ?? $values['_ub_source_context'] ?? $placement
+		);
 
 		if ( null === $offer ) {
 			$offer = [
@@ -511,7 +656,13 @@ final class Plugin {
 			];
 		}
 
-		$this->container->get( AttributionWriter::class )->write_order_item( $item, $offer, $placement, $discount, $context );
+		$this->container->get( AttributionWriter::class )->write_order_item(
+			$item,
+			$offer,
+			$placement,
+			$discount,
+			$context
+		);
 	}
 
 	/**
@@ -584,7 +735,9 @@ final class Plugin {
 	 */
 	public function handle_delete_offer(): void {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown
-			wp_die( esc_html__( 'You do not have permission to manage offers.', 'upsellbay-order-bump-for-woocommerce' ) );
+			wp_die(
+				esc_html__( 'You do not have permission to manage offers.', 'upsellbay-order-bump-for-woocommerce' )
+			);
 		}
 
 		check_admin_referer( 'upsellbay_delete_offer' );
@@ -595,7 +748,11 @@ final class Plugin {
 		}
 
 		$redirect_url = admin_url( 'admin.php?page=upsellbay&tab=offers' );
-		$redirect_url = add_query_arg( 'wc_message', rawurlencode( __( 'Offer deleted.', 'upsellbay-order-bump-for-woocommerce' ) ), $redirect_url );
+		$redirect_url = add_query_arg(
+			'wc_message',
+			rawurlencode( __( 'Offer deleted.', 'upsellbay-order-bump-for-woocommerce' ) ),
+			$redirect_url
+		);
 
 		wp_safe_redirect( $redirect_url );
 		exit;

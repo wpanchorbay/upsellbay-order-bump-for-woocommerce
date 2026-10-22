@@ -74,12 +74,23 @@ final class WizardController {
 	 * @param callable|null      $can_manage   Capability callback.
 	 * @param callable|null      $verify_nonce Nonce callback.
 	 */
-	public function __construct( OfferService $service, Settings $settings, ?OfferDefaults $defaults = null, ?callable $can_manage = null, ?callable $verify_nonce = null ) {
+	public function __construct(
+		OfferService $service,
+		Settings $settings,
+		?OfferDefaults $defaults = null,
+		?callable $can_manage = null,
+		?callable $verify_nonce = null
+	) {
 		$this->service      = $service;
 		$this->settings     = $settings;
 		$this->defaults     = $defaults ?? new OfferDefaults();
-		$this->can_manage   = $can_manage ?? static fn (): bool => function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
-		$this->verify_nonce = $verify_nonce ?? static fn ( string $nonce ): bool => function_exists( 'wp_verify_nonce' ) && (bool) wp_verify_nonce( $nonce, 'upsellbay_wizard' );
+		$this->can_manage   = $can_manage ?? static fn (): bool => function_exists( 'current_user_can' )
+			// phpcs:ignore WordPress.WP.Capabilities.Unknown
+			&& current_user_can( 'manage_woocommerce' );
+		$this->verify_nonce = $verify_nonce ?? static fn ( string $nonce ): bool => function_exists( 'wp_verify_nonce' ) && (bool) wp_verify_nonce(
+			$nonce,
+			'upsellbay_wizard'
+		);
 	}
 
 	/**
@@ -94,14 +105,20 @@ final class WizardController {
 		if ( ! ( $this->can_manage )() ) {
 			return [
 				'success' => false,
-				'message' => __( 'You do not have permission to run the UpsellBay wizard.', 'upsellbay-order-bump-for-woocommerce' ),
+				'message' => __(
+					'You do not have permission to run the UpsellBay wizard.',
+					'upsellbay-order-bump-for-woocommerce'
+				),
 			];
 		}
 
 		if ( ! ( $this->verify_nonce )( Request::nonce( $request ) ) ) {
 			return [
 				'success' => false,
-				'message' => __( 'Wizard save could not be verified. Please try again.', 'upsellbay-order-bump-for-woocommerce' ),
+				'message' => __(
+					'Wizard save could not be verified. Please try again.',
+					'upsellbay-order-bump-for-woocommerce'
+				),
 			];
 		}
 
@@ -115,8 +132,12 @@ final class WizardController {
 			$meta,
 			[
 				'_ub_offer_product_id' => max( 0, (int) ( $request['offer_product_id'] ?? 0 ) ),
-				'_ub_headline'         => $this->sanitize_text( (string) ( $request['headline'] ?? $meta['_ub_headline'] ) ),
-				'_ub_discount_type'    => $this->sanitize_key( (string) ( $request['discount_type'] ?? $meta['_ub_discount_type'] ) ),
+				'_ub_headline'         => $this->sanitize_text(
+					(string) ( $request['headline'] ?? $meta['_ub_headline'] )
+				),
+				'_ub_discount_type'    => $this->sanitize_key(
+					(string) ( $request['discount_type'] ?? $meta['_ub_discount_type'] )
+				),
 				'_ub_discount_value'   => (string) ( $request['discount_value'] ?? $meta['_ub_discount_value'] ),
 				'_ub_rules'            => $this->rule_from_request( $request ),
 			]
@@ -132,8 +153,11 @@ final class WizardController {
 		} catch ( Throwable $throwable ) {
 			return [
 				'success' => false,
-				/* translators: %s: exception message. */
-				'message' => sprintf( __( 'Failed to save offer via wizard: %s', 'upsellbay-order-bump-for-woocommerce' ), $throwable->getMessage() ),
+				'message' => sprintf(
+					/* translators: %s: exception message. */
+					__( 'Failed to save offer via wizard: %s', 'upsellbay-order-bump-for-woocommerce' ),
+					$throwable->getMessage()
+				),
 			];
 		}
 
@@ -173,12 +197,17 @@ final class WizardController {
 		// Only offer placements this install can actually render. This plugin
 		// renders the checkout bump; extensions register more via the offer_types filter.
 		$upsellbay_schema     = new OfferSchema();
-		$upsellbay_placements = array_intersect_key( $upsellbay_schema->placements(), array_flip( $upsellbay_schema->offer_types() ) );
+		$upsellbay_placements = array_intersect_key(
+			$upsellbay_schema->placements(),
+			array_flip( $upsellbay_schema->offer_types() )
+		);
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['nonce'] ) ) {
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$result = $this->complete( Request::sanitize( wp_unslash( $_POST ), [ '_ub_body' ], [ '_ub_rules', '_ub_placement_config' ] ) );
+			$result = $this->complete(
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing
+				Request::sanitize( wp_unslash( $_POST ), [ '_ub_body' ], [ '_ub_rules', '_ub_placement_config' ] )
+			);
 		}
 
 		$template = dirname( __DIR__, 3 ) . '/templates/admin/wizard.php';
@@ -256,7 +285,9 @@ final class WizardController {
 	 * @param string $value Raw value.
 	 */
 	private function sanitize_key( string $value ): string {
-		return function_exists( 'sanitize_key' ) ? sanitize_key( $value ) : strtolower( preg_replace( '/[^a-z0-9_\-]/', '', $value ) ?? '' );
+		return function_exists( 'sanitize_key' )
+			? sanitize_key( $value )
+			: strtolower( preg_replace( '/[^a-z0-9_\-]/', '', $value ) ?? '' );
 	}
 
 	/**

@@ -33,7 +33,9 @@ final class OfferDefaults {
 	 */
 	public function for_type( string $offer_type ): array {
 		$schema     = new OfferSchema();
-		$offer_type = in_array( $offer_type, $schema->offer_types(), true ) ? $offer_type : OfferSchema::TYPE_CHECKOUT_BUMP;
+		$offer_type = in_array( $offer_type, $schema->offer_types(), true )
+			? $offer_type
+			: OfferSchema::TYPE_CHECKOUT_BUMP;
 		$copy       = $this->copy_for_type( $offer_type );
 
 		return array_replace(
@@ -70,8 +72,14 @@ final class OfferDefaults {
 				'offer_goal'      => 'add_on',
 				'reason_label'    => __( 'Special Offer', 'upsellbay-order-bump-for-woocommerce' ),
 				'section_heading' => __( 'Recommended for you', 'upsellbay-order-bump-for-woocommerce' ),
-				'headline'        => __( 'Complete your order with this add-on', 'upsellbay-order-bump-for-woocommerce' ),
-				'body'            => __( 'Add a relevant product before placing the order.', 'upsellbay-order-bump-for-woocommerce' ),
+				'headline'        => __(
+					'Complete your order with this add-on',
+					'upsellbay-order-bump-for-woocommerce'
+				),
+				'body'            => __(
+					'Add a relevant product before placing the order.',
+					'upsellbay-order-bump-for-woocommerce'
+				),
 				'button_text'     => __( 'Add to order', 'upsellbay-order-bump-for-woocommerce' ),
 			],
 		];

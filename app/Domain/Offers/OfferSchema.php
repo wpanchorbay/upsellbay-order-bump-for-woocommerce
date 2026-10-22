@@ -120,7 +120,9 @@ final class OfferSchema {
 	 */
 	public function placements(): array {
 		$placements = [
-			self::TYPE_CHECKOUT_BUMP => function_exists( '__' ) ? __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ) : 'Checkout bump',
+			self::TYPE_CHECKOUT_BUMP => function_exists( '__' )
+				? __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Checkout bump',
 		];
 
 		/**
@@ -142,7 +144,9 @@ final class OfferSchema {
 	 */
 	public function placement_config_positions(): array {
 		$positions = [
-			'before_submit' => function_exists( '__' ) ? __( 'Checkout bump, before Place order', 'upsellbay-order-bump-for-woocommerce' ) : 'Checkout bump, before Place order',
+			'before_submit' => function_exists( '__' )
+				? __( 'Checkout bump, before Place order', 'upsellbay-order-bump-for-woocommerce' )
+				: 'Checkout bump, before Place order',
 		];
 
 		/**

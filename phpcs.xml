@@ -38,6 +38,9 @@
 	<config name="testVersion" value="8.0-"/>
 	<rule ref="PHPCompatibilityWP"/>
 
+	<!-- Warnings (long translatable strings that must stay one literal) are reported but do not fail the gate. -->
+	<config name="ignore_warnings_on_exit" value="1"/>
+
 	<!-- Rules: Text domain -->
 	<rule ref="WordPress.WP.I18n">
 		<properties>

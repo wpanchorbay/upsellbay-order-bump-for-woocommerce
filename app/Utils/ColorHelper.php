@@ -34,7 +34,8 @@ final class ColorHelper {
 		$hex = ltrim( $hex_color, '#' );
 
 		if ( 3 === strlen( $hex ) ) {
-			$hex = str_repeat( substr( $hex, 0, 1 ), 2 ) . str_repeat( substr( $hex, 1, 1 ), 2 ) . str_repeat( substr( $hex, 2, 1 ), 2 );
+			$hex = str_repeat( substr( $hex, 0, 1 ), 2 ) . str_repeat( substr( $hex, 1, 1 ), 2 )
+				. str_repeat( substr( $hex, 2, 1 ), 2 );
 		}
 
 		if ( 6 !== strlen( $hex ) ) {

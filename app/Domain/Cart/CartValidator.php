@@ -54,7 +54,11 @@ final class CartValidator {
 	 * @param DiscountCalculator $discounts      Discount calculator.
 	 * @param callable|null      $product_loader Product loader.
 	 */
-	public function __construct( RuleEvaluator $rules, DiscountCalculator $discounts, ?callable $product_loader = null ) {
+	public function __construct(
+		RuleEvaluator $rules,
+		DiscountCalculator $discounts,
+		?callable $product_loader = null
+	) {
 		$this->rules          = $rules;
 		$this->discounts      = $discounts;
 		$this->product_loader = $product_loader ?? [ $this, 'load_product' ];
@@ -163,7 +167,9 @@ final class CartValidator {
 			'in_stock'     => ! method_exists( $product, 'is_in_stock' ) || $product->is_in_stock(),
 			'stock_status' => method_exists( $product, 'get_stock_status' ) ? $product->get_stock_status() : '',
 			'type'         => method_exists( $product, 'get_type' ) ? $product->get_type() : 'simple',
-			'subscription' => class_exists( '\WC_Subscriptions_Product' ) && \WC_Subscriptions_Product::is_subscription( $product ),
+			'subscription' => class_exists( '\WC_Subscriptions_Product' ) && \WC_Subscriptions_Product::is_subscription(
+				$product
+			),
 		];
 	}
 }

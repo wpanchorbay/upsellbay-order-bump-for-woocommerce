@@ -30,7 +30,8 @@ final class TabNavigation {
 	 * @param AdminTab    $active_tab Active tab.
 	 */
 	public function render( TabRegistry $registry, AdminTab $active_tab ): void {
-		echo '<nav class="nav-tab-wrapper woo-nav-tab-wrapper upsellbay-tabs" aria-label="' . esc_attr( __( 'UpsellBay sections', 'upsellbay-order-bump-for-woocommerce' ) ) . '">';
+		echo '<nav class="nav-tab-wrapper woo-nav-tab-wrapper upsellbay-tabs" aria-label="'
+			. esc_attr( __( 'UpsellBay sections', 'upsellbay-order-bump-for-woocommerce' ) ) . '">';
 
 		foreach ( $registry->tabs() as $tab ) {
 			if ( ! $tab->show_in_nav() ) {
@@ -42,7 +43,8 @@ final class TabNavigation {
 				$classes .= ' nav-tab-active';
 			}
 
-			echo '<a class="' . esc_attr( $classes ) . '" href="' . esc_url( 'admin.php?page=upsellbay&tab=' . $tab->id() ) . '">' . esc_html( $tab->label() ) . '</a>';
+			echo '<a class="' . esc_attr( $classes ) . '" href="'
+				. esc_url( 'admin.php?page=upsellbay&tab=' . $tab->id() ) . '">' . esc_html( $tab->label() ) . '</a>';
 		}
 
 		echo '</nav>';

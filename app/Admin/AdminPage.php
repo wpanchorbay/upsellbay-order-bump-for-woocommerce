@@ -124,14 +124,16 @@ final class AdminPage {
 		echo '<header class="wc-backbone-modal-header">';
 		echo '<h1>{{ data.title }}</h1>';
 		echo '<button type="button" class="modal-close modal-close-link dashicons dashicons-no-alt">';
-		echo '<span class="screen-reader-text">' . esc_html__( 'Close modal panel', 'upsellbay-order-bump-for-woocommerce' ) . '</span>';
+		echo '<span class="screen-reader-text">'
+			. esc_html__( 'Close modal panel', 'upsellbay-order-bump-for-woocommerce' ) . '</span>';
 		echo '</button>';
 		echo '</header>';
 		echo '<form>';
 		echo '<article><p>{{ data.message }}</p></article>';
 		echo '<footer><div class="inner">';
 		echo '<button type="button" class="button button-large upsellbay-confirmation-cancel">{{ data.cancel }}</button>';
-		echo '<button type="button" class="button button-large button-primary upsellbay-button-danger upsellbay-confirmation-confirm" data-url="{{ data.url }}">{{ data.confirm }}</button>';
+		echo '<button type="button" class="button button-large button-primary upsellbay-button-danger '
+			. 'upsellbay-confirmation-confirm" data-url="{{ data.url }}">{{ data.confirm }}</button>';
 		echo '</div></footer>';
 		echo '</form>';
 		echo '</section>';
@@ -151,10 +153,13 @@ final class AdminPage {
 	private function render_header( AdminTab $active_tab ): void {
 		echo '<div id="upsellbay-header" class="upsellbay-layout-header upsellbay-admin">';
 		echo '<div class="upsellbay-layout-header__wrapper">';
-		echo '<h1 class="upsellbay-layout-header__heading">' . esc_html__( 'UpsellBay', 'upsellbay-order-bump-for-woocommerce' ) . '</h1>';
+		echo '<h1 class="upsellbay-layout-header__heading">'
+			. esc_html__( 'UpsellBay', 'upsellbay-order-bump-for-woocommerce' ) . '</h1>';
 		echo '<div class="upsellbay-layout-header__actions">';
-		echo '<a class="button button-secondary" href="' . esc_url( 'admin.php?page=upsellbay&tab=setup' ) . '">' . esc_html__( 'Get Started', 'upsellbay-order-bump-for-woocommerce' ) . '</a>';
-		echo '<a class="button button-primary" href="' . esc_url( 'admin.php?page=upsellbay&tab=offers&action=edit' ) . '">' . esc_html__( 'Add Offer', 'upsellbay-order-bump-for-woocommerce' ) . '</a>';
+		echo '<a class="button button-secondary" href="' . esc_url( 'admin.php?page=upsellbay&tab=setup' ) . '">'
+			. esc_html__( 'Get Started', 'upsellbay-order-bump-for-woocommerce' ) . '</a>';
+		echo '<a class="button button-primary" href="' . esc_url( 'admin.php?page=upsellbay&tab=offers&action=edit' )
+			. '">' . esc_html__( 'Add Offer', 'upsellbay-order-bump-for-woocommerce' ) . '</a>';
 		echo '</div>';
 		echo '</div>';
 		echo '<div class="upsellbay-layout-header__tabs">';

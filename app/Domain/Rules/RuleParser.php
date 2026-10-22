@@ -87,6 +87,8 @@ final class RuleParser {
 	 * @param mixed $value Raw value.
 	 */
 	private function sanitize_key( $value ): string {
-		return function_exists( 'sanitize_key' ) ? sanitize_key( (string) $value ) : strtolower( preg_replace( '/[^a-z0-9_\-]/i', '', (string) $value ) ?? '' );
+		return function_exists( 'sanitize_key' )
+			? sanitize_key( (string) $value )
+			: strtolower( preg_replace( '/[^a-z0-9_\-]/i', '', (string) $value ) ?? '' );
 	}
 }

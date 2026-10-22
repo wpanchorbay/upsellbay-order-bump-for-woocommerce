@@ -114,10 +114,23 @@ final class SettingsPage {
 	 * @param array<SettingsSectionInterface>|null $sections       Sections.
 	 * @param SettingsSectionNavigation|null       $section_navigation Settings section navigation.
 	 */
-	public function __construct( Settings $settings, ?callable $can_manage = null, callable|array|null $verify_nonce = null, ?array $sections = null, ?SettingsSectionNavigation $section_navigation = null ) {
+	public function __construct(
+		Settings $settings,
+		?callable $can_manage = null,
+		callable|array|null $verify_nonce = null,
+		?array $sections = null,
+		?SettingsSectionNavigation $section_navigation = null
+	) {
 		$this->settings           = $settings;
-		$this->can_manage         = $can_manage ?? static fn (): bool => function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
-		$this->verify_nonce       = is_callable( $verify_nonce ) ? $verify_nonce : static fn ( string $nonce ): bool => function_exists( 'wp_verify_nonce' ) && (bool) wp_verify_nonce( $nonce, 'upsellbay_save_settings' );
+		$this->can_manage         = $can_manage ?? static fn (): bool => function_exists( 'current_user_can' )
+			// phpcs:ignore WordPress.WP.Capabilities.Unknown
+			&& current_user_can( 'manage_woocommerce' );
+		$this->verify_nonce       = is_callable( $verify_nonce )
+			? $verify_nonce
+			: static fn ( string $nonce ): bool => function_exists( 'wp_verify_nonce' ) && (bool) wp_verify_nonce(
+				$nonce,
+				'upsellbay_save_settings'
+			);
 		$this->sections           = [];
 		$this->section_navigation = $section_navigation ?? new SettingsSectionNavigation();
 
@@ -149,14 +162,20 @@ final class SettingsPage {
 		if ( ! ( $this->can_manage )() ) {
 			return [
 				'success' => false,
-				'message' => __( 'You do not have permission to manage UpsellBay settings.', 'upsellbay-order-bump-for-woocommerce' ),
+				'message' => __(
+					'You do not have permission to manage UpsellBay settings.',
+					'upsellbay-order-bump-for-woocommerce'
+				),
 			];
 		}
 
 		if ( ! ( $this->verify_nonce )( Request::nonce( $request ) ) ) {
 			return [
 				'success' => false,
-				'message' => __( 'Settings save could not be verified. Please try again.', 'upsellbay-order-bump-for-woocommerce' ),
+				'message' => __(
+					'Settings save could not be verified. Please try again.',
+					'upsellbay-order-bump-for-woocommerce'
+				),
 			];
 		}
 
@@ -237,7 +256,8 @@ final class SettingsPage {
 			Hooks::action( 'settings_section_content', $active_section, $settings );
 		}
 
-		echo '<p class="submit"><button type="submit" class="button button-primary">' . esc_html__( 'Save changes', 'upsellbay-order-bump-for-woocommerce' ) . '</button></p>';
+		echo '<p class="submit"><button type="submit" class="button button-primary">'
+			. esc_html__( 'Save changes', 'upsellbay-order-bump-for-woocommerce' ) . '</button></p>';
 		echo '</form>';
 	}
 
@@ -254,10 +274,38 @@ final class SettingsPage {
 
 		echo '<h2>' . esc_html__( 'Basic', 'upsellbay-order-bump-for-woocommerce' ) . '</h2>';
 		echo '<table class="form-table upsellbay-settings-table" role="presentation"><tbody>';
-		$this->checkbox_row( 'enabled', __( 'Enable offers', 'upsellbay-order-bump-for-woocommerce' ), (bool) $settings['enabled'], __( 'Allow eligible live offers to render on enabled placements.', 'upsellbay-order-bump-for-woocommerce' ), __( 'Turn this off to pause all shopper-facing UpsellBay offers without changing individual offer status.', 'upsellbay-order-bump-for-woocommerce' ) );
-		$this->checkbox_row( 'test_mode', __( 'Test mode', 'upsellbay-order-bump-for-woocommerce' ), (bool) $settings['test_mode'], __( 'Limit previews and draft offer checks to store managers before shoppers see them.', 'upsellbay-order-bump-for-woocommerce' ), __( 'Use test mode while configuring offers. It should be disabled before live shoppers need to see offers.', 'upsellbay-order-bump-for-woocommerce' ) );
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- help_tip() returns escaped WooCommerce help tip markup.
-		echo '<tr><th scope="row">' . esc_html__( 'Placements', 'upsellbay-order-bump-for-woocommerce' ) . ' ' . $this->help_tip( __( 'Choose where UpsellBay is allowed to render active, eligible offers. Individual offers still need matching placement settings.', 'upsellbay-order-bump-for-woocommerce' ) ) . '</th><td>';
+		$this->checkbox_row(
+			'enabled',
+			__( 'Enable offers', 'upsellbay-order-bump-for-woocommerce' ),
+			(bool) $settings['enabled'],
+			__( 'Allow eligible live offers to render on enabled placements.', 'upsellbay-order-bump-for-woocommerce' ),
+			__(
+				'Turn this off to pause all shopper-facing UpsellBay offers without changing individual offer status.',
+				'upsellbay-order-bump-for-woocommerce'
+			)
+		);
+		$this->checkbox_row(
+			'test_mode',
+			__( 'Test mode', 'upsellbay-order-bump-for-woocommerce' ),
+			(bool) $settings['test_mode'],
+			__(
+				'Limit previews and draft offer checks to store managers before shoppers see them.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
+			__(
+				'Use test mode while configuring offers. It should be disabled before live shoppers need to see offers.',
+				'upsellbay-order-bump-for-woocommerce'
+			)
+		);
+		echo '<tr><th scope="row">' . esc_html__( 'Placements', 'upsellbay-order-bump-for-woocommerce' ) . ' '
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- help_tip() returns escaped WooCommerce help tip markup.
+			. $this->help_tip(
+				__(
+					'Choose where UpsellBay is allowed to render active, eligible offers. Individual offers still need matching placement settings.',
+					'upsellbay-order-bump-for-woocommerce'
+				)
+			)
+			. '</th><td>';
 		echo '<div class="upsellbay-placements-grid">';
 		foreach ( $this->placement_data() as $key => $data ) {
 			$is_checked   = true === (bool) ( $placements[ $key ] ?? false );
@@ -272,12 +320,15 @@ final class SettingsPage {
 
 			echo '<div class="' . esc_attr( $card_classes ) . '" data-placement="' . esc_attr( $key ) . '">';
 			echo '<div class="upsellbay-placement-card__top-row">';
-			echo '<div class="upsellbay-placement-card__icon-wrapper ' . esc_attr( 'upsellbay-placement-card__icon-wrapper--' . str_replace( '_', '-', $key ) ) . '">';
+			echo '<div class="upsellbay-placement-card__icon-wrapper '
+				. esc_attr( 'upsellbay-placement-card__icon-wrapper--' . str_replace( '_', '-', $key ) ) . '">';
 			echo '<span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span>';
 			echo '</div>';
 
-			// translators: %s: placement label.
-			echo '<label class="upsellbay-placement-toggle" aria-label="' . esc_attr( sprintf( __( 'Enable %s', 'upsellbay-order-bump-for-woocommerce' ), $data['label'] ) ) . '">';
+			echo '<label class="upsellbay-placement-toggle" aria-label="'
+				// translators: %s: placement label.
+				. esc_attr( sprintf( __( 'Enable %s', 'upsellbay-order-bump-for-woocommerce' ), $data['label'] ) )
+				. '">';
 			echo '<input type="checkbox" name="placements[' . esc_attr( $key ) . ']" value="1"';
 			if ( $is_checked ) {
 				echo ' checked="checked"';
@@ -293,10 +344,20 @@ final class SettingsPage {
 			echo '<hr class="upsellbay-placement-card__divider" />';
 
 			echo '<div class="upsellbay-placement-card__control">';
-			echo '<label for="upsellbay-max-display-' . esc_attr( $key ) . '" class="upsellbay-placement-card__control-label">' . esc_html__( 'Max active offers', 'upsellbay-order-bump-for-woocommerce' ) . '</label>';
+			echo '<label for="upsellbay-max-display-' . esc_attr( $key )
+				. '" class="upsellbay-placement-card__control-label">'
+				. esc_html__( 'Max active offers', 'upsellbay-order-bump-for-woocommerce' ) . '</label>';
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- help_tip() returns escaped WooCommerce help tip markup.
-			echo $this->help_tip( __( 'Maximum number of offers to show simultaneously in this placement.', 'upsellbay-order-bump-for-woocommerce' ) );
-			echo '<input type="number" id="upsellbay-max-display-' . esc_attr( $key ) . '" name="placement_max_display[' . esc_attr( $key ) . ']" value="' . esc_attr( (string) $max_display ) . '" min="1" max="5" class="small-text upsellbay-placement-card__number-input" ' . ( ! $is_checked ? 'disabled' : '' ) . '>';
+			echo $this->help_tip(
+				__(
+					'Maximum number of offers to show simultaneously in this placement.',
+					'upsellbay-order-bump-for-woocommerce'
+				)
+			);
+			echo '<input type="number" id="upsellbay-max-display-' . esc_attr( $key ) . '" name="placement_max_display['
+				. esc_attr( $key ) . ']" value="' . esc_attr( (string) $max_display )
+				. '" min="1" max="5" class="small-text upsellbay-placement-card__number-input" '
+				. ( ! $is_checked ? 'disabled' : '' ) . '>';
 			echo '</div>'; // upsellbay-placement-card__control.
 			echo '</div>'; // upsellbay-placement-card.
 		}
@@ -305,10 +366,28 @@ final class SettingsPage {
 
 		echo '<h2>' . esc_html__( 'Style', 'upsellbay-order-bump-for-woocommerce' ) . '</h2>';
 		echo '<table class="form-table upsellbay-settings-table" role="presentation"><tbody>';
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- help_tip() returns escaped WooCommerce help tip markup.
-		echo '<tr><th scope="row"><label for="upsellbay-accent-color">' . esc_html__( 'Accent color', 'upsellbay-order-bump-for-woocommerce' ) . '</label> ' . $this->help_tip( __( 'Used for UpsellBay offer accents while preserving the theme and WooCommerce layout.', 'upsellbay-order-bump-for-woocommerce' ) ) . '</th><td><input id="upsellbay-accent-color" name="accent_color" type="text" class="upsellbay-color-picker" value="' . esc_attr( (string) ( $style['accent_color'] ?? Settings::DEFAULT_ACCENT_COLOR ) ) . '" data-default-color="' . esc_attr( Settings::DEFAULT_ACCENT_COLOR ) . '"></td></tr>';
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- help_tip() returns escaped WooCommerce help tip markup.
-		echo '<tr><th scope="row"><label for="upsellbay-button-style">' . esc_html__( 'Button style', 'upsellbay-order-bump-for-woocommerce' ) . '</label> ' . $this->help_tip( __( 'Theme buttons inherit the storefront button styling. Outline keeps the offer action visually lighter.', 'upsellbay-order-bump-for-woocommerce' ) ) . '</th><td><select id="upsellbay-button-style" name="button_style">';
+		echo '<tr><th scope="row"><label for="upsellbay-accent-color">'
+			. esc_html__( 'Accent color', 'upsellbay-order-bump-for-woocommerce' ) . '</label> '
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- help_tip() returns escaped WooCommerce help tip markup.
+			. $this->help_tip(
+				__(
+					'Used for UpsellBay offer accents while preserving the theme and WooCommerce layout.',
+					'upsellbay-order-bump-for-woocommerce'
+				)
+			)
+			. '</th><td><input id="upsellbay-accent-color" name="accent_color" type="text" class="upsellbay-color-picker" value="'
+			. esc_attr( (string) ( $style['accent_color'] ?? Settings::DEFAULT_ACCENT_COLOR ) )
+			. '" data-default-color="' . esc_attr( Settings::DEFAULT_ACCENT_COLOR ) . '"></td></tr>';
+		echo '<tr><th scope="row"><label for="upsellbay-button-style">'
+			. esc_html__( 'Button style', 'upsellbay-order-bump-for-woocommerce' ) . '</label> '
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- help_tip() returns escaped WooCommerce help tip markup.
+			. $this->help_tip(
+				__(
+					'Theme buttons inherit the storefront button styling. Outline keeps the offer action visually lighter.',
+					'upsellbay-order-bump-for-woocommerce'
+				)
+			)
+			. '</th><td><select id="upsellbay-button-style" name="button_style">';
 		foreach (
 			[
 				'theme'   => __( 'Use theme buttons', 'upsellbay-order-bump-for-woocommerce' ),
@@ -334,7 +413,19 @@ final class SettingsPage {
 	private function render_data_section( array $settings ): void {
 		echo '<h2>' . esc_html__( 'Data', 'upsellbay-order-bump-for-woocommerce' ) . '</h2>';
 		echo '<table class="form-table upsellbay-settings-table" role="presentation"><tbody>';
-		$this->checkbox_row( 'cleanup_on_delete', __( 'Delete data on uninstall', 'upsellbay-order-bump-for-woocommerce' ), (bool) $settings['cleanup_on_delete'], __( 'Keep this off unless the merchant explicitly wants plugin data removed during uninstall.', 'upsellbay-order-bump-for-woocommerce' ), __( 'When enabled, uninstall cleanup can remove UpsellBay settings and offers instead of preserving them.', 'upsellbay-order-bump-for-woocommerce' ) );
+		$this->checkbox_row(
+			'cleanup_on_delete',
+			__( 'Delete data on uninstall', 'upsellbay-order-bump-for-woocommerce' ),
+			(bool) $settings['cleanup_on_delete'],
+			__(
+				'Keep this off unless the merchant explicitly wants plugin data removed during uninstall.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
+			__(
+				'When enabled, uninstall cleanup can remove UpsellBay settings and offers instead of preserving them.',
+				'upsellbay-order-bump-for-woocommerce'
+			)
+		);
 		echo '</tbody></table>';
 	}
 
@@ -409,15 +500,19 @@ final class SettingsPage {
 			return;
 		}
 
-		$notice_class                   = true === $this->prepared_save_result['success'] ? 'notice-success' : 'notice-error';
+		$notice_class                   = true === $this->prepared_save_result['success']
+			? 'notice-success'
+			: 'notice-error';
 		$this->prepared_notice_rendered = true;
 
 		if ( $inline ) {
-			echo '<div class="notice ' . esc_attr( $notice_class ) . ' inline is-dismissible"><p>' . esc_html( $this->prepared_save_result['message'] ) . '</p></div>';
+			echo '<div class="notice ' . esc_attr( $notice_class ) . ' inline is-dismissible"><p>'
+				. esc_html( $this->prepared_save_result['message'] ) . '</p></div>';
 			return;
 		}
 
-		echo '<div class="notice ' . esc_attr( $notice_class ) . ' upsellbay-page-notice is-dismissible"><p>' . esc_html( $this->prepared_save_result['message'] ) . '</p></div>';
+		echo '<div class="notice ' . esc_attr( $notice_class ) . ' upsellbay-page-notice is-dismissible"><p>'
+			. esc_html( $this->prepared_save_result['message'] ) . '</p></div>';
 	}
 
 	/**
@@ -429,7 +524,9 @@ final class SettingsPage {
 	 */
 	private function maybe_handle_posted_settings(): ?array {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Presence is checked before sanitizing the method string.
-		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+		$method = isset( $_SERVER['REQUEST_METHOD'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) )
+			: '';
 
 		if ( 'POST' !== $method ) {
 			return null;
@@ -452,7 +549,10 @@ final class SettingsPage {
 		return [
 			'checkout_bump' => [
 				'label'       => __( 'Checkout bump', 'upsellbay-order-bump-for-woocommerce' ),
-				'description' => __( 'Render order bumps on the checkout page before the place order button.', 'upsellbay-order-bump-for-woocommerce' ),
+				'description' => __(
+					'Render order bumps on the checkout page before the place order button.',
+					'upsellbay-order-bump-for-woocommerce'
+				),
 				'icon'        => 'dashicons-money-alt',
 			],
 		];

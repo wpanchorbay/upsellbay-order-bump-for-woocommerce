@@ -82,7 +82,13 @@ final class StoreApiExtender {
 	 * @param Settings|null           $settings    Plugin settings.
 	 * @param DiscountCalculator|null $discounts   Discount calculator.
 	 */
-	public function __construct( OfferRepository $offers, OfferPrioritizer $prioritizer, CartSession $session, ?Settings $settings = null, ?DiscountCalculator $discounts = null ) {
+	public function __construct(
+		OfferRepository $offers,
+		OfferPrioritizer $prioritizer,
+		CartSession $session,
+		?Settings $settings = null,
+		?DiscountCalculator $discounts = null
+	) {
 		$this->offers      = $offers;
 		$this->prioritizer = $prioritizer;
 		$this->session     = $session;
@@ -251,7 +257,10 @@ final class StoreApiExtender {
 			'store_api_cart_offers_schema',
 			[
 				'checkout_bump' => [
-					'description' => __( 'Eligible Checkout bumps for UpsellBay', 'upsellbay-order-bump-for-woocommerce' ),
+					'description' => __(
+						'Eligible Checkout bumps for UpsellBay',
+						'upsellbay-order-bump-for-woocommerce'
+					),
 					'type'        => 'array',
 					'context'     => [ 'view' ],
 					'items'       => $offer_schema,
@@ -302,7 +311,9 @@ final class StoreApiExtender {
 		$meta         = is_array( $offer['meta'] ?? null ) ? $offer['meta'] : [];
 		$product_id   = (int) ( $meta['_ub_offer_product_id'] ?? 0 );
 		$product      = function_exists( 'wc_get_product' ) ? wc_get_product( $product_id ) : null;
-		$product_name = is_object( $product ) && method_exists( $product, 'get_name' ) ? (string) $product->get_name() : '';
+		$product_name = is_object( $product ) && method_exists( $product, 'get_name' )
+			? (string) $product->get_name()
+			: '';
 
 		// Determine image.
 		$show_image = true === (bool) ( $meta['_ub_show_image'] ?? true );
@@ -328,8 +339,12 @@ final class StoreApiExtender {
 			'id'              => (int) ( $offer['id'] ?? 0 ),
 			'title'           => (string) ( $offer['title'] ?? '' ),
 			'headline'        => (string) ( $meta['_ub_headline'] ?? ( $offer['title'] ?? '' ) ),
-			'body'            => function_exists( 'wp_kses_post' ) ? wp_kses_post( (string) ( $meta['_ub_body'] ?? '' ) ) : strip_tags( (string) ( $meta['_ub_body'] ?? '' ), '<a><br><em><strong>' ),
-			'button_text'     => (string) ( $meta['_ub_button_text'] ?? __( 'Add', 'upsellbay-order-bump-for-woocommerce' ) ),
+			'body'            => function_exists( 'wp_kses_post' )
+				? wp_kses_post( (string) ( $meta['_ub_body'] ?? '' ) )
+				: strip_tags( (string) ( $meta['_ub_body'] ?? '' ), '<a><br><em><strong>' ),
+			'button_text'     => (string) (
+				$meta['_ub_button_text'] ?? __( 'Add', 'upsellbay-order-bump-for-woocommerce' )
+			),
 			'section_heading' => (string) ( $meta['_ub_section_heading'] ?? '' ),
 			'product_id'      => $product_id,
 			'product_name'    => $product_name,
@@ -353,14 +368,17 @@ final class StoreApiExtender {
 		}
 
 		$original_price = (string) $product->get_price();
-		$original_html  = method_exists( $product, 'get_price_html' ) ? (string) $product->get_price_html() : $this->format_price( $original_price );
+		$original_html  = method_exists( $product, 'get_price_html' )
+			? (string) $product->get_price_html()
+			: $this->format_price( $original_price );
 		$discount       = $this->discounts->calculate( $original_price, $meta );
 
 		if ( null === $discount || $discount['offer_price'] === $discount['original_price'] ) {
 			return $original_html;
 		}
 
-		return '<del aria-hidden="true">' . $this->format_price( $discount['original_price'] ) . '</del> <ins>' . $this->format_price( $discount['offer_price'] ) . '</ins>';
+		return '<del aria-hidden="true">' . $this->format_price( $discount['original_price'] ) . '</del> <ins>'
+			. $this->format_price( $discount['offer_price'] ) . '</ins>';
 	}
 
 	/**
@@ -403,8 +421,14 @@ final class StoreApiExtender {
 				$product_id = (int) ( $cart_item['product_id'] ?? 0 );
 				if ( $product_id > 0 ) {
 					$context['cart_product_ids'][] = $product_id;
-					$context['cart_category_ids']  = array_merge( $context['cart_category_ids'], $this->product_term_ids( $product_id, 'product_cat' ) );
-					$context['cart_tag_ids']       = array_merge( $context['cart_tag_ids'], $this->product_term_ids( $product_id, 'product_tag' ) );
+					$context['cart_category_ids']  = array_merge(
+						$context['cart_category_ids'],
+						$this->product_term_ids( $product_id, 'product_cat' )
+					);
+					$context['cart_tag_ids']       = array_merge(
+						$context['cart_tag_ids'],
+						$this->product_term_ids( $product_id, 'product_tag' )
+					);
 				}
 			}
 		}
@@ -417,13 +441,21 @@ final class StoreApiExtender {
 		if ( function_exists( 'get_current_user_id' ) ) {
 			$customer_id = get_current_user_id();
 			if ( $customer_id > 0 ) {
-				$context['customer_order_count']    = function_exists( 'wc_get_customer_order_count' ) ? wc_get_customer_order_count( $customer_id ) : 0;
-				$context['customer_lifetime_spend'] = function_exists( 'wc_get_customer_total_spent' ) ? wc_get_customer_total_spent( $customer_id ) : '0';
+				$context['customer_order_count']    = function_exists( 'wc_get_customer_order_count' )
+					? wc_get_customer_order_count( $customer_id )
+					: 0;
+				$context['customer_lifetime_spend'] = function_exists( 'wc_get_customer_total_spent' )
+					? wc_get_customer_total_spent( $customer_id )
+					: '0';
 			}
 		}
 
 		// Merchant previews should remain inspectable even after a local dismiss action.
-		if ( true === $context['is_preview'] || ( function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ) ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown
+		if (
+			true === $context['is_preview']
+			// phpcs:ignore WordPress.WP.Capabilities.Unknown
+			|| ( function_exists( 'current_user_can' ) && current_user_can( 'manage_woocommerce' ) )
+		) {
 			$context['dismissed_offer_ids'] = [];
 		}
 

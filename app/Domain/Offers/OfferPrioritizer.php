@@ -131,9 +131,13 @@ final class OfferPrioritizer {
 		}
 
 		$offer_id   = (int) ( $offer['id'] ?? 0 );
-		$dismissed  = is_array( $context['dismissed_offer_ids'] ?? null ) ? array_map( 'intval', $context['dismissed_offer_ids'] ) : [];
+		$dismissed  = is_array( $context['dismissed_offer_ids'] ?? null )
+			? array_map( 'intval', $context['dismissed_offer_ids'] )
+			: [];
 		$product_id = (int) ( $meta['_ub_offer_product_id'] ?? 0 );
-		$cart_ids   = is_array( $context['cart_product_ids'] ?? null ) ? array_map( 'intval', $context['cart_product_ids'] ) : [];
+		$cart_ids   = is_array( $context['cart_product_ids'] ?? null )
+			? array_map( 'intval', $context['cart_product_ids'] )
+			: [];
 		$in_cart    = in_array( $product_id, $cart_ids, true );
 
 		if ( in_array( $offer_id, $dismissed, true ) ) {

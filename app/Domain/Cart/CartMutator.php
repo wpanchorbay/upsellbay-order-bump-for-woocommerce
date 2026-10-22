@@ -128,7 +128,9 @@ final class CartMutator {
 
 		$meta       = is_array( $offer['meta'] ?? null ) ? $offer['meta'] : [];
 		$product_id = (int) $meta['_ub_offer_product_id'];
-		$discount   = is_array( $validation['discount'] ?? null ) ? $validation['discount'] : $this->discounts->calculate( '0', $meta );
+		$discount   = is_array( $validation['discount'] ?? null )
+			? $validation['discount']
+			: $this->discounts->calculate( '0', $meta );
 		$item_data  = [
 			Constants::ATTRIBUTION_OFFER_ID        => $offer_id,
 			Constants::ATTRIBUTION_OFFER_TYPE      => $meta['_ub_offer_type'],
@@ -155,7 +157,12 @@ final class CartMutator {
 			];
 		}
 
-		$this->session->accept_offer( $offer_id, $placement, $cart_item_key, [ 'source_order_id' => (int) ( $context['source_order_id'] ?? 0 ) ] );
+		$this->session->accept_offer(
+			$offer_id,
+			$placement,
+			$cart_item_key,
+			[ 'source_order_id' => (int) ( $context['source_order_id'] ?? 0 ) ]
+		);
 
 		return [
 			'success'         => true,

@@ -68,7 +68,9 @@ final class Request {
 			}
 
 			if ( is_string( $key ) && in_array( $key, $rich_keys, true ) ) {
-				$clean[ $key ] = function_exists( 'wp_kses_post' ) ? wp_kses_post( $string ) : wp_strip_all_tags( $string );
+				$clean[ $key ] = function_exists( 'wp_kses_post' )
+					? wp_kses_post( $string )
+					: wp_strip_all_tags( $string );
 				continue;
 			}
 

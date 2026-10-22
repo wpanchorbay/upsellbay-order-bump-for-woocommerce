@@ -74,7 +74,13 @@ final class PublicOfferRoutes {
 	 * @param callable    $rate_limit   Rate limiter.
 	 * @param Settings    $settings     Plugin settings.
 	 */
-	public function __construct( callable $offer_loader, CartMutator $cart, CartSession $session, callable $rate_limit, Settings $settings ) {
+	public function __construct(
+		callable $offer_loader,
+		CartMutator $cart,
+		CartSession $session,
+		callable $rate_limit,
+		Settings $settings
+	) {
 		$this->offer_loader = $offer_loader;
 		$this->cart         = $cart;
 		$this->session      = $session;
@@ -230,7 +236,12 @@ final class PublicOfferRoutes {
 			: $this->cart->remove( (int) $params['offer_id'] );
 
 		if ( true === ( $params['accepted'] ?? false ) && true === ( $result['success'] ?? false ) ) {
-			Hooks::action( 'offer_accepted', (int) $params['offer_id'], (string) ( $params['placement'] ?? 'checkout_bump' ), $result );
+			Hooks::action(
+				'offer_accepted',
+				(int) $params['offer_id'],
+				(string) ( $params['placement'] ?? 'checkout_bump' ),
+				$result
+			);
 		}
 
 		if ( true !== ( $result['success'] ?? false ) && isset( $result['errors'] ) ) {
@@ -249,15 +260,39 @@ final class PublicOfferRoutes {
 		$first = $errors[0] ?? 'unknown';
 
 		return match ( $first ) {
-			'product_in_stock'     => __( 'This product is currently out of stock.', 'upsellbay-order-bump-for-woocommerce' ),
-			'product_purchasable'  => __( 'This product is not currently available for purchase.', 'upsellbay-order-bump-for-woocommerce' ),
+			'product_in_stock'     => __(
+				'This product is currently out of stock.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
+			'product_purchasable'  => __(
+				'This product is not currently available for purchase.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
 			'missing_product'      => __( 'This product could not be found.', 'upsellbay-order-bump-for-woocommerce' ),
-			'rules_failed'         => __( 'You are no longer eligible for this offer.', 'upsellbay-order-bump-for-woocommerce' ),
-			'placement_mismatch'   => __( 'This offer is not valid for this placement.', 'upsellbay-order-bump-for-woocommerce' ),
-			'subscription_discount_blocked' => __( 'Discounts cannot be applied to subscription products.', 'upsellbay-order-bump-for-woocommerce' ),
-			'add_to_cart_failed'   => __( 'This product could not be added to your cart. Please try again.', 'upsellbay-order-bump-for-woocommerce' ),
-			'unsupported_product_type' => __( 'This product is not supported as an offer.', 'upsellbay-order-bump-for-woocommerce' ),
-			default                => __( 'Unable to add this offer. Please try again.', 'upsellbay-order-bump-for-woocommerce' ),
+			'rules_failed'         => __(
+				'You are no longer eligible for this offer.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
+			'placement_mismatch'   => __(
+				'This offer is not valid for this placement.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
+			'subscription_discount_blocked' => __(
+				'Discounts cannot be applied to subscription products.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
+			'add_to_cart_failed'   => __(
+				'This product could not be added to your cart. Please try again.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
+			'unsupported_product_type' => __(
+				'This product is not supported as an offer.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
+			default                => __(
+				'Unable to add this offer. Please try again.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
 		};
 	}
 
@@ -290,8 +325,14 @@ final class PublicOfferRoutes {
 				$product_id = (int) ( $cart_item['product_id'] ?? 0 );
 				if ( $product_id > 0 ) {
 					$context['cart_product_ids'][] = $product_id;
-					$context['cart_category_ids']  = array_merge( $context['cart_category_ids'], $this->product_term_ids( $product_id, 'product_cat' ) );
-					$context['cart_tag_ids']       = array_merge( $context['cart_tag_ids'], $this->product_term_ids( $product_id, 'product_tag' ) );
+					$context['cart_category_ids']  = array_merge(
+						$context['cart_category_ids'],
+						$this->product_term_ids( $product_id, 'product_cat' )
+					);
+					$context['cart_tag_ids']       = array_merge(
+						$context['cart_tag_ids'],
+						$this->product_term_ids( $product_id, 'product_tag' )
+					);
 				}
 			}
 		}
@@ -304,8 +345,12 @@ final class PublicOfferRoutes {
 		if ( function_exists( 'get_current_user_id' ) ) {
 			$customer_id = get_current_user_id();
 			if ( $customer_id > 0 ) {
-				$context['customer_order_count']    = function_exists( 'wc_get_customer_order_count' ) ? wc_get_customer_order_count( $customer_id ) : 0;
-				$context['customer_lifetime_spend'] = function_exists( 'wc_get_customer_total_spent' ) ? wc_get_customer_total_spent( $customer_id ) : '0';
+				$context['customer_order_count']    = function_exists( 'wc_get_customer_order_count' )
+					? wc_get_customer_order_count( $customer_id )
+					: 0;
+				$context['customer_lifetime_spend'] = function_exists( 'wc_get_customer_total_spent' )
+					? wc_get_customer_total_spent( $customer_id )
+					: '0';
 			}
 		}
 
@@ -527,7 +572,9 @@ final class PublicOfferRoutes {
 			}
 		}
 
-		$address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$address = isset( $_SERVER['REMOTE_ADDR'] )
+			? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) )
+			: '';
 
 		return '' === $address ? 'guest' : 'ip:' . hash( 'sha256', $address );
 	}

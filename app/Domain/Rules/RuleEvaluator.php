@@ -83,16 +83,57 @@ final class RuleEvaluator {
 	 */
 	private function evaluate_rule( array $rule, array $context ): bool {
 		$result = match ( $rule['type'] ) {
-			'cart_product'                  => $this->compare_list( $context['cart_product_ids'] ?? [], $rule['operator'], $rule['value'] ),
-			'cart_category'                 => $this->compare_list( $context['cart_category_ids'] ?? [], $rule['operator'], $rule['value'] ),
-			'cart_tag'                      => $this->compare_list( $context['cart_tag_ids'] ?? [], $rule['operator'], $rule['value'] ),
-			'cart_subtotal'                 => $this->compare_number( $context['cart_subtotal'] ?? 0, $rule['operator'], $rule['value'] ),
-			'viewed_product'                => $this->compare_list( [ $context['viewed_product_id'] ?? 0 ], $rule['operator'], $rule['value'] ),
-			'user_role'                     => $this->compare_list( $context['user_roles'] ?? [], $rule['operator'], $rule['value'], false ),
-			'customer_order_count'          => $this->compare_number( $context['customer_order_count'] ?? 0, $rule['operator'], $rule['value'] ),
-			'customer_lifetime_spend'       => $this->compare_number( $context['customer_lifetime_spend'] ?? 0, $rule['operator'], $rule['value'] ),
-			'stock_status'                  => $this->compare_scalar( (string) ( $context['stock_status'] ?? '' ), $rule['operator'], (string) $rule['value'] ),
-			'exclude_if_product_in_cart'    => ! $this->compare_list( $context['cart_product_ids'] ?? [], 'in', $rule['value'] ),
+			'cart_product'                  => $this->compare_list(
+				$context['cart_product_ids'] ?? [],
+				$rule['operator'],
+				$rule['value']
+			),
+			'cart_category'                 => $this->compare_list(
+				$context['cart_category_ids'] ?? [],
+				$rule['operator'],
+				$rule['value']
+			),
+			'cart_tag'                      => $this->compare_list(
+				$context['cart_tag_ids'] ?? [],
+				$rule['operator'],
+				$rule['value']
+			),
+			'cart_subtotal'                 => $this->compare_number(
+				$context['cart_subtotal'] ?? 0,
+				$rule['operator'],
+				$rule['value']
+			),
+			'viewed_product'                => $this->compare_list(
+				[ $context['viewed_product_id'] ?? 0 ],
+				$rule['operator'],
+				$rule['value']
+			),
+			'user_role'                     => $this->compare_list(
+				$context['user_roles'] ?? [],
+				$rule['operator'],
+				$rule['value'],
+				false
+			),
+			'customer_order_count'          => $this->compare_number(
+				$context['customer_order_count'] ?? 0,
+				$rule['operator'],
+				$rule['value']
+			),
+			'customer_lifetime_spend'       => $this->compare_number(
+				$context['customer_lifetime_spend'] ?? 0,
+				$rule['operator'],
+				$rule['value']
+			),
+			'stock_status'                  => $this->compare_scalar(
+				(string) ( $context['stock_status'] ?? '' ),
+				$rule['operator'],
+				(string) $rule['value']
+			),
+			'exclude_if_product_in_cart'    => ! $this->compare_list(
+				$context['cart_product_ids'] ?? [],
+				'in',
+				$rule['value']
+			),
 			default                         => false,
 		};
 

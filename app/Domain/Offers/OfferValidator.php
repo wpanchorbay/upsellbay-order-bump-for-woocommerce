@@ -64,7 +64,11 @@ final class OfferValidator {
 	 * @param callable|null $product_exists Optional product existence callback.
 	 * @param callable|null $product_context Optional product context callback.
 	 */
-	public function __construct( OfferSchema $schema, ?callable $product_exists = null, ?callable $product_context = null ) {
+	public function __construct(
+		OfferSchema $schema,
+		?callable $product_exists = null,
+		?callable $product_context = null
+	) {
 		$this->schema           = $schema;
 		$this->rule_definitions = new RuleDefinitions();
 		$this->product_exists   = $product_exists ?? static function ( int $product_id ): bool {
@@ -145,18 +149,51 @@ final class OfferValidator {
 		$normalized['_ub_trigger_product_ids']      = $this->int_list( $normalized['_ub_trigger_product_ids'] );
 		$normalized['_ub_trigger_category_ids']     = $this->int_list( $normalized['_ub_trigger_category_ids'] );
 		$normalized['_ub_discount_type']            = $this->sanitize_key( $normalized['_ub_discount_type'] );
-		$normalized['_ub_discount_value']           = number_format( max( 0, (float) $normalized['_ub_discount_value'] ), 6, '.', '' );
-		$normalized['_ub_offer_goal']               = in_array( $normalized['_ub_offer_goal'], [ 'add_on' ], true ) ? $normalized['_ub_offer_goal'] : 'add_on';
-		$normalized['_ub_reason_label']             = substr( $this->sanitize_text( $normalized['_ub_reason_label'] ), 0, 80 );
+		$normalized['_ub_discount_value']           = number_format(
+			max( 0, (float) $normalized['_ub_discount_value'] ),
+			6,
+			'.',
+			''
+		);
+		$normalized['_ub_offer_goal']               = in_array( $normalized['_ub_offer_goal'], [ 'add_on' ], true )
+			? $normalized['_ub_offer_goal']
+			: 'add_on';
+		$normalized['_ub_reason_label']             = substr(
+			$this->sanitize_text( $normalized['_ub_reason_label'] ),
+			0,
+			80
+		);
 		$normalized['_ub_conflict_override']        = $this->to_bool( $normalized['_ub_conflict_override'] );
-		$normalized['_ub_conflict_override_reason'] = substr( $this->sanitize_text( $normalized['_ub_conflict_override_reason'] ), 0, 240 );
-		$normalized['_ub_section_heading']          = substr( $this->sanitize_text( $normalized['_ub_section_heading'] ), 0, 80 );
-		$normalized['_ub_headline']                 = substr( $this->sanitize_text( $normalized['_ub_headline'] ), 0, 80 );
+		$normalized['_ub_conflict_override_reason'] = substr(
+			$this->sanitize_text( $normalized['_ub_conflict_override_reason'] ),
+			0,
+			240
+		);
+		$normalized['_ub_section_heading']          = substr(
+			$this->sanitize_text( $normalized['_ub_section_heading'] ),
+			0,
+			80
+		);
+		$normalized['_ub_headline']                 = substr(
+			$this->sanitize_text( $normalized['_ub_headline'] ),
+			0,
+			80
+		);
 		$normalized['_ub_body']                     = substr( $this->sanitize_html( $normalized['_ub_body'] ), 0, 240 );
-		$normalized['_ub_button_text']              = substr( $this->sanitize_text( $normalized['_ub_button_text'] ), 0, 40 );
-		$normalized['_ub_rules']                    = is_array( $normalized['_ub_rules'] ) ? $normalized['_ub_rules'] : [];
-		$normalized['_ub_rules_match']              = in_array( $normalized['_ub_rules_match'], [ 'all', 'any' ], true ) ? $normalized['_ub_rules_match'] : 'all';
-		$normalized['_ub_placement_config']         = is_array( $normalized['_ub_placement_config'] ) ? $normalized['_ub_placement_config'] : [];
+		$normalized['_ub_button_text']              = substr(
+			$this->sanitize_text( $normalized['_ub_button_text'] ),
+			0,
+			40
+		);
+		$normalized['_ub_rules']                    = is_array( $normalized['_ub_rules'] )
+			? $normalized['_ub_rules']
+			: [];
+		$normalized['_ub_rules_match']              = in_array( $normalized['_ub_rules_match'], [ 'all', 'any' ], true )
+			? $normalized['_ub_rules_match']
+			: 'all';
+		$normalized['_ub_placement_config']         = is_array( $normalized['_ub_placement_config'] )
+			? $normalized['_ub_placement_config']
+			: [];
 		$normalized['_ub_show_image']               = $this->to_bool( $normalized['_ub_show_image'] );
 		$normalized['_ub_hide_if_in_cart']          = $this->to_bool( $normalized['_ub_hide_if_in_cart'] ?? true );
 		$normalized['_ub_start_at']                 = $this->normalize_datetime( $normalized['_ub_start_at'] );
@@ -194,7 +231,9 @@ final class OfferValidator {
 	 * @param mixed $value Raw value.
 	 */
 	private function sanitize_key( $value ): string {
-		return function_exists( 'sanitize_key' ) ? sanitize_key( (string) $value ) : strtolower( preg_replace( '/[^a-z0-9_\-]/i', '', (string) $value ) ?? '' );
+		return function_exists( 'sanitize_key' )
+			? sanitize_key( (string) $value )
+			: strtolower( preg_replace( '/[^a-z0-9_\-]/i', '', (string) $value ) ?? '' );
 	}
 
 	/**
@@ -203,8 +242,10 @@ final class OfferValidator {
 	 * @param mixed $value Raw value.
 	 */
 	private function sanitize_text( $value ): string {
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
-		return function_exists( 'sanitize_text_field' ) ? sanitize_text_field( (string) $value ) : trim( strip_tags( (string) $value ) );
+		return function_exists( 'sanitize_text_field' )
+			? sanitize_text_field( (string) $value )
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
+			: trim( strip_tags( (string) $value ) );
 	}
 
 	/**
@@ -305,7 +346,8 @@ final class OfferValidator {
 
 			$product_type = (string) ( $product['type'] ?? 'simple' );
 			if ( ! in_array( $product_type, [ 'simple', 'variation' ], true ) ) {
-				$errors['_ub_offer_product_id_type'] = 'Offers require a simple product or variation. Composite, bundle, grouped, and variable-parent products are not supported as offer targets on any placement.';
+				$errors['_ub_offer_product_id_type'] = 'Offers require a simple product or variation. '
+					. 'Composite, bundle, grouped, and variable-parent products are not supported as offer targets on any placement.';
 			}
 
 			if ( true === ( $product['subscription'] ?? false ) && 'none' !== $meta['_ub_discount_type'] ) {
@@ -321,7 +363,10 @@ final class OfferValidator {
 			$errors['_ub_discount_value_percent'] = 'Percentage discount cannot be greater than 100.';
 		}
 
-		$position_error = $this->validate_placement_position( (string) $meta['_ub_offer_type'], $meta['_ub_placement_config'] );
+		$position_error = $this->validate_placement_position(
+			(string) $meta['_ub_offer_type'],
+			$meta['_ub_placement_config']
+		);
 		if ( '' !== $position_error ) {
 			$errors['_ub_placement_config'] = $position_error;
 		}
@@ -569,7 +614,9 @@ final class OfferValidator {
 			'in_stock'     => ! method_exists( $product, 'is_in_stock' ) || $product->is_in_stock(),
 			'stock_status' => method_exists( $product, 'get_stock_status' ) ? $product->get_stock_status() : '',
 			'type'         => method_exists( $product, 'get_type' ) ? $product->get_type() : 'simple',
-			'subscription' => class_exists( '\WC_Subscriptions_Product' ) && \WC_Subscriptions_Product::is_subscription( $product ),
+			'subscription' => class_exists( '\WC_Subscriptions_Product' ) && \WC_Subscriptions_Product::is_subscription(
+				$product
+			),
 		];
 	}
 }

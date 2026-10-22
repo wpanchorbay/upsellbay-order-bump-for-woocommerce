@@ -63,7 +63,12 @@ final class DiscountCalculator {
 		 * @param float                $original    Original product price.
 		 * @param array<string, mixed> $meta        Offer meta.
 		 */
-		$offer_price     = (float) Hooks::filter( 'offer_price', $this->format_decimal( $offer_price ), $original, $meta );
+		$offer_price     = (float) Hooks::filter(
+			'offer_price',
+			$this->format_decimal( $offer_price ),
+			$original,
+			$meta
+		);
 		$discount_amount = max( 0.0, $original - $offer_price );
 		/**
 		 * Filter the calculated discount amount after server-side validation.
@@ -75,7 +80,13 @@ final class DiscountCalculator {
 		 * @param float                $offer_price     Offer price.
 		 * @param array<string, mixed> $meta            Offer meta.
 		 */
-		$discount_amount = (float) Hooks::filter( 'discount_amount', $this->format_decimal( $discount_amount ), $original, $offer_price, $meta );
+		$discount_amount = (float) Hooks::filter(
+			'discount_amount',
+			$this->format_decimal( $discount_amount ),
+			$original,
+			$offer_price,
+			$meta
+		);
 
 		return [
 			'original_price'  => $this->format_decimal( $original ),
