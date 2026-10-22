@@ -455,6 +455,8 @@ final class Plugin {
 			4
 		);
 
+		add_filter( 'woocommerce_hidden_order_itemmeta', [ $this, 'hide_attribution_item_meta' ] );
+
 		// Extension seam: add-ons can hook into this to register additional services.
 		Hooks::action( 'register_services', $this->container );
 	}
@@ -466,6 +468,38 @@ final class Plugin {
 	 */
 	public function register_admin_pages(): void {
 		$this->container->get( AdminPageRegistrar::class )->register_pages();
+	}
+
+	/**
+	 * Keep the attribution meta off the admin order screen.
+	 *
+	 * The admin order view lists every item meta key, underscore or not, unless
+	 * it is named here.
+	 *
+	 * @since 1.0.2
+	 *
+	 * @param mixed $hidden Meta keys WooCommerce already hides.
+	 * @return array<int, string>
+	 */
+	public function hide_attribution_item_meta( $hidden ): array {
+		return array_values(
+			array_unique(
+				array_merge(
+					is_array( $hidden ) ? $hidden : [],
+					[
+						Constants::ATTRIBUTION_OFFER_ID,
+						Constants::ATTRIBUTION_OFFER_TYPE,
+						Constants::ATTRIBUTION_OFFER_PLACEMENT,
+						Constants::ATTRIBUTION_DISCOUNT_TYPE,
+						Constants::ATTRIBUTION_DISCOUNT_AMOUNT,
+						Constants::ATTRIBUTION_SOURCE_CONTEXT,
+						Constants::ATTRIBUTION_SOURCE_ORDER_ID,
+						Constants::ATTRIBUTION_SOURCE_OFFER_ID,
+						Constants::ATTRIBUTION_FOLLOW_ON_ORDER,
+					]
+				)
+			)
+		);
 	}
 
 	/**
