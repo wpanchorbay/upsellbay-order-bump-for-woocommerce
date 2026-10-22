@@ -15,7 +15,7 @@ if ( file_exists( $autoloader ) ) {
 
 // Define plugin constants if not already defined
 if ( ! defined( 'UPSELLBAY_VERSION' ) ) {
-	define( 'UPSELLBAY_VERSION', '1.0.1' );
+	define( 'UPSELLBAY_VERSION', '1.0.2' );
 }
 if ( ! defined( 'UPSELLBAY_FILE' ) ) {
 	define( 'UPSELLBAY_FILE', dirname( __DIR__, 2 ) . '/upsellbay-order-bump-for-woocommerce.php' );
@@ -100,6 +100,80 @@ if ( ! function_exists( 'wp_kses_post' ) ) {
 if ( ! function_exists( 'wp_kses' ) ) {
 	function wp_kses( string $string, array $allowed_html ): string {
 		return strip_tags( $string );
+	}
+}
+
+if ( ! function_exists( 'wp_strip_all_tags' ) ) {
+	function wp_strip_all_tags( string $text ): string {
+		return trim( strip_tags( $text ) );
+	}
+}
+
+// Plain price markup as wc_price() prints it for a single amount.
+if ( ! function_exists( 'wc_price' ) ) {
+	function wc_price( float $price ): string {
+		return '<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&#36;</span>'
+			. number_format( $price, 2 ) . '</bdi></span>';
+	}
+}
+
+/**
+ * Display price as the shop shows it. Tests stand in for the "display prices in
+ * the shop" tax setting by setting $GLOBALS['upsellbay_test_tax_multiplier']
+ * (1.2 = tax added for display).
+ */
+if ( ! function_exists( 'wc_get_price_to_display' ) ) {
+	function wc_get_price_to_display( $product, array $args = [] ) {
+		$price = $args['price'] ?? $product->get_price();
+
+		return (float) $price * (float) ( $GLOBALS['upsellbay_test_tax_multiplier'] ?? 1.0 );
+	}
+}
+
+/**
+ * Controllable wc_get_product() stub: tests populate
+ * $GLOBALS['upsellbay_test_products'] keyed by ID.
+ */
+if ( ! function_exists( 'wc_get_product' ) ) {
+	function wc_get_product( $product_id = 0 ) {
+		return $GLOBALS['upsellbay_test_products'][ (int) $product_id ] ?? false;
+	}
+}
+
+/**
+ * Storefront conditionals and script enqueue stand-ins. Everything defaults to
+ * "not on checkout, not admin" so tests that do not care see no change; tests
+ * flip $GLOBALS['upsellbay_test_is_checkout'] and ['upsellbay_test_blocks'] (a
+ * list of block names the current post contains) and read the enqueue log from
+ * $GLOBALS['upsellbay_test_enqueued_scripts'].
+ */
+if ( ! function_exists( 'is_checkout' ) ) {
+	function is_checkout(): bool {
+		return true === ( $GLOBALS['upsellbay_test_is_checkout'] ?? false );
+	}
+}
+
+if ( ! function_exists( 'has_block' ) ) {
+	function has_block( string $block_name, $post = null ): bool {
+		return in_array( $block_name, (array) ( $GLOBALS['upsellbay_test_blocks'] ?? [] ), true );
+	}
+}
+
+if ( ! function_exists( 'is_admin' ) ) {
+	function is_admin(): bool {
+		return false;
+	}
+}
+
+if ( ! function_exists( 'plugins_url' ) ) {
+	function plugins_url( string $path = '', string $plugin = '' ): string {
+		return 'http://example.test/wp-content/plugins/' . ltrim( $path, '/' );
+	}
+}
+
+if ( ! function_exists( 'wp_enqueue_script' ) ) {
+	function wp_enqueue_script( string $handle, string $src = '', array $deps = [], $ver = false, $in_footer = false ): void {
+		$GLOBALS['upsellbay_test_enqueued_scripts'][] = $handle;
 	}
 }
 

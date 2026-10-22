@@ -1,4 +1,4 @@
-import { registerPlugin } from '@wordpress/plugins';
+import { registerPlugin, getPlugin } from '@wordpress/plugins';
 const { ExperimentalOrderMeta } = window.wc.blocksCheckout;
 import { useState, useEffect, useRef } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
@@ -154,8 +154,17 @@ const CheckoutBumpList = ( { extensions } ) => {
 	);
 };
 
+const PLUGIN_NAME = 'upsellbay-checkout-bumps';
+
 export const registerCheckoutBumps = () => {
-	registerPlugin( 'upsellbay-checkout-bumps', {
+	// registerPlugin() throws, and logs a console error, when the name is taken.
+	// The UpsellBay Pro add-on registers the same bump surface, so a second
+	// registration is skipped instead of failing.
+	if ( typeof getPlugin === 'function' && getPlugin( PLUGIN_NAME ) ) {
+		return;
+	}
+
+	registerPlugin( PLUGIN_NAME, {
 		render: ( { extensions } ) => (
 			<ExperimentalOrderMeta>
 				<CheckoutBumpList extensions={ extensions } />

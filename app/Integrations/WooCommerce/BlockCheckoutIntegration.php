@@ -63,8 +63,25 @@ final class BlockCheckoutIntegration {
 	 */
 	public function register_hooks(): void {
 		if ( function_exists( 'add_action' ) ) {
-			add_action( 'woocommerce_blocks_checkout_block_registration', [ $this, 'enqueue_asset' ] );
+			// The registration hook fires on `init`, before the request is parsed, so it cannot
+			// tell a checkout page from any other. Enqueue once the query is known instead.
+			add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_asset' ] );
 		}
+	}
+
+	/**
+	 * Whether the current request renders a Block Checkout page.
+	 *
+	 * @since 1.0.2
+	 *
+	 * @return bool
+	 */
+	private function is_checkout_page(): bool {
+		if ( function_exists( 'is_checkout' ) && is_checkout() ) {
+			return true;
+		}
+
+		return function_exists( 'has_block' ) && has_block( 'woocommerce/checkout' );
 	}
 
 	/**
@@ -77,12 +94,13 @@ final class BlockCheckoutIntegration {
 			return;
 		}
 
-		// This fires from the Checkout block's integration registry on `init`,
-		// which runs on admin and REST requests too — not just the storefront.
-		// Without this the block script, storefront CSS, and inline styles were
-		// enqueued everywhere, and ensure_token() ran against a session that does
-		// not exist outside frontend requests.
+		// Keep the script, storefront CSS and token off admin screens and off every
+		// storefront page that is not the checkout.
 		if ( function_exists( 'is_admin' ) && is_admin() ) {
+			return;
+		}
+
+		if ( ! $this->is_checkout_page() ) {
 			return;
 		}
 
@@ -182,8 +200,10 @@ final class BlockCheckoutIntegration {
 		$css .= '--upsellbay-accent-text:' . esc_attr( $text_color ) . ';}';
 
 		if ( 'outline' === $button_style ) {
-			$css .= '.upsellbay-offer .upsellbay-offer__button{background:transparent;color:var(--upsellbay-text);border:1px solid var(--upsellbay-accent);}';
-			$css .= '.upsellbay-offer .upsellbay-offer__button:hover,.upsellbay-offer .upsellbay-offer__button:focus{background:var(--upsellbay-accent);color:var(--upsellbay-accent-text);}';
+			$css .= '.upsellbay-offer .upsellbay-offer__button{background:transparent;color:var(--upsellbay-text);'
+				. 'border:1px solid var(--upsellbay-accent);}';
+			$css .= '.upsellbay-offer .upsellbay-offer__button:hover,.upsellbay-offer .upsellbay-offer__button:focus{'
+				. 'background:var(--upsellbay-accent);color:var(--upsellbay-accent-text);}';
 		}
 
 		wp_add_inline_style( $handle, $css );
