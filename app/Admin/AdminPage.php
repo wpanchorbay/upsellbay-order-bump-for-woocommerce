@@ -226,7 +226,9 @@ final class AdminPage {
 		}
 
 		if ( 'offers' === $tab_id && 'edit' === $this->request_key( $request['action'] ?? '' ) ) {
-			return $base . ' › ' . __( 'Add Offer', 'upsellbay-order-bump-for-woocommerce' );
+			return $base . ' › ' . ( absint( $request['offer_id'] ?? 0 ) > 0
+				? __( 'Edit Offer', 'upsellbay-order-bump-for-woocommerce' )
+				: __( 'Add Offer', 'upsellbay-order-bump-for-woocommerce' ) );
 		}
 
 		return $base . ' › ' . $active_tab->label();

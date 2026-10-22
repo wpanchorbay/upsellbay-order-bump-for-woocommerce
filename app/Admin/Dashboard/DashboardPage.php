@@ -65,7 +65,7 @@ final class DashboardPage {
 					'upsellbay-order-bump-for-woocommerce'
 				)
 				. '</p>';
-			echo '<a href="' . esc_url( 'admin.php?page=upsellbay&tab=offers&action=add' )
+			echo '<a href="' . esc_url( 'admin.php?page=upsellbay&tab=offers&action=edit' )
 				. '" class="button button-primary button-hero">'
 				. esc_html__( 'Create your first offer', 'upsellbay-order-bump-for-woocommerce' ) . '</a>';
 			echo '</div>';
