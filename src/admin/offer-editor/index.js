@@ -15,6 +15,24 @@ document.addEventListener("click", (event) => {
 });
 
 /**
+ * Escape a value for use inside HTML text or a quoted attribute.
+ *
+ * Product names, SKUs and image URLs come from the catalogue, which shop
+ * managers and imports can edit; they must never reach `.html()` raw.
+ *
+ * @param {*} value Value to escape.
+ * @return {string} Escaped string.
+ */
+function escapeHtml(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+/**
  * UpsellBay product selector.
  *
  * Initializes a single product selector element. Reused by the offer product
@@ -112,16 +130,16 @@ function initProductSelector($selector, options) {
 
           if (products && products.length) {
             products.forEach((product) => {
-              const skuText = product.sku ? `SKU: ${product.sku}` : "";
+              const skuText = product.sku ? `SKU: ${escapeHtml(product.sku)}` : "";
               const $result = $(`
-								<div class="upsellbay-product-selector__result" data-id="${product.id}">
+								<div class="upsellbay-product-selector__result" data-id="${escapeHtml(product.id)}">
 									<div class="upsellbay-product-selector__result-image">
-										${product.image ? `<img src="${product.image}" alt="">` : ""}
+										${product.image ? `<img src="${escapeHtml(product.image)}" alt="">` : ""}
 									</div>
 									<div class="upsellbay-product-selector__result-info">
-										<span class="upsellbay-product-selector__result-name">${product.name}</span>
+										<span class="upsellbay-product-selector__result-name">${escapeHtml(product.name)}</span>
 										<span class="upsellbay-product-selector__result-meta">${
-                    product.id ? `ID: ${product.id}` : ""
+                    product.id ? `ID: ${escapeHtml(product.id)}` : ""
                   } ${skuText ? `| ${skuText}` : ""}</span>
 									</div>
 								</div>
@@ -232,10 +250,10 @@ function initProductSelector($selector, options) {
       .html(
         `
 			<div class="upsellbay-product-selector__result-image">
-				${product.image ? `<img src="${product.image}" alt="">` : ""}
+				${product.image ? `<img src="${escapeHtml(product.image)}" alt="">` : ""}
 			</div>
 			<div class="upsellbay-product-selector__result-info">
-				<span class="upsellbay-product-selector__result-name">${product.name}</span>
+				<span class="upsellbay-product-selector__result-name">${escapeHtml(product.name)}</span>
 				<span class="upsellbay-product-selector__result-meta">${
           product.price || ""
         }</span>
@@ -439,7 +457,7 @@ window.jQuery(function ($) {
          $form.find('.upsellbay-product-selector__input-wrapper').hide();
          $form.find('[data-upsellbay-selection]').html(`
             <div class="upsellbay-product-selector__result-info">
-              <span class="upsellbay-product-selector__result-name">${__('Product ID:', 'upsellbay-order-bump-for-woocommerce')} ${productId}</span>
+              <span class="upsellbay-product-selector__result-name">${__('Product ID:', 'upsellbay-order-bump-for-woocommerce')} ${escapeHtml(productId)}</span>
               <span class="upsellbay-product-selector__result-meta">(${__('Restored from draft', 'upsellbay-order-bump-for-woocommerce')})</span>
             </div>
             <span class="upsellbay-product-selector__selection-remove">&times;</span>
@@ -814,15 +832,6 @@ window.jQuery(function ($) {
     // Since placement config is an object, we convert it to an array for the builder temporarily
     if (!isRules && !Array.isArray(items)) {
       items = Object.keys(items).map(key => ({ key: key, value: items[key] }));
-    }
-
-    function escapeHtml(value) {
-      return String(value || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
     }
 
     function normalizeRule(item) {

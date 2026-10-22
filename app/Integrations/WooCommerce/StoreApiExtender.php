@@ -19,8 +19,10 @@ use WPAnchorBay\UpsellBay\Core\Hooks;
 use WPAnchorBay\UpsellBay\Core\Settings;
 use WPAnchorBay\UpsellBay\Data\CartSession;
 use WPAnchorBay\UpsellBay\Data\OfferRepository;
+use WPAnchorBay\UpsellBay\Domain\Cart\CartLines;
 use WPAnchorBay\UpsellBay\Domain\Discounts\DiscountCalculator;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferPrioritizer;
+use WPAnchorBay\UpsellBay\Domain\Storefront\OfferPriceMarkup;
 use Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema;
 
 /**
@@ -331,9 +333,9 @@ final class StoreApiExtender {
 		// Render reason label, for example "Special Offer".
 		$reason_lbl_text = (string) ( $meta['_ub_reason_label'] ?? '' );
 
-		// Check if already in cart.
-		$cart_product_ids = $context['cart_product_ids'] ?? [];
-		$in_cart          = in_array( $product_id, $cart_product_ids, true );
+		// Ticked when the cart holds the line this offer added, which is what
+		// unticking removes. Another line of the same product does not tick it.
+		$in_cart = CartLines::has_offer_line( $context, (int) ( $offer['id'] ?? 0 ) );
 
 		return [
 			'id'              => (int) ( $offer['id'] ?? 0 ),
@@ -349,7 +351,7 @@ final class StoreApiExtender {
 			'product_id'      => $product_id,
 			'product_name'    => $product_name,
 			'image_url'       => $image_url,
-			'price_html'      => $this->get_offer_price_html( $product, $meta ),
+			'price_html'      => $this->get_offer_price_html( is_object( $product ) ? $product : null, $meta ),
 			'reason_label'    => $reason_lbl_text,
 			'in_cart'         => $in_cart,
 		];
@@ -363,31 +365,9 @@ final class StoreApiExtender {
 	 * @return string
 	 */
 	private function get_offer_price_html( ?object $product, array $meta ): string {
-		if ( ! is_object( $product ) || ! method_exists( $product, 'get_price' ) ) {
-			return '';
-		}
-
-		$original_price = (string) $product->get_price();
-		$original_html  = method_exists( $product, 'get_price_html' )
-			? (string) $product->get_price_html()
-			: $this->format_price( $original_price );
-		$discount       = $this->discounts->calculate( $original_price, $meta );
-
-		if ( null === $discount || $discount['offer_price'] === $discount['original_price'] ) {
-			return $original_html;
-		}
-
-		return '<del aria-hidden="true">' . $this->format_price( $discount['original_price'] ) . '</del> <ins>'
-			. $this->format_price( $discount['offer_price'] ) . '</ins>';
-	}
-
-	/**
-	 * Format a price for Store API offer payloads.
-	 *
-	 * @param string $price Price.
-	 */
-	private function format_price( string $price ): string {
-		return function_exists( 'wc_price' ) ? wc_price( $price ) : '$' . number_format( (float) $price, 2, '.', '' );
+		// Same markup as the classic checkout card, so both checkouts label
+		// the prices and show the saving the same way.
+		return ( new OfferPriceMarkup( $this->discounts ) )->inner_html( $product, $meta );
 	}
 
 	/**
@@ -417,6 +397,7 @@ final class StoreApiExtender {
 
 		if ( function_exists( 'WC' ) && isset( WC()->cart ) ) {
 			$context['cart_subtotal'] = (string) WC()->cart->get_subtotal();
+			$context['cart_lines']    = CartLines::from_cart_items( WC()->cart->get_cart() );
 			foreach ( WC()->cart->get_cart() as $cart_item ) {
 				$product_id = (int) ( $cart_item['product_id'] ?? 0 );
 				if ( $product_id > 0 ) {

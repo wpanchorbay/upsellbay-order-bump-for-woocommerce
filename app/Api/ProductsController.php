@@ -256,7 +256,10 @@ final class ProductsController {
 			'id'                 => $product->get_id(),
 			'name'               => $product->get_name(),
 			'sku'                => $product->get_sku(),
-			'price'              => $product->get_price_html(),
+			// The editor inserts this as markup. get_price_html() passes through
+			// the woocommerce_get_price_html filter, so any plugin or theme can
+			// put arbitrary HTML in it; allow only post-safe markup here.
+			'price'              => wp_kses_post( (string) $product->get_price_html() ),
 			'price_label'        => PriceLabel::for_product( $product ),
 			'price_raw'          => (string) $product->get_price(),
 			'regular_price_raw'  => $regular_min,

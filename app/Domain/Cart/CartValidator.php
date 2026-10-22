@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 use WPAnchorBay\UpsellBay\Domain\Discounts\DiscountCalculator;
+use WPAnchorBay\UpsellBay\Domain\Offers\OfferEligibility;
 use WPAnchorBay\UpsellBay\Domain\Rules\RuleEvaluator;
 
 /**
@@ -46,22 +47,33 @@ final class CartValidator {
 	private $product_loader;
 
 	/**
+	 * Shared eligibility predicate (status, placement, switches, schedule, triggers).
+	 *
+	 * @var OfferEligibility
+	 */
+	private OfferEligibility $eligibility;
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 1.0.0
+	 * @since 1.0.2 Added the `$eligibility` parameter.
 	 *
-	 * @param RuleEvaluator      $rules          Rule evaluator.
-	 * @param DiscountCalculator $discounts      Discount calculator.
-	 * @param callable|null      $product_loader Product loader.
+	 * @param RuleEvaluator         $rules          Rule evaluator.
+	 * @param DiscountCalculator    $discounts      Discount calculator.
+	 * @param callable|null         $product_loader Product loader.
+	 * @param OfferEligibility|null $eligibility    Shared eligibility predicate.
 	 */
 	public function __construct(
 		RuleEvaluator $rules,
 		DiscountCalculator $discounts,
-		?callable $product_loader = null
+		?callable $product_loader = null,
+		?OfferEligibility $eligibility = null
 	) {
 		$this->rules          = $rules;
 		$this->discounts      = $discounts;
 		$this->product_loader = $product_loader ?? [ $this, 'load_product' ];
+		$this->eligibility    = $eligibility ?? new OfferEligibility();
 	}
 
 	/**
@@ -78,14 +90,13 @@ final class CartValidator {
 		$meta       = is_array( $offer['meta'] ?? null ) ? $offer['meta'] : [];
 		$product_id = (int) ( $meta['_ub_offer_product_id'] ?? 0 );
 		$product    = $product_id > 0 ? ( $this->product_loader )( $product_id ) : null;
-		$errors     = [];
 
-		if ( ( $meta['_ub_offer_type'] ?? '' ) !== $placement ) {
-			$errors[] = 'placement_mismatch';
-		}
-		if ( 'active' !== ( $meta['_ub_status'] ?? '' ) ) {
-			$errors[] = 'inactive_offer';
-		}
+		// The same predicate the render path uses. Without it a shopper holding
+		// a session token could post any active offer ID and claim an expired,
+		// not-yet-started or trigger-mismatched offer's discount.
+		$rule_context = $this->context_for_product( $context, $product );
+		$errors       = $this->eligibility->reasons( $offer, $placement, $rule_context );
+
 		if ( ! is_array( $product ) ) {
 			$errors[] = 'missing_product';
 		} else {
@@ -108,8 +119,7 @@ final class CartValidator {
 			}
 		}
 
-		$rules        = is_array( $meta['_ub_rules'] ?? null ) ? $meta['_ub_rules'] : [];
-		$rule_context = $this->context_for_product( $context, $product );
+		$rules = is_array( $meta['_ub_rules'] ?? null ) ? $meta['_ub_rules'] : [];
 		if ( ! $this->rules->matches( $rules, (string) ( $meta['_ub_rules_match'] ?? 'all' ), $rule_context ) ) {
 			$errors[] = 'rules_failed';
 		}

@@ -31,6 +31,8 @@ function upsellbay_uninstall_site(): void {
 	delete_option( 'upsellbay_settings' );
 	delete_option( 'upsellbay_db_version' );
 
+	upsellbay_uninstall_rate_limit_transients();
+
 	$offers = get_posts(
 		[
 			'post_type'   => 'upsellbay_offer',
@@ -46,6 +48,45 @@ function upsellbay_uninstall_site(): void {
 
 	foreach ( $offers as $offer_id ) {
 		wp_delete_post( (int) $offer_id, true );
+	}
+}
+
+/**
+ * Remove the public-endpoint rate-limit transients from the current site.
+ *
+ * Their names end in a hash, so they cannot be listed by name. The names are
+ * read with a prepared query and each one is removed through
+ * delete_transient(), which also clears its timeout row and any object cache
+ * copy. Transients held only in a persistent object cache expire on their own
+ * within a minute.
+ *
+ * @since 1.0.2
+ */
+function upsellbay_uninstall_rate_limit_transients(): void {
+	global $wpdb;
+
+	$value_prefix   = '_transient_';
+	$timeout_prefix = '_transient_timeout_';
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off uninstall lookup of hashed transient names; no API lists them.
+	$names = $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			$wpdb->esc_like( $value_prefix . 'upsellbay_rate_' ) . '%',
+			$wpdb->esc_like( $timeout_prefix . 'upsellbay_rate_' ) . '%'
+		)
+	);
+
+	$transients = [];
+	foreach ( (array) $names as $name ) {
+		$name   = (string) $name;
+		$prefix = 0 === strpos( $name, $timeout_prefix ) ? $timeout_prefix : $value_prefix;
+
+		$transients[ substr( $name, strlen( $prefix ) ) ] = true;
+	}
+
+	foreach ( array_keys( $transients ) as $transient ) {
+		delete_transient( (string) $transient );
 	}
 }
 

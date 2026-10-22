@@ -50,6 +50,7 @@ if ( file_exists( $upsellbay_autoload ) ) {
 	require_once __DIR__ . '/app/Domain/Offers/OfferDefaults.php';
 	require_once __DIR__ . '/app/Domain/Offers/OfferValidator.php';
 	require_once __DIR__ . '/app/Domain/Offers/OfferPrioritizer.php';
+	require_once __DIR__ . '/app/Domain/Offers/OfferEligibility.php';
 	require_once __DIR__ . '/app/Domain/Rules/RuleDefinitions.php';
 	require_once __DIR__ . '/app/Domain/Rules/RuleParser.php';
 	require_once __DIR__ . '/app/Domain/Rules/RuleEvaluator.php';
@@ -57,12 +58,14 @@ if ( file_exists( $upsellbay_autoload ) ) {
 	require_once __DIR__ . '/app/Data/CartSession.php';
 	require_once __DIR__ . '/app/Domain/Discounts/DiscountCalculator.php';
 	require_once __DIR__ . '/app/Domain/Discounts/DiscountApplier.php';
+	require_once __DIR__ . '/app/Domain/Cart/CartLines.php';
 	require_once __DIR__ . '/app/Domain/Cart/CartValidator.php';
 	require_once __DIR__ . '/app/Domain/Cart/CartMutator.php';
 	require_once __DIR__ . '/app/Domain/Attribution/AttributionWriter.php';
 	require_once __DIR__ . '/app/Domain/Attribution/AttributionReader.php';
 	require_once __DIR__ . '/app/Domain/Storefront/OfferRendererInterface.php';
 	require_once __DIR__ . '/app/Domain/Storefront/AbstractOfferRenderer.php';
+	require_once __DIR__ . '/app/Domain/Storefront/OfferPriceMarkup.php';
 	require_once __DIR__ . '/app/Domain/Storefront/ClassicCheckoutBump.php';
 	require_once __DIR__ . '/app/Domain/Storefront/PlacementRenderer.php';
 	require_once __DIR__ . '/app/Domain/Storefront/StorefrontController.php';
@@ -73,6 +76,7 @@ if ( file_exists( $upsellbay_autoload ) ) {
 	require_once __DIR__ . '/app/Utils/TokenHelper.php';
 	require_once __DIR__ . '/app/Utils/RateLimiter.php';
 	require_once __DIR__ . '/app/Utils/ColorHelper.php';
+	require_once __DIR__ . '/app/Utils/PriceLabel.php';
 	require_once __DIR__ . '/app/Api/ProductsController.php';
 	require_once __DIR__ . '/app/Api/Routes/OfferPreviewRoute.php';
 	require_once __DIR__ . '/app/Api/Routes/ProductsRoute.php';

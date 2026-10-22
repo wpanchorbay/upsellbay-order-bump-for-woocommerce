@@ -77,7 +77,7 @@ final class OfferDefaults {
 					'upsellbay-order-bump-for-woocommerce'
 				),
 				'body'            => __(
-					'Add a relevant product before placing the order.',
+					'Add this item to your order before you pay.',
 					'upsellbay-order-bump-for-woocommerce'
 				),
 				'button_text'     => __( 'Add to order', 'upsellbay-order-bump-for-woocommerce' ),

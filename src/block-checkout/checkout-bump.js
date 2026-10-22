@@ -2,6 +2,7 @@ import { registerPlugin, getPlugin } from '@wordpress/plugins';
 const { ExperimentalOrderMeta } = window.wc.blocksCheckout;
 import { useState, useEffect, useRef } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
+import { speak } from '@wordpress/a11y';
 import { __ } from '@wordpress/i18n';
 
 // invalidateResolutionForStoreSelector() queues an async, unawaited
@@ -57,7 +58,9 @@ const reportView = async ( offerId ) => {
 
 const CheckoutBumpOffer = ( { offer } ) => {
 	const [ isLoading, setIsLoading ] = useState( false );
+	const [ isChecked, setIsChecked ] = useState( !! offer.in_cart );
 	const viewReported = useRef( false );
+	const checkboxRef = useRef( null );
 
 	useEffect( () => {
 		if ( viewReported.current ) {
@@ -68,10 +71,21 @@ const CheckoutBumpOffer = ( { offer } ) => {
 		reportView( offer.id );
 	}, [ offer.id ] );
 
+	// The server's cart is the source of truth once a refresh lands.
+	useEffect( () => {
+		setIsChecked( !! offer.in_cart );
+	}, [ offer.in_cart ] );
+
 	const handleToggle = async ( event ) => {
-		const isChecked = event.target.checked;
+		if ( isLoading ) {
+			return;
+		}
+
+		const nextChecked = event.target.checked;
+		setIsChecked( nextChecked );
 		setIsLoading( true );
 
+		let message;
 		try {
 			await apiFetch( {
 				path: '/upsellbay/v1/bump-toggle',
@@ -79,18 +93,34 @@ const CheckoutBumpOffer = ( { offer } ) => {
 				data: {
 					offer_id: offer.id,
 					placement: 'checkout_bump',
-					accepted: isChecked,
+					accepted: nextChecked,
 					token: window.upsellbayOBStorefront?.token || '',
 				},
 			} );
 
 			await refreshBlockCart();
+			message = nextChecked
+				? __( 'Offer added to your order.', 'upsellbay-order-bump-for-woocommerce' )
+				: __( 'Offer removed from your order.', 'upsellbay-order-bump-for-woocommerce' );
 		} catch ( error ) {
-			console.error( 'UpsellBay Toggle Error:', error );
-			// If it fails, revert the checkbox visually by letting the React state or block refresh handle it.
+			setIsChecked( ! nextChecked );
+			message =
+				error?.message ||
+				__( 'Unable to update this offer. Please try again.', 'upsellbay-order-bump-for-woocommerce' );
 		} finally {
 			setIsLoading( false );
 		}
+
+		// The checkbox is never disabled while saving, because disabling a
+		// focused control drops keyboard focus. If a re-render dropped it to
+		// the page anyway, bring it back; focus the shopper moved elsewhere
+		// stays where it is.
+		const checkbox = checkboxRef.current;
+		const active = checkbox ? checkbox.ownerDocument.activeElement : null;
+		if ( checkbox && checkbox.isConnected && ( ! active || active === checkbox.ownerDocument.body ) ) {
+			checkbox.focus( { preventScroll: true } );
+		}
+		speak( message );
 	};
 
 	let classes = 'upsellbay-offer upsellbay-offer--checkout_bump upsellbay-offer--checkout-compact';
@@ -102,34 +132,51 @@ const CheckoutBumpOffer = ( { offer } ) => {
 	}
 
 	const descId = `upsellbay-bump-desc-${ offer.id }`;
+	const nameId = `upsellbay-bump-name-${ offer.id }`;
+	const priceId = `upsellbay-bump-price-${ offer.id }`;
 
-		return (
-			<div className={ classes } data-upsellbay-placement="checkout_bump" data-upsellbay-offer-id={ offer.id }>
-				{ offer.image_url && (
-					<div className="upsellbay-offer__image">
-						<img src={ offer.image_url } alt={ offer.product_name } />
-					</div>
-				) }
-				<div className="upsellbay-offer__content">
+	// The checkbox is named by the headline; the product, the price and the
+	// body describe it.
+	const describedBy = [
+		offer.product_name ? nameId : '',
+		offer.price_html ? priceId : '',
+		offer.body ? descId : '',
+	]
+		.filter( Boolean )
+		.join( ' ' );
+
+	return (
+		<div className={ classes } data-upsellbay-placement="checkout_bump" data-upsellbay-offer-id={ offer.id }>
+			{ offer.image_url && (
+				<div className="upsellbay-offer__image">
+					{ /* The product name is visible text below, so the image is decorative. */ }
+					<img src={ offer.image_url } alt="" />
+				</div>
+			) }
+			<div className="upsellbay-offer__content">
 				<div className="upsellbay-offer__header">
 					<label className="upsellbay-offer__toggle">
-						<input 
-							type="checkbox" 
-							className="upsellbay-offer__checkbox" 
+						<input
+							ref={ checkboxRef }
+							type="checkbox"
+							className="upsellbay-offer__checkbox"
 							onChange={ handleToggle }
-							disabled={ isLoading }
-							checked={ offer.in_cart }
-							aria-describedby={ offer.body ? descId : undefined }
-							/>
-							<strong className="upsellbay-offer__headline">
-								{ offer.headline }
-								<span className="upsellbay-offer__badge">{ __( 'One-Time Offer', 'upsellbay-order-bump-for-woocommerce' ) }</span>
-							</strong>
-						</label>
+							aria-busy={ isLoading ? 'true' : undefined }
+							checked={ isChecked }
+							aria-describedby={ describedBy || undefined }
+						/>
+						<strong className="upsellbay-offer__headline">
+							{ offer.headline }
+							<span className="upsellbay-offer__badge">{ __( 'One-Time Offer', 'upsellbay-order-bump-for-woocommerce' ) }</span>
+						</strong>
+					</label>
 					{ offer.price_html && (
-						<div className="upsellbay-offer__price" dangerouslySetInnerHTML={ { __html: offer.price_html } } />
+						<div className="upsellbay-offer__price" id={ priceId } dangerouslySetInnerHTML={ { __html: offer.price_html } } />
 					) }
 				</div>
+				{ offer.product_name && (
+					<span className="upsellbay-offer__product-name" id={ nameId }>{ offer.product_name }</span>
+				) }
 				{ offer.body && (
 					<div className="upsellbay-offer__body" id={ descId } dangerouslySetInnerHTML={ { __html: offer.body } } />
 				) }

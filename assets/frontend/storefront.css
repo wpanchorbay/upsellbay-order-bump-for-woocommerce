@@ -88,6 +88,25 @@
 	opacity: 0.7;
 }
 
+.upsellbay-offer__price-saving {
+	display: block;
+	font-size: 0.85em;
+	font-weight: 400;
+}
+
+/* Not every theme ships the core screen-reader-text rule on the storefront. */
+.upsellbay-offer .screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
 .upsellbay-offer__button {
 	background: var(--upsellbay-accent);
 	border: 1px solid var(--upsellbay-accent);
@@ -157,7 +176,8 @@
 	align-items: flex-start;
 }
 
-.upsellbay-offer--checkout-compact .upsellbay-offer__body {
+.upsellbay-offer--checkout-compact .upsellbay-offer__body,
+.upsellbay-offer--checkout-compact .upsellbay-offer__product-name {
 	font-size: 0.9em;
 	margin-left: 28px;
 }
@@ -320,7 +340,8 @@
 	}
 
 	.upsellbay-offer__body,
-	.upsellbay-offer--checkout-compact .upsellbay-offer__body {
+	.upsellbay-offer--checkout-compact .upsellbay-offer__body,
+	.upsellbay-offer--checkout-compact .upsellbay-offer__product-name {
 		margin-left: 0;
 	}
 }

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-22T13:53:21+00:00\n"
+"POT-Creation-Date: 2026-10-22T15:22:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: upsellbay-order-bump-for-woocommerce\n"
@@ -638,14 +638,14 @@ msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1085
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1285
+#: src/admin/offer-editor/index.js:1294
 msgid "Updated price"
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1105
 #: app/Admin/Offers/OfferEditPage.php:1120
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1226
+#: src/admin/offer-editor/index.js:1235
 msgid "Select a product to preview the updated price."
 msgstr ""
 
@@ -674,26 +674,26 @@ msgstr ""
 #: app/Admin/Offers/OfferEditPage.php:1198
 #: app/Admin/Offers/OfferEditPage.php:1222
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1259
-#: src/admin/offer-editor/index.js:1277
+#: src/admin/offer-editor/index.js:1268
+#: src/admin/offer-editor/index.js:1286
 msgid "Variable products show the lowest and highest variation prices until a variation is selected on the storefront."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1210
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1267
+#: src/admin/offer-editor/index.js:1276
 msgid "No discount is applied, so the current product price is shown here."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1226
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1278
+#: src/admin/offer-editor/index.js:1287
 msgid "This is the price shoppers will see after the selected discount is applied."
 msgstr ""
 
 #: app/Admin/Offers/OfferEditPage.php:1345
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:735
+#: src/admin/offer-editor/index.js:753
 msgid "Custom saved position"
 msgstr ""
 
@@ -802,7 +802,7 @@ msgstr ""
 
 #: app/Admin/Offers/OffersPage.php:286
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1306
+#: src/admin/offer-editor/index.js:1315
 msgid "None"
 msgstr ""
 
@@ -1034,58 +1034,59 @@ msgstr ""
 msgid "The offer draft created."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:227
-#: app/Api/Routes/PublicOfferRoutes.php:412
-#: app/Api/Routes/PublicOfferRoutes.php:455
+#: app/Api/Routes/PublicOfferRoutes.php:228
+#: app/Api/Routes/PublicOfferRoutes.php:417
+#: app/Api/Routes/PublicOfferRoutes.php:460
 msgid "Offer not found."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:263
+#: app/Api/Routes/PublicOfferRoutes.php:264
 msgid "This product is currently out of stock."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:267
+#: app/Api/Routes/PublicOfferRoutes.php:268
 msgid "This product is not currently available for purchase."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:271
+#: app/Api/Routes/PublicOfferRoutes.php:272
 msgid "This product could not be found."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:272
+#: app/Api/Routes/PublicOfferRoutes.php:273
 msgid "You are no longer eligible for this offer."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:276
+#: app/Api/Routes/PublicOfferRoutes.php:277
 msgid "This offer is not valid for this placement."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:280
+#: app/Api/Routes/PublicOfferRoutes.php:281
 msgid "Discounts cannot be applied to subscription products."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:284
+#: app/Api/Routes/PublicOfferRoutes.php:285
 msgid "This product could not be added to your cart. Please try again."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:288
+#: app/Api/Routes/PublicOfferRoutes.php:289
 msgid "This product is not supported as an offer."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:292
+#: app/Api/Routes/PublicOfferRoutes.php:293
+#: app/Api/Routes/PublicOfferRoutes.php:553
+msgid "This offer is not currently available."
+msgstr ""
+
+#: app/Api/Routes/PublicOfferRoutes.php:297
 msgid "Unable to add this offer. Please try again."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:498
+#: app/Api/Routes/PublicOfferRoutes.php:512
 msgid "Too many requests."
 msgstr ""
 
-#: app/Api/Routes/PublicOfferRoutes.php:535
+#: app/Api/Routes/PublicOfferRoutes.php:575
 msgid "Invalid session token."
-msgstr ""
-
-#: app/Api/Routes/PublicOfferRoutes.php:550
-msgid "This offer is not currently available."
 msgstr ""
 
 #: app/Core/Installer.php:108
@@ -1096,11 +1097,11 @@ msgstr ""
 msgid "UpsellBay Offer"
 msgstr ""
 
-#: app/Core/Plugin.php:739
+#: app/Core/Plugin.php:854
 msgid "You do not have permission to manage offers."
 msgstr ""
 
-#: app/Core/Plugin.php:753
+#: app/Core/Plugin.php:868
 msgid "Offer deleted."
 msgstr ""
 
@@ -1110,23 +1111,23 @@ msgstr ""
 
 #: app/Domain/Offers/OfferDefaults.php:74
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:647
+#: src/admin/offer-editor/index.js:665
 msgid "Recommended for you"
 msgstr ""
 
 #: app/Domain/Offers/OfferDefaults.php:75
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:648
+#: src/admin/offer-editor/index.js:666
 msgid "Complete your order with this add-on"
 msgstr ""
 
 #: app/Domain/Offers/OfferDefaults.php:79
-msgid "Add a relevant product before placing the order."
+msgid "Add this item to your order before you pay."
 msgstr ""
 
 #: app/Domain/Offers/OfferDefaults.php:83
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:649
+#: src/admin/offer-editor/index.js:667
 msgid "Add to order"
 msgstr ""
 
@@ -1218,27 +1219,45 @@ msgstr ""
 msgid "Exclude if cart contains product"
 msgstr ""
 
-#: app/Domain/Storefront/AbstractOfferRenderer.php:258
+#: app/Domain/Storefront/AbstractOfferRenderer.php:242
 msgid "No thanks"
 msgstr ""
 
-#: app/Domain/Storefront/AbstractOfferRenderer.php:288
+#: app/Domain/Storefront/AbstractOfferRenderer.php:272
 msgid "Already in cart"
 msgstr ""
 
-#: app/Domain/Storefront/ClassicCheckoutBump.php:66
+#: app/Domain/Storefront/ClassicCheckoutBump.php:89
 #: assets/frontend/block-checkout.js:1
-#: src/block-checkout/checkout-bump.js:126
+#: src/block-checkout/checkout-bump.js:170
 msgid "One-Time Offer"
 msgstr ""
 
-#: app/Integrations/WooCommerce/StoreApiExtender.php:260
+#. translators: %s: offer price, for example "$15.00".
+#: app/Domain/Storefront/OfferPriceMarkup.php:106
+#, php-format
+msgid "Offer price: %s."
+msgstr ""
+
+#. translators: %s: price before the offer, for example "$20.00".
+#: app/Domain/Storefront/OfferPriceMarkup.php:117
+#, php-format
+msgid "Original price: %s."
+msgstr ""
+
+#. translators: %s: amount saved with the offer, for example "$5.00".
+#: app/Domain/Storefront/OfferPriceMarkup.php:120
+#, php-format
+msgid "You save %s"
+msgstr ""
+
+#: app/Integrations/WooCommerce/StoreApiExtender.php:262
 msgid "Eligible Checkout bumps for UpsellBay"
 msgstr ""
 
-#: app/Integrations/WooCommerce/StoreApiExtender.php:346
+#: app/Integrations/WooCommerce/StoreApiExtender.php:348
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1062
+#: src/admin/offer-editor/index.js:1071
 msgid "Add"
 msgstr ""
 
@@ -1303,192 +1322,208 @@ msgid "Create draft offer"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:83
+#: src/admin/offer-editor/index.js:101
 msgid "Loading more..."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:79
+#: src/admin/offer-editor/index.js:97
 msgid "Loading..."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:138
+#: src/admin/offer-editor/index.js:156
 msgid "No products found."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:144
 #: src/admin/offer-editor/index.js:162
+#: src/admin/offer-editor/index.js:180
 msgid "Error loading products."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:442
+#: src/admin/offer-editor/index.js:460
 msgid "Product ID:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:443
+#: src/admin/offer-editor/index.js:461
 msgid "Restored from draft"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:486
+#: src/admin/offer-editor/index.js:504
 msgid "Are you sure you want to clear all fields?"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:509
+#: src/admin/offer-editor/index.js:527
 msgid "Please fill out the required field:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:520
+#: src/admin/offer-editor/index.js:538
 msgid "Please provide a reason for the conflict override."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:536
+#: src/admin/offer-editor/index.js:554
 msgid "Invalid JSON format in field:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:554
-#: src/admin/offer-editor/index.js:561
-#: src/admin/offer-editor/index.js:567
-#: src/admin/offer-editor/index.js:1062
+#: src/admin/offer-editor/index.js:572
+#: src/admin/offer-editor/index.js:579
+#: src/admin/offer-editor/index.js:585
+#: src/admin/offer-editor/index.js:1071
 msgid "Rule"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:567
+#: src/admin/offer-editor/index.js:585
 msgid "needs a numeric value."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:561
+#: src/admin/offer-editor/index.js:579
 msgid "needs a value."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:554
+#: src/admin/offer-editor/index.js:572
 msgid "is not supported."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:579
+#: src/admin/offer-editor/index.js:597
 msgid "Please fix the following errors:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1010
+#: src/admin/offer-editor/index.js:1019
 msgid "Rule type"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1010
+#: src/admin/offer-editor/index.js:1019
 msgid "The condition to check before the offer appears."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1010
+#: src/admin/offer-editor/index.js:1019
 msgid "Operator"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1010
+#: src/admin/offer-editor/index.js:1019
 msgid "Shown only when the selected rule needs a comparison."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1010
-#: src/admin/offer-editor/index.js:1012
+#: src/admin/offer-editor/index.js:1019
+#: src/admin/offer-editor/index.js:1021
 msgid "Value"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1010
+#: src/admin/offer-editor/index.js:1019
 msgid "Use the selector or input required by the chosen rule type."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1019
+#: src/admin/offer-editor/index.js:1028
 msgid "No items configured. Leave empty for default behavior."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:929
+#: src/admin/offer-editor/index.js:938
 msgid "Select stock status"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:886
+#: src/admin/offer-editor/index.js:895
 msgid "Not required"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1055
+#: src/admin/offer-editor/index.js:1064
 msgid "Remove"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1227
+#: src/admin/offer-editor/index.js:1236
 msgid "The discount preview uses the selected product base price."
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1310
-#: src/admin/offer-editor/index.js:1314
+#: src/admin/offer-editor/index.js:1319
+#: src/admin/offer-editor/index.js:1323
 msgid "OFF"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1315
+#: src/admin/offer-editor/index.js:1324
 msgid "OFF (Fixed)"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1318
-#: src/admin/offer-editor/index.js:1319
+#: src/admin/offer-editor/index.js:1327
+#: src/admin/offer-editor/index.js:1328
 msgid "Fixed Price:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1323
+#: src/admin/offer-editor/index.js:1332
 msgid "Status:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1324
+#: src/admin/offer-editor/index.js:1333
 msgid "Placement:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1327
-#: src/admin/offer-editor/index.js:1329
+#: src/admin/offer-editor/index.js:1336
+#: src/admin/offer-editor/index.js:1338
 msgid "Discount:"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1327
+#: src/admin/offer-editor/index.js:1336
 msgid "High"
 msgstr ""
 
 #: assets/admin/js/upsellbay-offer-editor.js:1
-#: src/admin/offer-editor/index.js:1332
+#: src/admin/offer-editor/index.js:1341
 msgid "Updated price:"
 msgstr ""
 
+#: assets/frontend/block-checkout.js:1
 #: assets/frontend/classic-checkout.js:1
-#: src/classic-checkout/index.js:98
+#: src/block-checkout/checkout-bump.js:103
+#: src/classic-checkout/index.js:192
+msgid "Offer added to your order."
+msgstr ""
+
+#: assets/frontend/block-checkout.js:1
+#: assets/frontend/classic-checkout.js:1
+#: src/block-checkout/checkout-bump.js:104
+#: src/classic-checkout/index.js:193
+msgid "Offer removed from your order."
+msgstr ""
+
+#: assets/frontend/block-checkout.js:1
+#: assets/frontend/classic-checkout.js:1
+#: src/block-checkout/checkout-bump.js:109
+#: src/classic-checkout/index.js:182
 msgid "Unable to update this offer. Please try again."
 msgstr ""
 
-#: src/admin/offer-editor/index.js:1012
+#: src/admin/offer-editor/index.js:1021
 msgid "Setting Key"
 msgstr ""
 
-#: src/admin/offer-editor/index.js:1062
+#: src/admin/offer-editor/index.js:1071
 msgid "Setting"
 msgstr ""

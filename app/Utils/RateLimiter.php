@@ -24,6 +24,20 @@ use WPAnchorBay\UpsellBay\Core\Constants;
  */
 final class RateLimiter {
 	/**
+	 * Separator between the address part and the verified session part of a client key.
+	 *
+	 * @since 1.0.2
+	 */
+	private const SESSION_SEPARATOR = '|session:';
+
+	/**
+	 * How many times the per-session limit the address-only bucket allows.
+	 *
+	 * @since 1.0.2
+	 */
+	private const IP_CEILING_FACTOR = 5;
+
+	/**
 	 * Transient reader.
 	 *
 	 * @var callable(string): ?array<string, int>
@@ -81,7 +95,34 @@ final class RateLimiter {
 	 * @param int    $ttl Window length in seconds.
 	 */
 	public function hit( string $endpoint, string $client_key, int $limit = 30, int $ttl = 60 ): bool {
-		$key    = $this->key( $endpoint, $client_key );
+		$allowed = $this->count_hit( $this->key( $endpoint, $client_key ), $limit, $ttl );
+
+		// A verified session cookie is cheap to mint, so every new session would
+		// otherwise start a fresh bucket. The address-only bucket above it has a
+		// higher ceiling and is counted in the same hit.
+		$separator = strpos( $client_key, self::SESSION_SEPARATOR );
+		if ( false !== $separator ) {
+			$ip_allowed = $this->count_hit(
+				$this->key( $endpoint, substr( $client_key, 0, $separator ) ),
+				$limit * self::IP_CEILING_FACTOR,
+				$ttl
+			);
+			$allowed    = $allowed && $ip_allowed;
+		}
+
+		return $allowed;
+	}
+
+	/**
+	 * Count one hit against a single bucket.
+	 *
+	 * @since 1.0.2
+	 *
+	 * @param string $key   Storage key.
+	 * @param int    $limit Max hits.
+	 * @param int    $ttl   Window length in seconds.
+	 */
+	private function count_hit( string $key, int $limit, int $ttl ): bool {
 		$now    = ( $this->clock )();
 		$record = ( $this->reader )( $key );
 
@@ -96,6 +137,41 @@ final class RateLimiter {
 		( $this->writer )( $key, $record, $ttl );
 
 		return $record['count'] <= $limit;
+	}
+
+	/**
+	 * Return a rate-limit client key the caller cannot rotate.
+	 *
+	 * The key always starts with the hashed client address (REMOTE_ADDR only;
+	 * forwarded headers are client-controlled and never trusted). A WooCommerce
+	 * customer ID is added on top only when it comes from a session cookie whose
+	 * HMAC WooCommerce verified (WC_Session_Handler::get_session_cookie()).
+	 *
+	 * Neither has_session() nor get_customer_id() is proof: has_session() is
+	 * true for any cookie value, and when the cookie fails verification
+	 * WooCommerce mints a fresh random customer ID on every request. Keying on
+	 * that ID would give a forged cookie a new bucket (and a new transient) per
+	 * request. A verified cookie can only be issued by WooCommerce itself, and
+	 * its bucket still sits under the client's address.
+	 *
+	 * @since 1.0.2
+	 *
+	 * @param object|null $session        WooCommerce session handler, if loaded.
+	 * @param string      $remote_address Client address (REMOTE_ADDR).
+	 */
+	public static function client_key( ?object $session, string $remote_address ): string {
+		$key = '' === $remote_address ? 'guest' : 'ip:' . hash( 'sha256', $remote_address );
+
+		if ( null === $session || ! method_exists( $session, 'get_session_cookie' ) ) {
+			return $key;
+		}
+
+		$cookie = $session->get_session_cookie();
+		if ( ! is_array( $cookie ) || ! isset( $cookie[0] ) || ! is_string( $cookie[0] ) || '' === $cookie[0] ) {
+			return $key;
+		}
+
+		return $key . self::SESSION_SEPARATOR . $cookie[0];
 	}
 
 	/**

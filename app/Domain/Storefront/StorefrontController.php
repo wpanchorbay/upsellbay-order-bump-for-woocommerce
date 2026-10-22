@@ -18,6 +18,7 @@ use WPAnchorBay\UpsellBay\Core\Constants;
 use WPAnchorBay\UpsellBay\Core\Settings;
 use WPAnchorBay\UpsellBay\Data\CartSession;
 use WPAnchorBay\UpsellBay\Data\OfferRepository;
+use WPAnchorBay\UpsellBay\Domain\Cart\CartLines;
 
 /**
  * Connects WooCommerce storefront hooks to the placement renderer.
@@ -201,6 +202,7 @@ final class StorefrontController {
 
 		if ( function_exists( 'WC' ) && WC()->cart ) {
 			$context['cart_subtotal'] = (string) WC()->cart->get_subtotal();
+			$context['cart_lines']    = CartLines::from_cart_items( WC()->cart->get_cart() );
 			foreach ( WC()->cart->get_cart() as $cart_item ) {
 				$product_id = (int) ( $cart_item['product_id'] ?? 0 );
 				if ( $product_id > 0 ) {

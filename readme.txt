@@ -218,6 +218,17 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 * Improved - Product names in the offer editor's rule value picker no longer include screen-reader price text such as "Original price was:" for products on sale. Variable products show their price range and grouped products their lowest price, following your store's tax display setting.
 * Improved - The Block Checkout script and styles now load only on checkout pages instead of on every storefront page.
 * Improved - Registering the checkout bumps plugin a second time on Block Checkout no longer throws a console error.
+* Improved - Raising the quantity of an accepted order bump gave every unit the offer price. Only one unit is now discounted; the others are charged at the product's regular price.
+* Improved - An offer that had expired, had not started yet, or whose trigger products were not in the cart could still be accepted through a direct request. Accepting now applies the same checks as displaying the offer.
+* Improved - Pausing, deleting, or scheduling out an offer, switching offers off, or turning on test mode now removes its discount from carts that already hold it.
+* Improved - Rate limiting on the public offer endpoints now also holds for visitors without a session cookie, and requests with no session token are refused before any rate-limit record is written.
+* Improved - Rate limiting on the public offer endpoints can no longer be sidestepped with a made-up session cookie. Requests are limited per visitor address, and per session only when WooCommerce has verified the session cookie.
+* Improved - Product names, SKUs, and image addresses in the offer editor's product search are now escaped before display.
+* Fixed - Checkout bumps with a cart-subtotal rule no longer lose their discount when the cart total is recalculated.
+* Fixed - Offers that match any rule now re-check their rules when the cart changes, so the discount is removed once nothing qualifies the offer.
+* Improved - Deleting the plugin with data cleanup turned on now also removes its temporary rate-limit records.
+* Improved - Ticking the order bump no longer makes it disappear. It stays on screen ticked, so customers can see it is applied and untick it; keyboard focus stays on the checkbox, screen readers announce the change, and Classic Checkout no longer jumps the page.
+* Improved - The order bump shows the product name, and when the offer is cheaper, the regular price struck through and the amount saved, with prices labelled for screen readers.
 
 = 1.0.1 =
 
@@ -238,7 +249,7 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 
 = 1.0.2 =
 
-Fixes offer product search in the editor, the "Leave site?" prompt after saving, and loads Block Checkout assets only on checkout pages.
+Security and pricing fixes: an order bump discounts one unit only, and expired or paused offers can no longer be claimed or keep their discount. A ticked bump now stays visible so it can be unticked. Also fixes product search and the "Leave site?" prompt.
 
 = 1.0.1 =
 

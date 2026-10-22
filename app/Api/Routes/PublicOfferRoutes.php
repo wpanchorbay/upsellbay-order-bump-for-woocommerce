@@ -21,6 +21,7 @@ use WPAnchorBay\UpsellBay\Core\Settings;
 use WPAnchorBay\UpsellBay\Data\CartSession;
 use WPAnchorBay\UpsellBay\Domain\Cart\CartMutator;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferSchema;
+use WPAnchorBay\UpsellBay\Utils\RateLimiter;
 
 /**
  * Shopper-safe public REST route handlers.
@@ -289,6 +290,10 @@ final class PublicOfferRoutes {
 				'This product is not supported as an offer.',
 				'upsellbay-order-bump-for-woocommerce'
 			),
+			'inactive_offer', 'not_started', 'expired', 'trigger_mismatch', 'placement_unavailable' => __(
+				'This offer is not currently available.',
+				'upsellbay-order-bump-for-woocommerce'
+			),
 			default                => __(
 				'Unable to add this offer. Please try again.',
 				'upsellbay-order-bump-for-woocommerce'
@@ -486,6 +491,15 @@ final class PublicOfferRoutes {
 			wc_load_cart();
 		}
 
+		$token = (string) ( $params['token'] ?? '' );
+
+		// A request with no token at all can never be authorized. Refusing it
+		// here costs nothing and writes no rate-limit transient, so tokenless
+		// floods cannot fill wp_options.
+		if ( '' === $token ) {
+			return $this->invalid_token( $endpoint, $params );
+		}
+
 		// Rate-limit before authorization so rejected requests (invalid tokens
 		// included) cannot run unthrottled work — such as the extension token
 		// validator hooked below.
@@ -499,8 +513,6 @@ final class PublicOfferRoutes {
 				]
 			);
 		}
-
-		$token = (string) ( $params['token'] ?? '' );
 
 		/**
 		 * Authorize a public offer action that carries a non-session token.
@@ -521,20 +533,11 @@ final class PublicOfferRoutes {
 		 * @param array<string, mixed> $params   Request params.
 		 * @param string               $token    Submitted token.
 		 */
-		$authorized = '' !== $token && (
-			$this->session->validate_token( $token )
-			|| (bool) Hooks::filter( 'offer_action_token_valid', false, $endpoint, $params, $token )
-		);
+		$authorized = $this->session->validate_token( $token )
+			|| (bool) Hooks::filter( 'offer_action_token_valid', false, $endpoint, $params, $token );
 
 		if ( ! $authorized ) {
-			Hooks::action( 'api_request_failed', $endpoint, 'invalid_token', $params );
-			return $this->response(
-				403,
-				[
-					'success' => false,
-					'message' => __( 'Invalid session token.', 'upsellbay-order-bump-for-woocommerce' ),
-				]
-			);
+			return $this->invalid_token( $endpoint, $params );
 		}
 
 		// The merchant's master switches must gate the write path as well as the
@@ -556,27 +559,38 @@ final class PublicOfferRoutes {
 	}
 
 	/**
-	 * Return a rate-limit bucket key the caller cannot rotate.
+	 * Build the rejection for a missing or invalid token.
 	 *
-	 * Keying on a request parameter would let a caller mint a fresh bucket per
-	 * request and bypass the limit entirely, so this prefers the WooCommerce
-	 * session customer ID and falls back to a hashed client address.
+	 * @param string               $endpoint Endpoint key.
+	 * @param array<string, mixed> $params   Params.
+	 * @return array<string, mixed>|\WP_REST_Response
+	 */
+	private function invalid_token( string $endpoint, array $params ) {
+		Hooks::action( 'api_request_failed', $endpoint, 'invalid_token', $params );
+
+		return $this->response(
+			403,
+			[
+				'success' => false,
+				'message' => __( 'Invalid session token.', 'upsellbay-order-bump-for-woocommerce' ),
+			]
+		);
+	}
+
+	/**
+	 * Return a rate-limit bucket key the caller cannot rotate.
 	 *
 	 * @since 1.0.0
 	 */
 	private function rate_limit_key(): string {
-		if ( function_exists( 'WC' ) && isset( WC()->session ) ) {
-			$customer_id = (string) WC()->session->get_customer_id();
-			if ( '' !== $customer_id ) {
-				return 'session:' . $customer_id;
-			}
-		}
-
 		$address = isset( $_SERVER['REMOTE_ADDR'] )
 			? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) )
 			: '';
 
-		return '' === $address ? 'guest' : 'ip:' . hash( 'sha256', $address );
+		return RateLimiter::client_key(
+			function_exists( 'WC' ) && isset( WC()->session ) ? WC()->session : null,
+			$address
+		);
 	}
 
 	/**

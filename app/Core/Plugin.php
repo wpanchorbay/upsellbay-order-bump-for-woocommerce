@@ -44,6 +44,7 @@ use WPAnchorBay\UpsellBay\Domain\Cart\CartValidator;
 use WPAnchorBay\UpsellBay\Domain\Discounts\DiscountApplier;
 use WPAnchorBay\UpsellBay\Domain\Discounts\DiscountCalculator;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferDefaults;
+use WPAnchorBay\UpsellBay\Domain\Offers\OfferEligibility;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferPrioritizer;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferSchema;
 use WPAnchorBay\UpsellBay\Domain\Offers\OfferService;
@@ -190,10 +191,18 @@ final class Plugin {
 			static fn ( Container $c ): CartSession => new CartSession( null, null, $c->get( TokenHelper::class ) )
 		);
 		$this->container->set(
+			OfferEligibility::class,
+			static fn ( Container $c ): OfferEligibility => new OfferEligibility(
+				[ $c->get( Settings::class ), 'placement_available' ]
+			)
+		);
+		$this->container->set(
 			CartValidator::class,
 			static fn ( Container $c ): CartValidator => new CartValidator(
 				$c->get( RuleEvaluator::class ),
-				$c->get( DiscountCalculator::class )
+				$c->get( DiscountCalculator::class ),
+				null,
+				$c->get( OfferEligibility::class )
 			)
 		);
 		$this->container->set(
@@ -206,7 +215,12 @@ final class Plugin {
 		);
 		$this->container->set(
 			OfferPrioritizer::class,
-			static fn ( Container $c ): OfferPrioritizer => new OfferPrioritizer( $c->get( RuleEvaluator::class ) )
+			static fn ( Container $c ): OfferPrioritizer => new OfferPrioritizer(
+				$c->get( RuleEvaluator::class ),
+				null,
+				null,
+				$c->get( OfferEligibility::class )
+			)
 		);
 		$this->container->set(
 			PlacementRenderer::class,
@@ -472,25 +486,38 @@ final class Plugin {
 		}
 
 		$applier = $this->container->get( DiscountApplier::class );
-		$context = null;
 
 		foreach ( $items as $cart_item ) {
 			if ( ! is_array( $cart_item ) ) {
 				continue;
 			}
 
+			// Only lines this plugin added carry an offer ID. A stored offer
+			// price without one cannot be re-checked, so it is never honoured.
 			$offer_id = (int) ( $cart_item[ Constants::ATTRIBUTION_OFFER_ID ] ?? 0 );
-			if ( $offer_id > 0 ) {
-				if ( null === $context ) {
-					$context = $this->cart_rule_context( $items );
-				}
+			if ( $offer_id <= 0 ) {
+				continue;
+			}
 
-				if ( ! $this->cart_rules_still_match( $offer_id, $context ) ) {
-					// The offer's cart conditions no longer hold, so the stored
-					// offer price is no longer justified. Leave the line at its
-					// normal price rather than honouring a stale discount.
-					continue;
-				}
+			$offer = $this->container->get( OfferService::class )->get( $offer_id );
+
+			// A deleted, unpublished, paused, out-of-schedule or switched-off
+			// offer loses its price on the next totals run, so a merchant can
+			// pull a mispriced offer out of carts that already hold it. A
+			// checkout bump also loses it once its trigger product leaves the
+			// cart; the offer's own line is left out of that trigger context so
+			// the bump cannot satisfy its own trigger.
+			$context = $this->cart_rule_context( $this->lines_without_offer( $items, $offer_id ) );
+			$reasons = $this->container->get( OfferEligibility::class )->accepted_offer_reasons( $offer, $context );
+			if ( [] !== $reasons ) {
+				continue;
+			}
+
+			if ( null === $offer || ! $this->cart_rules_still_match( $offer, $context ) ) {
+				// The offer's cart conditions no longer hold, so the stored
+				// offer price is no longer justified. Leave the line at its
+				// normal price rather than honouring a stale discount.
+				continue;
 			}
 
 			$applier->apply_to_cart_item( $cart_item );
@@ -518,7 +545,12 @@ final class Plugin {
 	 * Build the cart-derived rule context used to revalidate accepted bumps.
 	 *
 	 * Mirrors the cart portion of the accept-time context so a bump is never
-	 * stripped of the discount it was just granted.
+	 * stripped of the discount it was just granted. The subtotal is summed from
+	 * the given lines because WC_Cart::calculate_totals() resets the cart totals
+	 * before woocommerce_before_calculate_totals fires, so get_subtotal() reads 0
+	 * there.
+	 *
+	 * @since 1.0.2 Subtotal is computed from the cart lines.
 	 *
 	 * @param array<string, mixed> $items Cart items.
 	 * @return array<string, mixed>
@@ -528,12 +560,8 @@ final class Plugin {
 			'cart_product_ids'  => [],
 			'cart_category_ids' => [],
 			'cart_tag_ids'      => [],
-			'cart_subtotal'     => '0',
+			'cart_subtotal'     => $this->lines_subtotal( $items ),
 		];
-
-		if ( function_exists( 'WC' ) && isset( WC()->cart ) ) {
-			$context['cart_subtotal'] = (string) WC()->cart->get_subtotal();
-		}
 
 		foreach ( $items as $cart_item ) {
 			if ( ! is_array( $cart_item ) ) {
@@ -560,27 +588,114 @@ final class Plugin {
 	}
 
 	/**
-	 * Return whether an accepted offer's cart-dependent rules still hold.
+	 * Sum line price x quantity for the given cart lines.
 	 *
-	 * Revalidation is limited to `all`-match offers. Under `any`, a single
-	 * non-cart rule can carry eligibility on its own, so judging the cart subset
-	 * in isolation could wrongly strip a valid discount.
+	 * A line whose price cannot be read counts as 0, which can only lower the
+	 * subtotal, so a `>=` threshold fails closed.
 	 *
-	 * @param int                  $offer_id Offer ID.
-	 * @param array<string, mixed> $context  Cart rule context.
+	 * @since 1.0.2
+	 *
+	 * @param array<string, mixed> $items Cart items.
 	 */
-	private function cart_rules_still_match( int $offer_id, array $context ): bool {
-		$offer = $this->container->get( OfferService::class )->get( $offer_id );
-		if ( null === $offer ) {
-			return true;
+	private function lines_subtotal( array $items ): string {
+		$total = 0.0;
+
+		foreach ( $items as $cart_item ) {
+			if ( ! is_array( $cart_item ) ) {
+				continue;
+			}
+
+			$product = $cart_item['data'] ?? null;
+			if ( ! is_object( $product ) || ! method_exists( $product, 'get_price' ) ) {
+				continue;
+			}
+
+			$price = $product->get_price();
+			if ( ! is_numeric( $price ) ) {
+				continue;
+			}
+
+			$total += (float) $price * max( 0, (int) ( $cart_item['quantity'] ?? 0 ) );
 		}
 
-		$meta = is_array( $offer['meta'] ?? null ) ? $offer['meta'] : [];
-		if ( 'all' !== (string) ( $meta['_ub_rules_match'] ?? 'all' ) ) {
-			return true;
+		return (string) round( $total, 6 );
+	}
+
+	/**
+	 * Shopper-derived rule context available at totals time.
+	 *
+	 * @since 1.0.2
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function shopper_rule_context(): array {
+		$context = [];
+
+		if ( function_exists( 'wp_get_current_user' ) ) {
+			$user                  = wp_get_current_user();
+			$context['user_roles'] = $user->roles;
 		}
 
-		$rules      = is_array( $meta['_ub_rules'] ?? null ) ? $meta['_ub_rules'] : [];
+		if ( function_exists( 'get_current_user_id' ) ) {
+			$customer_id = get_current_user_id();
+			if ( $customer_id > 0 ) {
+				$context['customer_order_count']    = function_exists( 'wc_get_customer_order_count' )
+					? wc_get_customer_order_count( $customer_id )
+					: 0;
+				$context['customer_lifetime_spend'] = function_exists( 'wc_get_customer_total_spent' )
+					? wc_get_customer_total_spent( $customer_id )
+					: '0';
+			}
+		}
+
+		return $context;
+	}
+
+	/**
+	 * Return the cart lines that do not belong to the given offer.
+	 *
+	 * @param array<string, mixed> $items    Cart items.
+	 * @param int                  $offer_id Offer ID.
+	 * @return array<string, mixed>
+	 */
+	private function lines_without_offer( array $items, int $offer_id ): array {
+		return array_filter(
+			$items,
+			static fn ( $cart_item ): bool => ! is_array( $cart_item )
+				|| (int) ( $cart_item[ Constants::ATTRIBUTION_OFFER_ID ] ?? 0 ) !== $offer_id
+		);
+	}
+
+	/**
+	 * Return whether an accepted offer's rules still hold at totals time.
+	 *
+	 * Under `all`, only the cart-dependent rules are re-checked: shopper and
+	 * page rules cannot be invalidated by a cart edit and some (viewed product)
+	 * have no context here. Under `any`, one rule can carry the offer alone, so
+	 * the full rule set is re-evaluated with the render path's evaluator and
+	 * match mode, against the cart without the offer's own line.
+	 *
+	 * @since 1.0.2 Re-evaluates the full rule set under `any`.
+	 *
+	 * @param array<string, mixed> $offer   Loaded offer.
+	 * @param array<string, mixed> $context Cart rule context, without the offer's own line.
+	 */
+	private function cart_rules_still_match( array $offer, array $context ): bool {
+		$meta  = is_array( $offer['meta'] ?? null ) ? $offer['meta'] : [];
+		$rules = is_array( $meta['_ub_rules'] ?? null ) ? $meta['_ub_rules'] : [];
+
+		if ( 'any' === (string) ( $meta['_ub_rules_match'] ?? 'all' ) ) {
+			if ( [] === $rules ) {
+				return true;
+			}
+
+			return $this->container->get( RuleEvaluator::class )->matches(
+				$rules,
+				'any',
+				array_merge( $this->shopper_rule_context(), $context )
+			);
+		}
+
 		$cart_rules = array_values(
 			array_filter(
 				$rules,

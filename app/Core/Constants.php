@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  */
 final class Constants {
-	public const VERSION                     = '1.0.0';
+	public const VERSION                     = '1.0.2';
 	public const DB_VERSION                  = '1';
 	public const NAMESPACE_ROOT              = 'WPAnchorBay\\UpsellBay';
 	public const TEXT_DOMAIN                 = 'upsellbay-order-bump-for-woocommerce';

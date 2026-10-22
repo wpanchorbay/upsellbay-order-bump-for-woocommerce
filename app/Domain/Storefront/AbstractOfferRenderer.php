@@ -73,8 +73,11 @@ abstract class AbstractOfferRenderer implements OfferRendererInterface {
 		$position     = (string) ( $config['position'] ?? 'default' );
 		$product_name = $this->product_name( $product );
 		$show_image   = true === (bool) ( $meta['_ub_show_image'] ?? true );
-		$image_html   = $show_image ? $this->product_image_html( $product, $product_name ) : '';
-		$price_html   = $this->render_price_html( $product, $meta );
+		// The product name is visible text on the card, so the image is
+		// decorative; naming it again in the alt text made screen readers
+		// read the name twice.
+		$image_html = $show_image ? $this->product_image_html( $product ) : '';
+		$price_html = $this->render_price_html( $product, $meta );
 
 		$control = $is_checkbox
 			? '<label class="upsellbay-offer__toggle"><input type="checkbox" class="upsellbay-offer__checkbox" data-upsellbay-offer-id="'
@@ -179,33 +182,14 @@ abstract class AbstractOfferRenderer implements OfferRendererInterface {
 	 * Render original/offer price details.
 	 *
 	 * @since 1.0.0
+	 * @since 1.0.2 Labels the amounts for screen readers and shows the saving.
 	 *
 	 * @param object|null          $product Product object.
 	 * @param array<string, mixed> $meta    Offer meta.
 	 * @return string
 	 */
 	protected function render_price_html( ?object $product, array $meta ): string {
-		if ( ! is_object( $product ) || ! method_exists( $product, 'get_price' ) ) {
-			return '';
-		}
-
-		$original = (string) $product->get_price();
-		$discount = $this->discount_calculator->calculate( $original, $meta );
-		if ( null === $discount ) {
-			return '';
-		}
-
-		$original_price = $this->format_price( $discount['original_price'] );
-		$offer_price    = $this->format_price( $discount['offer_price'] );
-
-		if ( $discount['offer_price'] === $discount['original_price'] ) {
-			return '<div class="upsellbay-offer__price"><span class="upsellbay-offer__price-current">'
-				. $this->kses_post( $offer_price ) . '</span></div>';
-		}
-
-		return '<div class="upsellbay-offer__price"><del class="upsellbay-offer__price-original">'
-			. $this->kses_post( $original_price ) . '</del> <ins class="upsellbay-offer__price-current">'
-			. $this->kses_post( $offer_price ) . '</ins></div>';
+		return ( new OfferPriceMarkup( $this->discount_calculator ) )->render( $product, $meta );
 	}
 
 	/**

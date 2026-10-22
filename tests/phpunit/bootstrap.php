@@ -109,6 +109,12 @@ if ( ! function_exists( 'wp_strip_all_tags' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_get_attachment_image_url' ) ) {
+	function wp_get_attachment_image_url( $attachment_id, $size = 'thumbnail' ) {
+		return false;
+	}
+}
+
 // Plain price markup as wc_price() prints it for a single amount.
 if ( ! function_exists( 'wc_price' ) ) {
 	function wc_price( float $price ): string {
