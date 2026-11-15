@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WPAnchorBay\UpsellBay\Admin\AdminAssets;
 use WPAnchorBay\UpsellBay\Admin\AdminPage;
+use WPAnchorBay\UpsellBay\Admin\DealPromo;
 use WPAnchorBay\UpsellBay\Admin\AdminPageRegistrar;
 use WPAnchorBay\UpsellBay\Admin\CompatibilityNotice;
 use WPAnchorBay\UpsellBay\Admin\PluginActionLinks;
@@ -355,9 +356,12 @@ final class Plugin {
 			AdminPage::class,
 			static fn ( Container $c ): AdminPage => new AdminPage(
 				$c->get( TabRegistry::class ),
-				$c->get( TabRouter::class )
+				$c->get( TabRouter::class ),
+				null,
+				$c->get( DealPromo::class )
 			)
 		);
+		$this->container->set( DealPromo::class, static fn (): DealPromo => new DealPromo() );
 		$this->container->set(
 			CompatibilityNotice::class,
 			static fn (): CompatibilityNotice => new CompatibilityNotice()
@@ -395,6 +399,7 @@ final class Plugin {
 		$this->container->get( AdminAssets::class )->register_hooks();
 		$this->container->get( CompatibilityNotice::class )->register_hooks();
 		$this->container->get( PluginActionLinks::class )->register_hooks();
+		$this->container->get( DealPromo::class )->register_hooks();
 		$this->container->get( StorefrontController::class )->register_hooks();
 		$this->container->get( StoreApiExtender::class )->register_hooks();
 		$this->container->get( BlockCheckoutIntegration::class )->register_hooks();

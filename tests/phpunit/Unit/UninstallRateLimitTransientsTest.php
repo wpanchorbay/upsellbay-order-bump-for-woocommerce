@@ -50,6 +50,7 @@ class UninstallRateLimitTransientsTest extends TestCase {
 
 		$this->assertSame( [ 'upsellbay_rate_aaa', 'upsellbay_rate_orphan' ], $transients );
 		$this->assertContains( 'upsellbay_settings', $deleted['options'] );
+		$this->assertSame( [ 'wpab_banner_dismissed' ], $deleted['user_meta'], 'The opt-in also removes the shared banner flag.' );
 	}
 
 	/**
@@ -61,5 +62,6 @@ class UninstallRateLimitTransientsTest extends TestCase {
 		$this->assertSame( [], $deleted['transients'] );
 		$this->assertSame( [], $deleted['options'] );
 		$this->assertSame( [], $deleted['queries'] );
+		$this->assertSame( [], $deleted['user_meta'] );
 	}
 }
