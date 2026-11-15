@@ -1113,6 +1113,23 @@
 	display: none;
 }
 
+/* Campaign sale line for sites without Pro. The WordPress footer is hidden on
+   UpsellBay pages, so the line closes the page content instead. */
+.upsellbay-admin .upsellbay-footer-promo {
+	margin: 24px 0 8px;
+	text-align: center;
+	font-weight: 700;
+}
+
+.upsellbay-admin .upsellbay-footer-promo a {
+	text-decoration: none;
+}
+
+.upsellbay-admin .upsellbay-footer-promo a:hover,
+.upsellbay-admin .upsellbay-footer-promo a:focus {
+	text-decoration: underline;
+}
+
 .notice-error,
  div.error {
 	border-left-color: #cc1818;

@@ -337,14 +337,21 @@ class ReadmeClaimsTest extends TestCase {
 
 	/**
 	 * The free plugin must not advertise or reference a paid tier.
+	 *
+	 * One exception since 1.0.3: the campaign sale line in DealPromo, shown only on the UpsellBay
+	 * page during a WPAnchorBay sale (Forhad, 2026-11-15). Nothing else may name the paid tier.
 	 */
 	public function test_no_paid_tier_references(): void {
 		$pattern = '/\b(upsellbay\s+pro|pro\s+version|premium|upgrade\s+to)\b/i';
+		$allowed = [ 'app/Admin/DealPromo.php' ];
 
 		$this->assertDoesNotMatchRegularExpression( $pattern, $this->readme(), 'readme.txt must not reference a paid tier.' );
 
 		$offenders = [];
 		foreach ( $this->shippedPhpFiles() as $path ) {
+			if ( in_array( str_replace( self::root() . '/', '', $path ), $allowed, true ) ) {
+				continue;
+			}
 			if ( preg_match( $pattern, (string) file_get_contents( $path ) ) ) {
 				$offenders[] = str_replace( self::root() . '/', '', $path );
 			}

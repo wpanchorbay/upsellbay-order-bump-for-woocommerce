@@ -55,6 +55,15 @@ final class AdminPage {
 	private TabNavigation $navigation;
 
 	/**
+	 * Sale line printed at the bottom of the page during a WPAnchorBay campaign.
+	 *
+	 * @since 1.0.3
+	 *
+	 * @var DealPromo|null
+	 */
+	private ?DealPromo $deal_promo;
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 1.0.0
@@ -62,11 +71,13 @@ final class AdminPage {
 	 * @param TabRegistry        $registry   Tab registry.
 	 * @param TabRouter          $router     Tab router.
 	 * @param TabNavigation|null $navigation Tab navigation renderer.
+	 * @param DealPromo|null     $deal_promo Campaign sale line, printed under the page content.
 	 */
-	public function __construct( TabRegistry $registry, TabRouter $router, ?TabNavigation $navigation = null ) {
+	public function __construct( TabRegistry $registry, TabRouter $router, ?TabNavigation $navigation = null, ?DealPromo $deal_promo = null ) {
 		$this->registry   = $registry;
 		$this->router     = $router;
 		$this->navigation = $navigation ?? new TabNavigation();
+		$this->deal_promo = $deal_promo;
 
 		add_filter( 'admin_title', [ $this, 'filter_admin_title' ], 10, 2 );
 	}
@@ -106,7 +117,13 @@ final class AdminPage {
 		echo '</div>';
 
 		$active_tab->render( $request );
-		echo '</div></div>';
+		echo '</div>';
+
+		if ( null !== $this->deal_promo ) {
+			$this->deal_promo->render_footer_line();
+		}
+
+		echo '</div>';
 
 		$this->render_confirmation_modal_template();
 	}
