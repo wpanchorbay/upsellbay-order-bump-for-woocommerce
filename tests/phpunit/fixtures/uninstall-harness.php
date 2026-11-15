@@ -13,6 +13,7 @@
 
 declare( strict_types=1 );
 
+define( 'ABSPATH', __DIR__ . '/' );
 define( 'WP_UNINSTALL_PLUGIN', 'upsellbay-order-bump-for-woocommerce/upsellbay-order-bump-for-woocommerce.php' );
 
 $GLOBALS['harness_cleanup'] = '1' === ( $argv[1] ?? '0' );
@@ -20,6 +21,7 @@ $GLOBALS['harness_deleted'] = [
 	'options'    => [],
 	'transients' => [],
 	'queries'    => [],
+	'user_meta'  => [],
 ];
 
 /**
@@ -154,6 +156,62 @@ final class Harness_Wpdb {
 			)
 		);
 	}
+}
+
+/**
+ * Stub: only this plugin is installed, so the shared banner treats it as the last WPAnchorBay plugin.
+ *
+ * @return array<string, array<string, string>>
+ */
+function get_plugins(): array {
+	return [ WP_UNINSTALL_PLUGIN => [ 'Author' => 'WPAnchorBay' ] ];
+}
+
+/**
+ * Stub.
+ *
+ * @param string $option  Option.
+ * @param mixed  $default Default.
+ * @return mixed
+ */
+function get_site_option( $option, $default = false ) {
+	return $default;
+}
+
+/**
+ * Stub.
+ *
+ * @param string $option Option.
+ * @param mixed  $value  Value.
+ * @return bool
+ */
+function update_site_option( $option, $value ): bool {
+	return true;
+}
+
+/**
+ * Stub.
+ *
+ * @param string $option Option.
+ * @return bool
+ */
+function delete_site_option( $option ): bool {
+	return true;
+}
+
+/**
+ * Stub: records which meta keys were removed.
+ *
+ * @param string $type       Object type.
+ * @param int    $object_id  Object ID.
+ * @param string $meta_key   Meta key.
+ * @param mixed  $meta_value Meta value.
+ * @param bool   $delete_all Delete for all objects.
+ * @return bool
+ */
+function delete_metadata( $type, $object_id, $meta_key, $meta_value = '', $delete_all = false ): bool {
+	$GLOBALS['harness_deleted']['user_meta'][] = $meta_key;
+	return true;
 }
 
 $GLOBALS['wpdb'] = new Harness_Wpdb();

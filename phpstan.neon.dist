@@ -6,6 +6,7 @@ parameters:
 		- uninstall.php
 	scanFiles:
 		- phpstan-bootstrap.php
+		- includes/wpab-banner/wpab-banner-uninstall.php
 		- vendor/autoload.php
 	checkMissingIterableType: false
 	reportUnmatchedIgnoredErrors: false

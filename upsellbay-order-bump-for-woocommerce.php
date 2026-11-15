@@ -3,7 +3,7 @@
  * Plugin Name:       UpsellBay - Order Bump for WooCommerce
  * Plugin URI:        https://wpanchorbay.com/plugins/upsellbay/
  * Description:       WooCommerce-native order bump offers on classic and Block checkout. Increase average order value without replacing checkout.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.6
  * Requires PHP:      8.0
  * Author:            WPAnchorBay
@@ -14,7 +14,7 @@
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
  * WC requires at least: 9.0
- * WC tested up to:   11.2
+ * WC tested up to:   11.3
  *
  * @package UpsellBay
  */
@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'UPSELLBAY_VERSION' ) ) {
-	define( 'UPSELLBAY_VERSION', '1.0.2' );
+	define( 'UPSELLBAY_VERSION', '1.0.3' );
 }
 
 $upsellbay_autoload = __DIR__ . '/vendor/autoload.php';
@@ -85,6 +85,7 @@ if ( file_exists( $upsellbay_autoload ) ) {
 	require_once __DIR__ . '/app/Admin/AdminPage.php';
 	require_once __DIR__ . '/app/Admin/AdminPageRegistrar.php';
 	require_once __DIR__ . '/app/Admin/CompatibilityNotice.php';
+	require_once __DIR__ . '/app/Admin/DealPromo.php';
 	require_once __DIR__ . '/app/Admin/PluginActionLinks.php';
 	require_once __DIR__ . '/app/Admin/PreviewLinks.php';
 	require_once __DIR__ . '/app/Admin/OverviewSummary.php';
@@ -107,6 +108,12 @@ if ( file_exists( $upsellbay_autoload ) ) {
 	require_once __DIR__ . '/app/Admin/Settings/SettingsSectionNavigation.php';
 	require_once __DIR__ . '/app/Admin/Settings/StyleSection.php';
 	require_once __DIR__ . '/app/Admin/Wizard/WizardController.php';
+}
+
+// Shared WPAnchorBay deal banner: administrators only, closable, no external requests. It must load
+// at file scope so its close handler registers on admin-ajax requests too.
+if ( is_admin() ) {
+	require_once __DIR__ . '/includes/wpab-banner/wpab-banner-loader.php';
 }
 
 Constants::init( __FILE__ );

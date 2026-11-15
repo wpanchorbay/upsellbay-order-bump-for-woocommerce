@@ -12,6 +12,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/includes/wpab-banner/wpab-banner-uninstall.php';
+
 /**
  * Remove this plugin's data from the current site.
  *
@@ -22,9 +24,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  * @since 1.0.0
  */
 function upsellbay_uninstall_site(): void {
-	$settings = get_option( 'upsellbay_settings', [] );
-
-	if ( ! is_array( $settings ) || empty( $settings['cleanup_on_delete'] ) ) {
+	if ( ! upsellbay_uninstall_requested() ) {
 		return;
 	}
 
@@ -90,6 +90,23 @@ function upsellbay_uninstall_rate_limit_transients(): void {
 	}
 }
 
+/**
+ * Whether the merchant asked for data removal on the current site.
+ *
+ * @since 1.0.3
+ *
+ * @return bool
+ */
+function upsellbay_uninstall_requested(): bool {
+	$settings = get_option( 'upsellbay_settings', [] );
+
+	return is_array( $settings ) && ! empty( $settings['cleanup_on_delete'] );
+}
+
+// Read the "delete data" choice before the cleanup below removes it. On a network,
+// any site that asked counts. The shared deal banner uses it last.
+$upsellbay_delete_data = false;
+
 // On a network install the settings and offers live per site, so the opt-in has
 // to be read and honoured per site. Running only against the current site would
 // silently leave every other site's data behind.
@@ -103,9 +120,14 @@ if ( is_multisite() ) {
 
 	foreach ( (array) $upsellbay_site_ids as $upsellbay_site_id ) {
 		switch_to_blog( (int) $upsellbay_site_id );
+		$upsellbay_delete_data = upsellbay_uninstall_requested() || $upsellbay_delete_data;
 		upsellbay_uninstall_site();
 		restore_current_blog();
 	}
 } else {
+	$upsellbay_delete_data = upsellbay_uninstall_requested();
 	upsellbay_uninstall_site();
 }
+
+// Last: the shared banner removes its "closed" flag only when the last WPAnchorBay plugin goes.
+wpab_banner_uninstall( WP_UNINSTALL_PLUGIN, $upsellbay_delete_data );
