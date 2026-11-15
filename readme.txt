@@ -178,7 +178,7 @@ Visit the [UpsellBay documentation](https://docs.wpanchorbay.com/upsellbay/) or 
 
 == Privacy and External Services ==
 
-UpsellBay does not connect to third-party services and does not load remote scripts, tracking pixels, or telemetry. During a WPAnchorBay sale, the UpsellBay admin page shows a closable deal notice with a link to wpanchorbay.com; nothing is requested from that site unless an administrator clicks the link. The plugin stores its configuration and operational data in the site's WordPress and WooCommerce database.
+UpsellBay does not connect to third-party services and does not load remote scripts, tracking pixels, or telemetry. During a WPAnchorBay sale, the UpsellBay admin page shows a closable deal notice and a short sale link at the bottom of the page, both linking to wpanchorbay.com; nothing is requested from that site unless an administrator clicks a link. The plugin stores its configuration and operational data in the site's WordPress and WooCommerce database.
 
 == Screenshots ==
 
