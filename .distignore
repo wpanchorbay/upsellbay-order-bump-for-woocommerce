@@ -7,7 +7,7 @@ coverage/
 dist/
 scripts/
 .github/
-.git/
+.git
 .gitignore
 .meta/
 .githooks/
