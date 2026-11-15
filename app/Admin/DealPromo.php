@@ -193,16 +193,31 @@ final class DealPromo {
 		);
 
 		if ( 'blackfriday' === $phase ) {
-			$text = esc_html__( 'Get UpsellBay Pro with 70% OFF this Black Friday', 'upsellbay-order-bump-for-woocommerce' );
+			$text = esc_html__(
+				'Get UpsellBay Pro with 70% OFF this Black Friday',
+				'upsellbay-order-bump-for-woocommerce'
+			);
 		} elseif ( 'sale' === $phase ) {
 			$text = esc_html__( 'Get UpsellBay Pro with 70% OFF', 'upsellbay-order-bump-for-woocommerce' );
 		} else {
 			$left  = max( 0, (int) constant( 'WPAB_BANNER_ENDS' ) - $now );
-			$clock = sprintf( '%02d:%02d:%02d', intdiv( $left, HOUR_IN_SECONDS ), intdiv( $left % HOUR_IN_SECONDS, MINUTE_IN_SECONDS ), $left % MINUTE_IN_SECONDS );
+			$clock = sprintf(
+				'%02d:%02d:%02d',
+				intdiv( $left, HOUR_IN_SECONDS ),
+				intdiv( $left % HOUR_IN_SECONDS, MINUTE_IN_SECONDS ),
+				$left % MINUTE_IN_SECONDS
+			);
 			$text  = sprintf(
 				/* translators: %s: Countdown to the end of the sale, for example 05:32:10. */
-				esc_html__( 'Last day: Get UpsellBay Pro with 70%% OFF. Ends in %s', 'upsellbay-order-bump-for-woocommerce' ),
-				'<span class="upsellbay-footer-promo__clock" data-left="' . esc_attr( (string) $left ) . '">' . esc_html( $clock ) . '</span>'
+				esc_html__(
+					'Last day: Get UpsellBay Pro with 70%% OFF. Ends in %s',
+					'upsellbay-order-bump-for-woocommerce'
+				),
+				sprintf(
+					'<span class="upsellbay-footer-promo__clock" data-left="%1$s">%2$s</span>',
+					esc_attr( (string) $left ),
+					esc_html( $clock )
+				)
 			);
 		}
 
@@ -236,7 +251,8 @@ final class DealPromo {
 	function tick() {
 		var left = Math.max( 0, Math.round( ( end - Date.now() ) / 1000 ) );
 		if ( left <= 0 ) { line.hidden = true; return; }
-		clock.textContent = pad( Math.floor( left / 3600 ) ) + ':' + pad( Math.floor( left % 3600 / 60 ) ) + ':' + pad( left % 60 );
+		clock.textContent = pad( Math.floor( left / 3600 ) ) + ':'
+			+ pad( Math.floor( left % 3600 / 60 ) ) + ':' + pad( left % 60 );
 		setTimeout( tick, 1000 );
 	}
 	tick();
