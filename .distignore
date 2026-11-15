@@ -31,3 +31,4 @@ graphify-out/
 *.log
 *.map
 .test-url.php
+*.sync-conflict-*
