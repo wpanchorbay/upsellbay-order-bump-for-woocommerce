@@ -27,6 +27,12 @@ final class CartSession {
 	private const SESSION_KEY = 'upsellbay_offer_state';
 
 	/**
+	 * Session key for offers already counted as accepted. Kept apart from the
+	 * shared state key so an add-on that rewrites that key cannot drop it.
+	 */
+	private const COUNTED_KEY = 'upsellbay_counted_accepts';
+
+	/**
 	 * Session reader.
 	 *
 	 * @var callable(string): mixed
@@ -123,6 +129,39 @@ final class CartSession {
 			'dismissed_at' => time(),
 		];
 		$this->save( $state );
+	}
+
+	/**
+	 * Claim the one accept count an offer gets per session.
+	 *
+	 * A shopper can switch a checkout bump off and on again, which is one order,
+	 * not several accepts. Returns true the first time an offer is claimed since the
+	 * last placed order and false after that; removing the offer does not reset it.
+	 *
+	 * @since 1.0.4
+	 *
+	 * @param int $offer_id Offer ID.
+	 */
+	public function claim_accept_count( int $offer_id ): bool {
+		$counted = ( $this->reader )( self::COUNTED_KEY );
+		$counted = is_array( $counted ) ? $counted : [];
+		if ( isset( $counted[ $offer_id ] ) ) {
+			return false;
+		}
+
+		$counted[ $offer_id ] = time();
+		( $this->writer )( self::COUNTED_KEY, $counted );
+
+		return true;
+	}
+
+	/**
+	 * Forget the accept claims once an order is placed.
+	 *
+	 * @since 1.0.4
+	 */
+	public function reset_accept_claims(): void {
+		( $this->writer )( self::COUNTED_KEY, [] );
 	}
 
 	/**

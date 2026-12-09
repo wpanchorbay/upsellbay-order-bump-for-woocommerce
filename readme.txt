@@ -2,12 +2,12 @@
 Contributors: wpanchorbay, forhadkhan
 Tags: order bump, woocommerce upsell, upsells, aov, checkout upsell
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 WC requires at least: 9.0
 WC tested up to: 11.3
 Requires Plugins: woocommerce
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -211,6 +211,11 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 
 == Changelog ==
 
+= 1.0.4 =
+
+* Improved - Tested with WordPress 7.2.
+* Improved - Switching a checkout bump off and on again no longer counts as a new accept each time. A checkout bump now counts one accept per order, which is what the offers list, the dashboard and anything listening to the accepted hook receive. Earlier counts are not corrected.
+
 = 1.0.3 =
 
 * Improved - Tested with WooCommerce 11.3.
@@ -250,6 +255,10 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+
+Confirms compatibility with WordPress 7.2 and fixes the accept count for checkout bumps that are switched off and on.
 
 = 1.0.3 =
 
