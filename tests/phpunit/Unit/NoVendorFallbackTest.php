@@ -35,7 +35,8 @@ final class NoVendorFallbackTest extends TestCase {
 		$on_disk = array();
 		$files   = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $root . '/app', \FilesystemIterator::SKIP_DOTS ) );
 		foreach ( $files as $file ) {
-			if ( 'php' === $file->getExtension() ) {
+			// Syncthing leaves *.sync-conflict-* copies on a dev machine; they never ship.
+			if ( 'php' === $file->getExtension() && false === strpos( $file->getFilename(), '.sync-conflict-' ) ) {
 				$on_disk[] = substr( $file->getPathname(), strlen( $root ) + 1 );
 			}
 		}
