@@ -236,7 +236,12 @@ final class PublicOfferRoutes {
 			? $this->cart->accept( $offer, $placement, $context )
 			: $this->cart->remove( (int) $params['offer_id'] );
 
-		if ( true === ( $params['accepted'] ?? false ) && true === ( $result['success'] ?? false ) ) {
+		// Count an accept once per shopper session, so toggling a bump off and on is one accept.
+		if (
+			true === ( $params['accepted'] ?? false )
+			&& true === ( $result['success'] ?? false )
+			&& $this->session->claim_accept_count( (int) $params['offer_id'] )
+		) {
 			Hooks::action(
 				'offer_accepted',
 				(int) $params['offer_id'],
