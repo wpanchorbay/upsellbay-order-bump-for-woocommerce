@@ -15,7 +15,7 @@ if ( file_exists( $autoloader ) ) {
 
 // Define plugin constants if not already defined
 if ( ! defined( 'UPSELLBAY_VERSION' ) ) {
-	define( 'UPSELLBAY_VERSION', '1.0.3' );
+	define( 'UPSELLBAY_VERSION', '1.0.4' );
 }
 if ( ! defined( 'UPSELLBAY_FILE' ) ) {
 	define( 'UPSELLBAY_FILE', dirname( __DIR__, 2 ) . '/upsellbay-order-bump-for-woocommerce.php' );
