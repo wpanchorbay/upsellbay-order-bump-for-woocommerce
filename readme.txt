@@ -214,7 +214,7 @@ To regenerate the compiled assets from source, run these commands in the plugin 
 = 1.0.4 =
 
 * Improved - Tested with WordPress 7.2.
-* Improved - Switching a checkout bump off and on again no longer counts as a new accept each time. An offer now counts one accept per shopper session in the offers list and dashboard.
+* Improved - Switching a checkout bump off and on again no longer counts as a new accept each time. A checkout bump now counts one accept per order, which is what the offers list, the dashboard and anything listening to the accepted hook receive. Earlier counts are not corrected.
 
 = 1.0.3 =
 

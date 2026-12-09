@@ -462,6 +462,10 @@ final class Plugin {
 
 		add_filter( 'woocommerce_hidden_order_itemmeta', [ $this, 'hide_attribution_item_meta' ] );
 
+		// A placed order ends the once-per-order accept count, so the next order counts again.
+		add_action( 'woocommerce_checkout_order_processed', [ $this, 'reset_accept_claims' ] );
+		add_action( 'woocommerce_store_api_checkout_order_processed', [ $this, 'reset_accept_claims' ] );
+
 		// Extension seam: add-ons can hook into this to register additional services.
 		Hooks::action( 'register_services', $this->container );
 	}
@@ -505,6 +509,15 @@ final class Plugin {
 				)
 			)
 		);
+	}
+
+	/**
+	 * Let the next order count its accepts again.
+	 *
+	 * @since 1.0.4
+	 */
+	public function reset_accept_claims(): void {
+		( new CartSession() )->reset_accept_claims();
 	}
 
 	/**

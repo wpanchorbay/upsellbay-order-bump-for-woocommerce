@@ -135,8 +135,8 @@ final class CartSession {
 	 * Claim the one accept count an offer gets per session.
 	 *
 	 * A shopper can switch a checkout bump off and on again, which is one order,
-	 * not several accepts. Returns true the first time an offer is claimed in a
-	 * session and false after that; removing the offer does not reset it.
+	 * not several accepts. Returns true the first time an offer is claimed since the
+	 * last placed order and false after that; removing the offer does not reset it.
 	 *
 	 * @since 1.0.4
 	 *
@@ -153,6 +153,15 @@ final class CartSession {
 		( $this->writer )( self::COUNTED_KEY, $counted );
 
 		return true;
+	}
+
+	/**
+	 * Forget the accept claims once an order is placed.
+	 *
+	 * @since 1.0.4
+	 */
+	public function reset_accept_claims(): void {
+		( $this->writer )( self::COUNTED_KEY, [] );
 	}
 
 	/**

@@ -52,4 +52,15 @@ final class AcceptCountOncePerSessionTest extends TestCase {
 
 		$this->assertFalse( $session->claim_accept_count( 7 ) );
 	}
+
+	public function test_a_placed_order_lets_the_next_order_count_again(): void {
+		$store   = [];
+		$session = $this->session( $store );
+
+		$this->assertTrue( $session->claim_accept_count( 7 ) );
+		$session->reset_accept_claims();
+
+		$this->assertTrue( $session->claim_accept_count( 7 ) );
+		$this->assertFalse( $session->claim_accept_count( 7 ) );
+	}
 }
